@@ -29,6 +29,7 @@ contextBridge.exposeInMainWorld('sfDesk', {
   },
   yt: {
     login: () => ipcRenderer.invoke('sf-ytlogin'),
+    title: id => ipcRenderer.invoke('sf-yttitle', String(id)),
     onLogin: cb => { ipcRenderer.on('sf-ytlogged', () => { try { cb(); } catch (e) {} }); }
   }
 });

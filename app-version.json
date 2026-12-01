@@ -1,14 +1,14 @@
 {
-  "app": 4,
-  "size": 124857832,
-  "sha256": "911eebf79124e2bcfedb67a27736705ed64faae80e30dee991d2c5b604315959",
+  "app": 5,
+  "size": 124859381,
+  "sha256": "3a4c9a93c6173dda336fe207c7963c5239ea6906ef3e2dcac337d758ac6cf9dd",
   "parts": [
-    "app-dist/app-4.zip.000",
-    "app-dist/app-4.zip.001",
-    "app-dist/app-4.zip.002"
+    "app-dist/app-5.zip.000",
+    "app-dist/app-5.zip.001",
+    "app-dist/app-5.zip.002"
   ],
   "exe": "낚시동.exe",
   "launcher": 1,
   "launcherUrl": "https://github.com/foxrainai/nakshidong#readme",
-  "note": "제목 표시줄 없애기"
+  "note": "유튜브 곡 제목 가져오기"
 }

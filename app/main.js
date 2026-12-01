@@ -34,7 +34,7 @@ function startServer() {
 /* ---------- 자동 업데이트 ----------
    GitHub 저장소(foxrainai/nakshidong)의 version.json을 확인해서, 더 새 게임 파일이 있으면
    받아서 검사(sha256)한 뒤 내 PC에 저장해 두고 그 파일로 게임을 열어요. */
-const APP_VERSION = 4;                       // 앱 껍데기 버전 (위젯·트레이 등 앱 자체가 바뀔 때만 올려요)
+const APP_VERSION = 5;                       // 앱 껍데기 버전 (위젯·트레이 등 앱 자체가 바뀔 때만 올려요)
 const UPD_BASE = process.env.SF_UPDATE_BASE || 'https://raw.githubusercontent.com/foxrainai/nakshidong/main/';
 const gameDir = () => path.join(app.getPath('userData'), 'game');
 let bundledV = 1;
@@ -176,6 +176,12 @@ ipcMain.handle('sf-tray', (e, d) => {
 ipcMain.handle('sf-notify', (e, d) => {
   try { const n = new Notification({ title: '낚시동', body: String(d.body || '').slice(0, 300), icon: appIcon || undefined }); n.on('click', () => { if (win) { win.show(); win.focus(); } }); n.show(); } catch (err) {}
   return true;
+});
+const ytTitles = {};
+ipcMain.handle('sf-yttitle', async (e, id) => {
+  id = String(id || ''); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return '';
+  if (ytTitles[id]) return ytTitles[id];
+  try { const r = await fetchT('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), 8000); const j = await r.json(); return (ytTitles[id] = String(j.title || '').slice(0, 80)); } catch (err) { return ''; }
 });
 ipcMain.handle('sf-ytlogin', () => {
   const w = new BrowserWindow({ width: 520, height: 720, parent: win || undefined, title: '유튜브 로그인', autoHideMenuBar: true, icon: appIcon || undefined, webPreferences: { contextIsolation: true } });
