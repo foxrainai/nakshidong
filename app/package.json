@@ -1,0 +1,43 @@
+{
+  "name": "byeolbit-fishing",
+  "productName": "ByeolbitFishing",
+  "version": "1.1.0",
+  "description": "낚시동",
+  "main": "main.js",
+  "author": "byeolbit",
+  "build": {
+    "appId": "com.byeolbit.fishing",
+    "productName": "ByeolbitFishing",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.png",
+      "blank.html",
+      "game-version.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": true,
+      "icon": "icon.png",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "낚시동.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "^26.18.0"
+  }
+}
