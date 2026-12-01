@@ -1,7 +1,7 @@
 {
-  "v": 2,
-  "sha256": "691fd07eac73a385aa4bdb7b9477c357b01b9b3944c94644353060b371dba995",
-  "note": "자동 낚시 속도 조정 (입질 간격 처음 30초 · 최저 5초)",
-  "minApp": 2,
+  "v": 3,
+  "sha256": "6bbacc724c5e25a794ec60f79e7693bfaf2547a8a22c4c94a79a58d47c0436ba",
+  "note": "페이지 넘기기 메뉴 · 런처 설치형",
+  "minApp": 3,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }

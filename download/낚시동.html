@@ -116,6 +116,27 @@ body.widget #ytbox{width:112px;height:63px;right:4px;top:18px;border-width:1px}b
 .ytw{border-top:2px solid var(--ln);padding-top:8px;display:grid;gap:6px}.ythead{display:flex;gap:8px;align-items:baseline;min-width:0}.ythead span{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ytrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ytrow label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut)}
 .vrow{display:grid;grid-template-columns:150px 1fr 36px;gap:8px;align-items:center;margin:0 0 8px;font-size:15px}.vrow b{font-weight:400;text-align:right;color:var(--mut)}
 #updbar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;background:var(--p);border:3px solid var(--au);padding:6px 10px;display:flex;gap:10px;align-items:center;font-size:15px;max-width:92vw}#updbar[hidden]{display:none}
+
+.body.paged{display:flex;flex-direction:column;overflow:hidden;gap:8px}
+.pgnav{display:flex;flex-wrap:wrap;gap:4px}.pgnav[hidden]{display:none}
+.pgt{all:unset;cursor:pointer;font-size:14px;line-height:1.2;padding:5px 9px;border:2px solid var(--ln);background:#111838;color:var(--mut)}
+.pgt.on{background:var(--au);color:#2a1a00;border-color:var(--au)}.pgt:focus-visible{outline:3px solid var(--au)}
+.pgview{flex:1;min-height:0;overflow:hidden}.pgview>h4:first-child{margin-top:0}
+.pgbar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:2px solid var(--ln);padding-top:8px}.pgbar[hidden]{display:none}
+.pgbar span{color:var(--mut);font-family:Silkscreen,monospace;font-size:14px}
+.ctabs{display:flex;gap:4px;margin-left:auto}.ctabs button{all:unset;cursor:pointer;font-size:14px;padding:3px 10px;border:2px solid var(--ln);background:#111838;color:var(--mut)}.ctabs button.on{background:var(--au);color:#2a1a00;border-color:var(--au)}
+#coopbody[data-v=chat] [data-ct]:not([data-ct=chat]),#coopbody[data-v=place] [data-ct]:not([data-ct=place]),#coopbody[data-v=yt] [data-ct]:not([data-ct=yt]){display:none!important}
+@media(min-width:901px){
+ body:not(.widget):not(.mini):not(.strip){height:100vh;overflow:hidden;display:flex;flex-direction:column}
+ body:not(.widget):not(.mini):not(.strip) .wrap{flex:1;min-height:0;width:100%;box-sizing:border-box}
+ body:not(.widget):not(.mini):not(.strip) .side{max-height:none;min-height:0;height:100%}
+ body:not(.widget):not(.mini):not(.strip) .lcol{height:100%;min-height:0;align-self:stretch}
+ body:not(.widget):not(.mini):not(.strip) .lcol>.stage{align-self:center;width:min(100%,calc((100vh - 360px)*16/9));min-width:min(100%,480px)}
+ body:not(.widget):not(.mini):not(.strip) .coop{flex:1;min-height:0;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+ body:not(.widget):not(.mini):not(.strip) #coopbody{min-height:0;grid-template-rows:auto;align-content:start;overflow:hidden}
+ body:not(.widget):not(.mini):not(.strip) #coopbody[data-v=chat]{grid-template-rows:auto minmax(40px,1fr) auto auto;height:100%}
+ body:not(.widget):not(.mini):not(.strip) .clog{max-height:none;min-height:0;height:auto}
+}
 .wbar{display:none}body.widget .wbar{display:flex;position:absolute;left:0;right:0;top:0;height:16px;align-items:center;gap:4px;padding:0 4px;background:rgba(8,12,34,.75);opacity:0;transition:opacity .2s;app-region:drag;-webkit-app-region:drag;z-index:5}
 body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden}
 .wbar button{all:unset;app-region:no-drag;-webkit-app-region:no-drag;font-size:11px;color:var(--ink);background:#2c3a86;padding:0 6px;line-height:14px;cursor:pointer}.wbar button:focus-visible{outline:2px solid var(--au)}
@@ -155,21 +176,21 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
     <div class="mg" id="mg"><div class="mgbox"><b id="mgt">주인</b><div class="mgbar" id="mgbar"><div class="mgz" id="mgz"></div><img id="mgf" alt=""></div><div class="mgp"><i id="mgp"></i></div><small>누르고 있으면 초록 칸이 올라가요. 물고기를 칸 안에 두세요 (스페이스바도 돼요)</small><button class="btn alt" id="mgq" type="button" style="grid-column:1/-1">포기하기</button></div></div>
   </section>
   <section class="coop" aria-label="같이 낚시">
-    <div class="coophead"><b>같이 낚시</b><span id="coopst" aria-live="polite">연결 중…</span></div>
+    <div class="coophead"><b>같이 낚시</b><span id="coopst" aria-live="polite">연결 중…</span><div class="ctabs" id="ctabs" role="tablist"><button type="button" data-cv="chat" class="on">채팅</button><button type="button" data-cv="place">낚시터</button><button type="button" data-cv="yt">같이 듣기</button></div></div>
     <p class="hint" id="coopoff" hidden>같이 낚시에 연결하지 못했어요. 인터넷 연결을 확인하거나 낚시동 PC 앱 또는 HTML 파일로 열어 보세요.</p>
-    <div id="coopbody" hidden>
-      <div class="chans" id="chans"></div>
-      <div class="cppl" id="cppl"></div>
-      <p class="hint" id="ccup" hidden></p>
-      <div class="clog" id="clog" aria-live="polite"></div>
-      <form id="cform" autocomplete="off"><input id="cin" maxlength="60" placeholder="메시지 보내기 (60자까지)" aria-label="채팅 메시지"><button class="btn" type="submit">보내기</button></form>
-      <div class="emos" id="emos"><button type="button" class="btn sm alt" data-emo="hi">손 흔들기</button><button type="button" class="btn sm alt" data-emo="heart">하트</button><button type="button" class="btn sm alt" data-emo="clap">박수</button><button type="button" class="btn sm alt" data-emo="wow">대박!</button><button type="button" class="btn sm alt" data-emo="lol">ㅋㅋ</button></div>
-      <div class="ytw" id="ytw"><div class="ythead"><b>같이 듣기</b><span id="ytnow">아무것도 안 듣는 중</span></div>
+    <div id="coopbody" hidden data-v="chat">
+      <div class="chans" id="chans" data-ct="place"></div>
+      <div class="cppl" id="cppl" data-ct="chat"></div>
+      <p class="hint" id="ccup" hidden data-ct="place"></p>
+      <div class="clog" id="clog" aria-live="polite" data-ct="chat"></div>
+      <form id="cform" autocomplete="off" data-ct="chat"><input id="cin" maxlength="60" placeholder="메시지 보내기 (60자까지)" aria-label="채팅 메시지"><button class="btn" type="submit">보내기</button></form>
+      <div class="emos" id="emos" data-ct="chat"><button type="button" class="btn sm alt" data-emo="hi">손 흔들기</button><button type="button" class="btn sm alt" data-emo="heart">하트</button><button type="button" class="btn sm alt" data-emo="clap">박수</button><button type="button" class="btn sm alt" data-emo="wow">대박!</button><button type="button" class="btn sm alt" data-emo="lol">ㅋㅋ</button></div>
+      <div class="ytw" id="ytw" data-ct="yt"><div class="ythead"><b>같이 듣기</b><span id="ytnow">아무것도 안 듣는 중</span></div>
         <form id="ytform" autocomplete="off"><input id="ytin" maxlength="200" placeholder="유튜브 링크 붙여넣기" aria-label="유튜브 링크"><button class="btn" type="submit">넣기</button></form>
         <div class="ytrow"><button type="button" class="btn sm alt" id="ytskip" disabled>다음 곡</button><button type="button" class="btn sm alt" id="ytstop" disabled>모두 끄기</button><button type="button" class="btn sm alt" id="ytbig">영상 크게 보기</button><button type="button" class="btn sm alt" id="ytmute">나만 음소거</button><label>내 음량 <input type="range" id="ytvol" min="0" max="100" step="5"></label><button type="button" class="btn sm alt" id="ytlogin" hidden title="유튜브 프리미엄이면 로그인해서 광고 없이 들어요">유튜브 로그인</button></div>
         <p class="hint" id="ythint" style="margin:0"></p></div>
-      <div class="ccode"><input id="ccode" maxlength="12" placeholder="친구 방 코드 (영문·숫자 3~12자)" aria-label="친구 방 코드"><button class="btn alt" type="button" id="cjoin">친구 방 입장</button></div>
-      <p class="hint" style="margin:0">이름은 일지 탭에서 바꿔요. 다른 사람 이름을 누르면 그 사람 채팅을 가려요. 같은 낚시터에 있는 사람 수만큼 입질이 빨라져요 (최대 6명).</p>
+      <div class="ccode" data-ct="place"><input id="ccode" maxlength="12" placeholder="친구 방 코드 (영문·숫자 3~12자)" aria-label="친구 방 코드"><button class="btn alt" type="button" id="cjoin">친구 방 입장</button></div>
+      <p class="hint" style="margin:0" data-ct="place">이름은 일지 탭에서 바꿔요. 다른 사람 이름을 누르면 그 사람 채팅을 가려요. 같은 낚시터에 있는 사람 수만큼 입질이 빨라져요 (최대 6명).</p>
     </div>
   </section>
   </div>
@@ -1415,8 +1436,41 @@ function renderTop(){$('coin').textContent=fmt(S.coins);S.mat.forEach((m,i)=>$('
  const dot=(t,v)=>document.querySelector(`[data-t=${t}]`).classList.toggle('dot',!!v);
  dot('quest',qn);dot('people',S.q.some(q=>haveF(q.f)>=q.n)||PPL.some(P0=>pS(P0.k).talk!==today()));dot('codex',MUSR.some(r=>!S.musR[r[0]]&&MUS>=r[0]));dot('grow',S.sp>0||(!S.rsa&&RS.some(r=>rsAvail(r.i)&&afford(r.c))));dot('diary',STORY.some((st,i)=>!S.story[i]&&st.q()));dot('port',S.mer||(S.ex&&S.ex.done));
  const t=now();document.querySelectorAll('[data-end]').forEach(e=>e.textContent=hms(+e.dataset.end-t))}
-function render(){renderTop();const st=body.scrollTop;body.innerHTML={bucket:vBucket,grow:vGrow,quest:vQuest,aqua:vAqua,port:vPort,cook:vCook,village:vVillage,people:vPeople,codex:vCodex,region:vRegion,diary:vDiary}[curTab]();body.scrollTop=st}
-function tab(t){curTab=t;resetArm=false;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));body.scrollTop=0;render()}
+/* ---------- 메뉴 페이지 넘기기 (스크롤 대신) ----------
+   render()가 그린 내용을 소제목(h4)마다 묶어서 위쪽 버튼으로 고르고,
+   화면 높이에 들어가는 만큼씩 페이지로 나눠 ◀ ▶ 버튼으로 넘겨요. */
+const PG={};
+const secName=t=>{t=String(t).replace(/\s+/g,' ').trim();const m=t.split(/\s[·—(]\s?|\s-\s|—|\(/)[0].trim();return(m||t).replace(/\s*\d+\s*\/\s*\d+$/,'').slice(0,11)};
+function paginate(){const tab=curTab,st=PG[tab]||(PG[tab]={s:0,p:{}});const kids=[...body.children];if(!kids.length)return;
+ let pre=[],secs=[];for(const el of kids){if(el.tagName==='H4')secs.push({h:el,items:[]});else(secs.length?secs[secs.length-1].items:pre).push(el)}
+ const big=pre.filter(e=>e.matches('.card,.it,.cx,.grid,.album,.tl')).length;
+ if(pre.length&&(big>=2||!secs.length)){const tb=document.querySelector(`.tabs [data-t="${tab}"]`);const h=document.createElement('h4');h.textContent=tb?tb.textContent:'목록';h.className='pgauto';
+  const keep=[];while(pre.length&&pre[0].matches('.cap,.row2')&&!pre[0].querySelector('.card'))keep.push(pre.shift());secs.unshift({h,items:pre});pre=keep}
+ body.textContent='';body.classList.add('paged');
+ const nav=document.createElement('div');nav.className='pgnav';const view=document.createElement('div');view.className='pgview';const bar=document.createElement('div');bar.className='pgbar';const stash=document.createElement('div');stash.hidden=true;
+ if(st.s>=secs.length)st.s=0;
+ if(secs.length>1)secs.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='pgt'+(i===st.s?' on':'');b.textContent=secName(x.h.textContent);b.title=x.h.textContent.trim();b.onclick=()=>{st.s=i;render()};nav.appendChild(b)});
+ secs.forEach((x,i)=>{if(i!==st.s)stash.append(x.h,...x.items)});
+ body.append(nav,view,bar,stash);view.append(...pre);
+ const sec=secs[st.s];if(!sec){bar.hidden=true;nav.hidden=!nav.children.length;return}
+ if(!sec.h.classList.contains('pgauto')||secs.length>1)view.appendChild(sec.h);
+ const units=[];for(const el of sec.items){if(el.matches('.grid,.album,.stg')&&el.children.length>4){for(const c of[...el.children])units.push({el:c,g:el})}else units.push({el})}
+ bar.innerHTML='<button type="button" class="btn sm alt">◀ 이전</button><span></span><button type="button" class="btn sm alt">다음 ▶</button>';nav.hidden=!nav.children.length;
+ const fits=()=>view.scrollHeight<=view.clientHeight+1;let shell=null,src=null;const shells=[];
+ const place=u=>{if(u.g){if(src!==u.g){shell=u.g.cloneNode(false);src=u.g;view.appendChild(shell);shells.push(shell)}shell.appendChild(u.el)}else{src=null;view.appendChild(u.el)}};
+ const pages=[];let cur=[];
+ for(const u of units){place(u);if(!fits()&&cur.length){pages.push(cur);for(const v of cur)stash.appendChild(v.el);cur=[];src=null;for(const s of shells)if(!s.children.length)s.remove();place(u)}cur.push(u)}
+ if(cur.length||!pages.length)pages.push(cur);
+ let p=Math.min(st.p[st.s]||0,pages.length-1);st.p[st.s]=p;
+ if(pages.length>1){for(const v of cur)stash.appendChild(v.el);for(const s of shells)if(!s.children.length)s.remove();src=null;for(const u of pages[p])place(u);for(const s of shells)if(!s.children.length)s.remove()}
+ if(pages.length<2){bar.hidden=true;return}
+ const[b1,lb,b2]=bar.children;lb.textContent=`${p+1} / ${pages.length}`;b1.disabled=p===0;b2.disabled=p===pages.length-1;
+ b1.onclick=()=>{st.p[st.s]=Math.max(0,p-1);render()};b2.onclick=()=>{st.p[st.s]=Math.min(pages.length-1,p+1);render()}}
+let pgRT=0;addEventListener('resize',()=>{clearTimeout(pgRT);pgRT=setTimeout(()=>render(),150)});
+/* 마우스 휠을 메뉴 위에서 굴리면 스크롤 대신 페이지를 넘겨요 */
+body.addEventListener('wheel',e=>{if(!body.classList.contains('paged'))return;const bar=body.querySelector('.pgbar');if(!bar||bar.hidden)return;e.preventDefault();const t=performance.now();if(t-(body._wt||0)<350)return;body._wt=t;const[b1,,b2]=bar.children;const b=e.deltaY>0?b2:b1;if(b&&!b.disabled)b.click()},{passive:false});
+function render(){renderTop();body.classList.remove('paged');body.innerHTML={bucket:vBucket,grow:vGrow,quest:vQuest,aqua:vAqua,port:vPort,cook:vCook,village:vVillage,people:vPeople,codex:vCodex,region:vRegion,diary:vDiary}[curTab]();paginate()}
+function tab(t){curTab=t;resetArm=false;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));render()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
 body.addEventListener('input',e=>{if(e.target.id==='pname'){S.name=e.target.value.slice(0,12);save();pushPres()}});
 body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k,i=+b.dataset.i;
@@ -1499,6 +1553,7 @@ $('wsize').addEventListener('click',()=>{S.wbig=!S.wbig;S.view=S.wbig?1:2;applyV
 
 $('chans').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b&&!b.disabled&&b.dataset.ch!==chK)joinCh(b.dataset.ch)});
 $('cppl').addEventListener('click',e=>{const b=e.target.closest('[data-mute]');if(!b)return;const k=b.dataset.mute;if(muted[k])delete muted[k];else muted[k]=1;renderCoop()});
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-cv]');if(!b)return;$('coopbody').dataset.v=b.dataset.cv;$('ctabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.cv==='chat'){const l=$('clog');l.scrollTop=l.scrollHeight}});
 $('ytform').addEventListener('submit',e=>{e.preventDefault();if(ytAdd($('ytin').value))$('ytin').value=''});
 $('ytskip').addEventListener('click',()=>ytAdvance(true));$('ytstop').addEventListener('click',()=>{if(MU&&MU.v){ytSet({v:null,t0:Date.now(),q:[]});addChat(null,'음악을 껐어요')}});
 $('ytbig').addEventListener('click',()=>{S.ytBig=!S.ytBig;save();ytUI();pushPres()});$('ytmute').addEventListener('click',()=>{S.ytMute=!S.ytMute;save();ytVol();ytUI()});
@@ -1510,8 +1565,9 @@ ytUI();
 let updTm=0;
 function showUpd(u){const b=$('updbar');if(!u||!b)return;if(u.none){toastTxt(`이미 최신 버전이에요 (v${u.v})`);return}if(!u.newApp&&!u.ready)return;b.textContent='';b.hidden=true;
  const btn=(t,f)=>{const x=document.createElement('button');x.type='button';x.className='btn sm gold';x.textContent=t;x.onclick=f;return x};
- if(u.newApp){const sp=document.createElement('span');sp.textContent='낚시동 앱 새 버전이 나왔어요. 새로 받아야 업데이트가 계속돼요.';b.append(sp,btn('받으러 가기',()=>window.open(u.newApp.url)),btn('나중에',()=>{b.hidden=true}));b.hidden=false;return}
+ if(u.newApp){const sp=document.createElement('span');sp.textContent=u.launcher?'낚시동 앱 새 버전이 나왔어요. 런처로 다시 켜면 업데이트돼요.':'낚시동 앱 새 버전이 나왔어요. 낚시동 런처를 받으면 앞으로 자동으로 업데이트돼요.';b.append(sp,u.launcher?btn('런처로 업데이트',()=>{save();window.sfDesk.update.relaunch().then(ok=>{if(!ok)window.open(u.newApp.url)})}):btn('받으러 가기',()=>window.open(u.newApp.url)),btn('나중에',()=>{b.hidden=true}));b.hidden=false;return}
  if(u.ready){const apply=()=>{if(MG){clearTimeout(updTm);updTm=setTimeout(apply,30000);return}save();location.reload()};
+  if(u.auto){apply();return}
   if(document.body.classList.contains('widget')||document.hidden){clearTimeout(updTm);updTm=setTimeout(apply,8000);return}
   const sp=document.createElement('span');sp.textContent=`새 업데이트가 준비됐어요 (v${u.latest})${u.note?' · '+u.note:''}`;b.append(sp,btn('지금 적용',apply),btn('나중에',()=>{b.hidden=true}));b.hidden=false;return}
 }

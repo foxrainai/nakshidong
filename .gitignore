@@ -1,3 +1,5 @@
 node_modules/
 dist/
 app/index.html
+launcher/*.syso
+launcher/*.exe

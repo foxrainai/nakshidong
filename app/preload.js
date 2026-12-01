@@ -24,6 +24,7 @@ contextBridge.exposeInMainWorld('sfDesk', {
   update: {
     info: () => ipcRenderer.invoke('sf-update-info'),
     check: () => ipcRenderer.invoke('sf-update-check'),
+    relaunch: () => ipcRenderer.invoke('sf-relaunch'),
     on: cb => { ipcRenderer.on('sf-update', (e, d) => { try { cb(d); } catch (err) {} }); }
   },
   yt: {

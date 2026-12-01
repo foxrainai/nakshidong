@@ -20,6 +20,7 @@ function startServer() {
       if (u === '/blank.html') { resp.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); resp.end('<!doctype html><title>.</title>'); return; }
       const f = (u === '/' || u === '/index.html') ? 'index.html' : null;
       if (!f || req.method !== 'GET') { resp.writeHead(404); resp.end(); return; }
+      upd.loadedV = curV(); // 지금 내보내는 게임 버전을 기억해요
       fs.readFile(gameFile(), (e, d) => {
         if (e) { resp.writeHead(500); resp.end(); return; }
         resp.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); resp.end(d);
@@ -33,7 +34,7 @@ function startServer() {
 /* ---------- 자동 업데이트 ----------
    GitHub 저장소(foxrainai/nakshidong)의 version.json을 확인해서, 더 새 게임 파일이 있으면
    받아서 검사(sha256)한 뒤 내 PC에 저장해 두고 그 파일로 게임을 열어요. */
-const APP_VERSION = 2;                       // 앱 껍데기 버전 (위젯·트레이 등 앱 자체가 바뀔 때만 올려요)
+const APP_VERSION = 3;                       // 앱 껍데기 버전 (위젯·트레이 등 앱 자체가 바뀔 때만 올려요)
 const UPD_BASE = process.env.SF_UPDATE_BASE || 'https://raw.githubusercontent.com/foxrainai/nakshidong/main/';
 const gameDir = () => path.join(app.getPath('userData'), 'game');
 let bundledV = 1;
@@ -41,7 +42,7 @@ try { bundledV = JSON.parse(fs.readFileSync(path.join(__dirname, 'game-version.j
 function cachedV() { try { if (!fs.existsSync(path.join(gameDir(), 'index.html'))) return 0; return JSON.parse(fs.readFileSync(path.join(gameDir(), 'version.json'), 'utf8')).v | 0; } catch (e) { return 0; } }
 const curV = () => Math.max(bundledV, cachedV());
 const gameFile = () => cachedV() > bundledV ? path.join(gameDir(), 'index.html') : path.join(__dirname, 'index.html');
-const upd = { loadedV: 0, note: '', newApp: null, checking: false };
+const upd = { loadedV: 0, note: '', newApp: null, checking: false, startAt: Date.now() };
 async function fetchT(url, ms) {
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
   try { const r = await net.fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { signal: ac.signal, cache: 'no-store' }); if (!r.ok) throw new Error('http ' + r.status); return r; }
@@ -67,7 +68,7 @@ async function checkUpdate(ms) {
   } catch (e) { return false; }
   finally { upd.checking = false; }
 }
-const updInfo = () => ({ v: upd.loadedV || curV(), latest: curV(), ready: curV() > upd.loadedV && upd.loadedV > 0, note: upd.note, newApp: upd.newApp, app: APP_VERSION });
+const updInfo = () => ({ launcher: !!(typeof launcherPath === 'function' && launcherPath()), v: upd.loadedV || curV(), latest: curV(), ready: curV() > upd.loadedV && upd.loadedV > 0, auto: Date.now() - upd.startAt < 60000, note: upd.note, newApp: upd.newApp, app: APP_VERSION });
 function sendUpd() { if (win && !win.isDestroyed()) win.webContents.send('sf-update', updInfo()); if (tray) buildTray(); }
 async function periodicCheck(manual) {
   const got = await checkUpdate(20000);
@@ -132,8 +133,7 @@ function createWindow() {
   if (w && o.alwaysOnTop) win.setAlwaysOnTop(true, 'floating');
   if (BASE) win.loadURL(BASE); else win.loadFile(path.join(__dirname, 'index.html'));
   win.once('ready-to-show', () => win.show());
-  win.webContents.on('did-navigate', () => { upd.loadedV = curV(); });
-  win.webContents.on('did-finish-load', () => { upd.loadedV = curV(); sendUpd(); });
+  win.webContents.on('did-finish-load', () => { sendUpd(); });
   const remember = () => { if (!win || win.isDestroyed() || win.isMinimized()) return; cfg.bounds[w ? 'w' : 'n'] = win.getBounds(); saveCfg(); };
   win.on('moved', remember); win.on('resized', remember);
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
@@ -185,7 +185,13 @@ ipcMain.handle('sf-ytlogin', () => {
   w.webContents.on('did-navigate', (e, u) => { if (/^https:\/\/(www\.)?youtube\.com\//.test(u)) { setTimeout(() => { if (!w.isDestroyed()) w.close(); if (win) win.webContents.send('sf-ytlogged'); }, 1200); } });
   return true;
 });
-ipcMain.handle('sf-update-info', () => updInfo());
+const launcherPath = () => { try { const p = fs.readFileSync(path.join(path.dirname(process.execPath), 'launcher-path.txt'), 'utf8').trim(); return p && fs.existsSync(p) ? p : null; } catch (e) { return null; } };
+ipcMain.handle('sf-update-info', () => Object.assign(updInfo(), { launcher: !!launcherPath() }));
+ipcMain.handle('sf-relaunch', () => {
+  const p = launcherPath(); if (!p) return false;
+  try { require('child_process').spawn(p, [], { detached: true, stdio: 'ignore', cwd: path.dirname(p) }).unref(); } catch (e) { return false; }
+  quitting = true; setTimeout(() => app.quit(), 300); return true;
+});
 ipcMain.handle('sf-update-check', () => { periodicCheck(true); return true; });
 ipcMain.handle('sf-show', () => { if (win) { win.show(); win.focus(); } return true; });
 ipcMain.handle('sf-hide', () => { if (win) win.hide(); return true; });
@@ -227,9 +233,10 @@ let booting = true;
 app.whenReady().then(async () => {
   BASE = await startServer();
   await migrate();
-  if (BASE) await checkUpdate(4000);      // 켤 때 잠깐(최대 4초) 확인해서 새 버전이면 바로 그걸로 열어요
-  upd.loadedV = curV();
+  upd.startAt = Date.now();
   createWindow(); booting = false;
+  // 창을 먼저 띄우고 업데이트는 뒤에서 확인해요. 켜고 1분 안에 새 버전을 받으면 바로 적용해요.
+  if (BASE) checkUpdate(20000).then(got => { if (got || upd.newApp) sendUpd(); });
   setInterval(() => periodicCheck(false), 3 * 3600 * 1000);
 });
 app.on('window-all-closed', () => { if (!swapping && !booting) app.quit(); });
