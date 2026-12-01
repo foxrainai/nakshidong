@@ -1,14 +1,14 @@
 {
-  "app": 3,
-  "size": 124852440,
-  "sha256": "8d311d7effa36a1e8034678bf8371d2c8f24d71e22f3ffe038cbe690c2806952",
+  "app": 4,
+  "size": 124857832,
+  "sha256": "911eebf79124e2bcfedb67a27736705ed64faae80e30dee991d2c5b604315959",
   "parts": [
-    "app-dist/app-3.zip.000",
-    "app-dist/app-3.zip.001",
-    "app-dist/app-3.zip.002"
+    "app-dist/app-4.zip.000",
+    "app-dist/app-4.zip.001",
+    "app-dist/app-4.zip.002"
   ],
   "exe": "낚시동.exe",
   "launcher": 1,
   "launcherUrl": "https://github.com/foxrainai/nakshidong#readme",
-  "note": "런처 설치형으로 변경"
+  "note": "제목 표시줄 없애기"
 }

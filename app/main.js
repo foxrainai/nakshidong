@@ -34,7 +34,7 @@ function startServer() {
 /* ---------- 자동 업데이트 ----------
    GitHub 저장소(foxrainai/nakshidong)의 version.json을 확인해서, 더 새 게임 파일이 있으면
    받아서 검사(sha256)한 뒤 내 PC에 저장해 두고 그 파일로 게임을 열어요. */
-const APP_VERSION = 3;                       // 앱 껍데기 버전 (위젯·트레이 등 앱 자체가 바뀔 때만 올려요)
+const APP_VERSION = 4;                       // 앱 껍데기 버전 (위젯·트레이 등 앱 자체가 바뀔 때만 올려요)
 const UPD_BASE = process.env.SF_UPDATE_BASE || 'https://raw.githubusercontent.com/foxrainai/nakshidong/main/';
 const gameDir = () => path.join(app.getPath('userData'), 'game');
 let bundledV = 1;
@@ -118,6 +118,7 @@ function createWindow() {
     minWidth: o.minWidth || (w ? 320 : 420),
     minHeight: o.minHeight || (w ? 80 : 300),
     frame: !w,
+    ...(w ? {} : { titleBarStyle: 'hidden', titleBarOverlay: { color: '#090e26', symbolColor: '#e8ecff', height: 44 } }), // 제목 표시줄 없이 창 버튼만 게임 상단에 겹쳐요
     transparent: !!(w && o.transparent),
     alwaysOnTop: !!(w && o.alwaysOnTop),
     hasShadow: w ? !!o.hasShadow : true,

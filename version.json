@@ -1,7 +1,7 @@
 {
-  "v": 3,
-  "sha256": "6bbacc724c5e25a794ec60f79e7693bfaf2547a8a22c4c94a79a58d47c0436ba",
-  "note": "페이지 넘기기 메뉴 · 런처 설치형",
-  "minApp": 3,
+  "v": 4,
+  "sha256": "47a2186fa0c4d28061bd2b9092769207d683a6b981eca884be045b559165d5e7",
+  "note": "지역별 풍경 · 유튜브 창 옮기기·크기 조절 · 위젯에서 유튜브 유지 · 제목 표시줄 없애기",
+  "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
