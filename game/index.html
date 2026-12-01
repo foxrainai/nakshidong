@@ -250,9 +250,10 @@ const isNight=()=>curL<.35;
 const cap=(l=S.bucket)=>10+5*l+(S.rsd&&S.rsd[2]?10:0);
 const tcap=(l=S.tank)=>4+2*l;
 const on=k=>S.bf[k]>now();
-const biteAt=l=>Math.max(1.5,9*.84**l);
-const biteBase=()=>biteAt(S.rod)*(S.pJelly?.9:1)*.98**S.sk[0]*.98**Math.min(S.mem,30)*(S.rsd[0]?.97:1)*(S.rsd[4]?.95:1)*(S.mut==='rich'?1.2:S.mut==='quick'?.6:1)*(S.pJelly?1-.01*(petLv('pJelly')-1):1);
-const biteTime=()=>biteBase()*(wx==='rain'?.85:1)*(on('frenzy')?.5:1)*(1-.05*Math.min(coopN(),6));
+/* 입질 간격: 처음 30초 → 낚싯대 최대 12초. 영구 보너스는 합쳐서 최대 -40%, 모든 보너스 합친 최저 5초 */
+const biteAt=l=>Math.max(12,30*.925**l);
+const biteBase=()=>biteAt(S.rod)*Math.max(.6,(S.pJelly?.9:1)*.98**S.sk[0]*.98**Math.min(S.mem,30)*(S.rsd[0]?.97:1)*(S.rsd[4]?.95:1)*(S.mut==='quick'?.6:1)*(S.pJelly?1-.01*(petLv('pJelly')-1):1))*(S.mut==='rich'?1.2:1);
+const biteTime=()=>Math.max(5,biteBase()*(wx==='rain'?.85:1)*(on('frenzy')?.5:1)*(1-.05*Math.min(coopN(),6)));
 const wts=(b=S.bait,w=wx)=>{const e=(1+.05*S.sk[1]+.04*S.bld.light+(isNight()?.03*hearts('oz'):0)+(S.rsd[1]?.05:0))*(S.bf.bait>0?2:1);return[60,28*(1+.12*b),10*(1+.3*b)*(w==='fog'?1.25:1)*e,2*(1+.5*b)*(w==='meteor'?1.6:1)*e]};
 const rarePct=b=>{const w=wts(b,'clear');return((w[2]+w[3])/w.reduce((a,c)=>a+c)*100).toFixed(1)};
 const shinyP=o=>1/60*(o&&wx==='aurora'?2:1)*(S.pFox?2+.1*(petLv('pFox')-1):1)*(1+.08*S.sk[3])*(on('luck')?3:1)*(1+.1*S.bld.obs)*(S.rsd[3]?1.15:1)*(S.mut==='shiny'?2:1);
@@ -1305,7 +1306,7 @@ function events(dt){const t=now();
  if(S.ex&&!S.ex.done&&t>=S.ex.start+S.ex.h*3600e3){S.ex.done=1;toastTxt('탐사선이 돌아왔어요! 항구에서 보상을 받으세요');notify('탐사선이 돌아왔어요! 항구에서 보상을 받으세요');addLog('탐사선이 '+REG[S.ex.z].name+'에서 돌아왔어요','#5ef2d6');render()}
  btT-=dt;if(!bottle&&btT<=0)bottle={x:150+Math.random()*30,until:T+180};if(bottle&&T>bottle.until){bottle=null;btT=(600+Math.random()*900)*(1-.08*hearts('luna'))}}
 function catchup(el,eff,online){const r={cnt:0,got:[0,0,0,0],shn:0,gold:0,inc:0,gifts:[]};
- let n=Math.floor(el*eff/(biteBase()+2.4));
+ let n=Math.floor(el*eff/(Math.max(5,biteBase())+3.1));
  while(n-->0&&S.items.length<cap()&&r.cnt<20000){const it=rollFish(0,false);r.gold+=addFish(it);gainXp(it,false);bump('c');const rr=FISH[it.i].r;if(rr>=2)bump('r');r.got[rr]++;if(it.x){r.shn++;addLog('자리 비운 사이 ✦ 이로치 '+FISH[it.i].n+'(을)를 낚았어요','#ffd166')}else if(rr===3)addLog('자리 비운 사이 전설 '+FISH[it.i].n+'(을)를 낚았어요','#ffd166');r.cnt++}
  if(r.cnt){bossGauge(S.region,r.cnt);S.tok+=r.cnt*(S.mut==='fest'?2:1)}rsTick(el*(online?1.5:1));r.inc=Math.floor(rate()*el/60*(online?1:eff));S.coins+=r.inc;passTime(el);const ss=stallSim(el*(online?1:eff));r.sv=ss.n;r.sg=ss.g;
  if(online){S.onSec+=el;bump('on',el);S.gift+=el;while(S.gift>=900&&r.gifts.length<20){S.gift-=900;r.gifts.push(gift())}}
