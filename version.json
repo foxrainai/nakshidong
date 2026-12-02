@@ -1,7 +1,7 @@
 {
-  "v": 17,
-  "sha256": "2b965a998a005e832e15ab709e5bbba244ca35cffcdf88823dd0528ed6bbb2ec",
-  "note": "축제 상점 별조각: 토큰 160, 주에 10개까지",
+  "v": 18,
+  "sha256": "4628b7f026dbff3c64f31655146dd484180f3068eca9cb5f21e290e0adc19cd6",
+  "note": "꾸미기: 여성용·남성용 헤어 8개씩, 옷 6개씩으로 나눔",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
