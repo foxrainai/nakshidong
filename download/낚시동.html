@@ -314,7 +314,7 @@ const disc=()=>FISH.filter(f=>f.z>=0&&S.codex[f.id]).length;
 const fx=s=>Math.round(s*10)/10;
 const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString();
 const hms=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=s/3600|0,m=(s%3600)/60|0,x=s%60;return(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
-const need=l=>Math.round(40*1.07**l);
+const need=l=>Math.round(70*1.085**l);
 const BOATC=[[1500,30,10,0],[6000,60,25,1],[20000,100,50,3]];
 if(!S.upv){S.rod=Math.min(20,Math.round((S.rod||0)*20/12));S.bait=Math.min(15,Math.round((S.bait||0)*1.5));S.bucket=Math.min(15,Math.round((S.bucket||0)*1.5));S.tank=Math.min(10,Math.round((S.tank||0)*2.5));S.upv=2}
 const UP=[
@@ -1600,7 +1600,7 @@ function upCard(u){const l=S[u.k],mx=l>=u.max,c=u.cost(l);
  <button class="btn" data-a="up" data-k="${u.k}" ${mx||!afford(c)?'disabled':''}>${mx?(u.max>1?'최대':'완료'):(u.pet?'데려오기':'제작')}</button>${mx?'':`<div class="cost">${costHtml(c)}</div>`}${extra}</div>`}
 function vGrow(){return`${vResearch()}<h4>스킬 · 남은 포인트 <span class="num" style="color:var(--au)">${S.sp}</span></h4>
  ${SK.map((s,i)=>{const l=S.sk[i];return`<div class="card"><div><h3>${s.n}<span class="lv">LV ${l}/20</span></h3><p>${s.d} · 지금 ${s.e(l)}</p></div><button class="btn gold" data-a="sk" data-i="${i}" ${S.sp>0&&l<20?'':'disabled'}>+1</button></div>`}).join('')}
- <p class="hint">레벨이 오를 때마다 스킬 포인트 1개, 10레벨마다 별조각을 받아요. 레벨은 끝이 없어요.</p>
+ <p class="hint">레벨이 오를 때마다 스킬 포인트 1개, 10레벨마다 별조각을 받아요. 레벨은 끝이 없어요.${S.sk.every(l=>l>=20)&&S.sp>0?` 스킬을 모두 찍었어요. 남은 포인트 ${S.sp}개는 그대로 모아 두었다가 새 스킬이 생기면 쓸 수 있어요.`:''}</p>
  <h4>장비</h4>${UP.filter(u=>!u.pet).map(upCard).join('')}<h4>동료 — 부두에 함께 있고, 켜둔 동안 15분마다 선물을 가져와요</h4>${UP.filter(u=>u.pet).map(upCard).join('')}${vPets()}`}
 function vQuest(){const d=S.dly,allDone=d.t.every(x=>x.cl);
  const dt=d.t.map((x,i)=>{const v=Math.min(x.n,S.td[x.k]),ok=v>=x.n;return`<div class="card ${x.cl?'done':''}"><div><h3>${DT[x.k].n(x.n)}</h3><p>${x.k==='on'?Math.floor(v/60)+'/'+x.n/60+'분':fmt(v)+'/'+fmt(x.n)}</p></div><button class="btn gold" data-a="dly" data-i="${i}" ${ok&&!x.cl?'':'disabled'}>${x.cl?'받음':'받기'}</button><div class="bar span"><i style="width:${v/x.n*100}%"></i></div><div class="cost">${costHtml(dRw(),false)}</div></div>`}).join('');
