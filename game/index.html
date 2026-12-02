@@ -323,7 +323,7 @@ function rollFish0(b,o=true,z=S.region,minR=0){const w=o?wx:'clear',nt=o&&isNigh
   if(p.length){const f=p[Math.random()*p.length|0];let m=.6+Math.random()*.8;if(Math.random()<.05)m=1.4+Math.random()*.6;
    return{i:f.id,s:Math.round(f.b*m*10)/10,x:(q=>q<shinyP(o)/(S.rsd&&S.rsd[17]?4:8)?2:q<shinyP(o)?1:0)(Math.random())}}}}
 const val=it=>Math.round(FISH[it.i].v*it.s/FISH[it.i].b*(it.x===2?20:it.x?5:1)*(it.t===1?1.3:1)*(S.pWhale?1.15:1)*(1+.03*S.sk[2])*sellMul());
-const rate=()=>S.tankF.reduce((a,it)=>a+val(it)*(it.t===0?1.5:it.t===4?1.2:1),0)*.005*(S.rsd[11]?2:1);
+const rate=()=>S.tankF.reduce((a,it)=>a+val(it)*(it.t===0?1.5:it.t===4?1.2:1),0)*.002*(S.rsd[11]?2:1);
 const disc=()=>FISH.filter(f=>f.z>=0&&S.codex[f.id]).length;
 const fx=s=>Math.round(s*10)/10;
 const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString();
@@ -481,7 +481,7 @@ const MUSR=[[10,'별조각 2개',()=>{S.mat[2]+=2}],[30,'스킬 포인트 2',()=
 const SELL_MUL=.75;
 /* 드론 자동 판매는 수수료를 떼고 줘요 */
 const AUTO_FEE=.2;
-const sellMul=()=>SELL_MUL*(1+.06*S.bld.market)*(1+.005*MUS)*(1+.1*S.mem)*(on('sell')?1.5:1)*(1+(S.rsd[6]?.05:0)+(S.rsd[9]?.08:0))*(S.mut==='rich'?1.5:S.mut==='shiny'?.8:1)*(S.pWhale?1+.01*(petLv('pWhale')-1):1);
+const sellMul=()=>SELL_MUL*(1+.06*S.bld.market)*(1+Math.min(.5,.001*MUS))*(1+.1*S.mem)*(on('sell')?1.5:1)*(1+(S.rsd[6]?.05:0)+(S.rsd[9]?.08:0))*(S.mut==='rich'?1.5:S.mut==='shiny'?.8:1)*(S.pWhale?1+.01*(petLv('pWhale')-1):1);
 const xpMul=()=>(1+.08*S.bld.lab)*(1+.003*MUS)*(1+.05*S.mem)*(1+.02*hearts('tobi'))*(1+(S.rsd[12]?.05:0)+(S.rsd[16]?.1:0))*(shT()>=4?1.05:1);
 /* 요리 */
 const REC=[
@@ -968,7 +968,7 @@ const BOSS=[
  {n:'빙하 일각왕',z:3,s:'horn',c:['#e0f4ff','#ffffff','#8ab8e8'],p:'stripe'},
  {n:'해구의 별고래',z:4,s:'puff',c:['#3a4a8f','#8a9ae0','#ffd166'],p:'glow'}];
 BOSS.forEach((b,i)=>{b.id=100+i;b.r=3});
-const bThr=z=>100+50*(S.boss[z]||0);
+const bThr=z=>200+150*(S.boss[z]||0);
 const bossIcons={};
 function bossIcon(z,sil){const k=z+(sil?'s':'');if(bossIcons[k])return bossIcons[k];const c=document.createElement('canvas');c.width=28;c.height=18;drawFish(c.getContext('2d'),14,9,BOSS[z],1,sil);return bossIcons[k]=c.toDataURL()}
 function bossGauge(z,n){S.bg[z]=(S.bg[z]||0)+n*(S.rsd[5]?1.5:1)*(S.mut==='boss'?2:1);if(!S.bossUp&&S.bg[z]>=bThr(z)&&z===S.region){S.bossUp=z+1;const m=BOSS[z].n+'(이)가 나타났어요! 물속 그림자를 눌러 도전하세요';notify(m);pushToast(`<span style="color:var(--au)">${m}</span>`,1);addLog(m,'#ffd166')}}
@@ -990,8 +990,8 @@ function mgTick(dt){const m=MG;if(!m)return;
  $('mgz').style.bottom=m.zy*100+'%';$('mgz').style.height=m.zs*100+'%';$('mgf').style.bottom=m.fy*100+'%';$('mgp').style.height=Math.max(0,Math.min(1,m.p))*100+'%';$('mgz').classList.toggle('in',inside);
  if(m.p>=1)endBoss(true);else if(m.p<=0)endBoss(false)}
 function endBoss(win){const z=MG.z,b=BOSS[z];MG=null;$('mg').classList.remove('on');S.bossUp=0;
- if(win){const first=!S.boss[z];S.boss[z]=(S.boss[z]||0)+1;bump('b');S.bg[z]=0;const c=[Math.round(5000*(1+z)*(1+S.lvl*.1)),50+30*z,30+20*z,2+z];give(c);S.xp+=need(S.lvl);gainXp({i:0,x:0},true);
-  sfx('catch',3);cheer=2;startle();if(!S.focus)spawnFW(56,34,3);myC={i:0,x:0,b:z+1,t:now()};pushPres();const m=`${b.n} 포획! +${fmt(c[0])}코인, 발광체 ${c[2]}, 별조각 ${c[3]}${first?' (주인 도감 등록)':''}`;addLog(m,'#ffd166');pushToast(`<span style="color:var(--au)">${m}</span>`,1);
+ if(win){const first=!S.boss[z];S.boss[z]=(S.boss[z]||0)+1;bump('b');S.bg[z]=0;const c=first?[Math.round(1000*(1+z)*(1+S.lvl*.03)),50+30*z,30+20*z,2+z]:[Math.round(1000*(1+z)*(1+S.lvl*.03)),Math.round((50+30*z)/3),Math.round((30+20*z)/3),z>=2?1:0];give(c);S.xp+=Math.round(need(S.lvl)/2);gainXp({i:0,x:0},true);
+  sfx('catch',3);cheer=2;startle();if(!S.focus)spawnFW(56,34,3);myC={i:0,x:0,b:z+1,t:now()};pushPres();const m=`${b.n} 포획! +${fmt(c[0])}코인, 발광체 ${c[2]}${c[3]?', 별조각 '+c[3]:''}${first?' (주인 도감 등록)':''}`;addLog(m,'#ffd166');pushToast(`<span style="color:var(--au)">${m}</span>`,1);
   showEl.innerHTML=`<img src="${bossIcon(z)}" alt=""><div><span class="badge sh">주인</span>${first?'<span class="badge">NEW</span>':''}</div><b style="color:var(--au)">${b.n}</b><small>${REG[z].name}의 주인 · ${S.boss[z]}번째 포획</small>`;showEl.classList.add('on');clearTimeout(showTm);showTm=setTimeout(()=>showEl.classList.remove('on'),4500);
   setTimeout(()=>snap(b.n+' 포획'),600)}
  else{S.bg[z]=Math.floor(bThr(z)*.5);pushToast(`<span>${b.n}(이)가 줄을 끊고 달아났어요… 다시 기운을 모으는 중</span>`,1);addLog(b.n+'(을)를 놓쳤어요',null)}
@@ -1835,10 +1835,10 @@ function drawShipFar(g,tier,x,wy,t,L,C){
 }
 /* 배 단계, 가격, 색. 가격은 기본값이고 실제로는 코인 배율(COIN_MUL)이 곱해져요 */
 const SHIPT=[null,
- {n:'작은 돛단배',b:'양동이 +3칸',bs:'양동이 +3칸',d:'나무 선체에 돛 하나. 바다 위의 첫 내 배',c:[4000,10,5,0]},
- {n:'요트',b:'입질 5% 빨라짐',bs:'입질 5% 빨리',d:'하얀 선체에 큰 돛, 작은 선실이 있어요',c:[20000,30,30,5]},
- {n:'유람선',b:'탐사선 시간 10% 단축',bs:'탐사 10% 빨리',d:'엔진과 굴뚝이 달린 2층 배',c:[60000,60,80,20]},
- {n:'크루즈',b:'경험치 +5%, 희귀 이상 확률 조금 ↑',bs:'경험치·희귀 ↑',d:'수영장과 구명보트, 여러 층 객실이 있는 큰 배',c:[150000,100,150,50]}];
+ {n:'작은 돛단배',b:'양동이 +3칸',bs:'양동이 +3칸',d:'나무 선체에 돛 하나. 바다 위의 첫 내 배',c:[5000,10,5,0]},
+ {n:'요트',b:'입질 5% 빨라짐',bs:'입질 5% 빨리',d:'하얀 선체에 큰 돛, 작은 선실이 있어요',c:[35000,30,30,5]},
+ {n:'유람선',b:'탐사선 시간 10% 단축',bs:'탐사 10% 빨리',d:'엔진과 굴뚝이 달린 2층 배',c:[125000,60,80,20]},
+ {n:'크루즈',b:'경험치 +5%, 희귀 이상 확률 조금 ↑',bs:'경험치·희귀 ↑',d:'수영장과 구명보트, 여러 층 객실이 있는 큰 배',c:[300000,100,150,50]}];
 const SHCOL=[{k:'#f4f1ea',n:'흰색',c:1000},{k:'#2a2a3a',n:'검정',c:1500},{k:'#1f2b5c',n:'남색',c:1500},{k:'#5aa8e0',n:'하늘',c:1500},{k:'#8a5a34',n:'나무색',c:1500},
  {k:'#4ec9b0',n:'민트',c:2000},{k:'#3a8a5a',n:'초록',c:2000},{k:'#ffc83c',n:'노랑',c:2000},{k:'#ff8a3c',n:'주황',c:2000},{k:'#c8333c',n:'빨강',c:2000},
  {k:'#e86aa8',n:'분홍',c:2500},{k:'#7a5ac8',n:'보라',c:2500},{k:'#b8c0d0',n:'은색',c:3000},{k:'#d8a830',n:'금색',c:4000}];
@@ -1983,7 +1983,7 @@ function vAqua(){const c=tcap(),cnt={};S.tankF.forEach(it=>cnt[it.i]=(cnt[it.i]|
  ${S.eggs.length?`<h4>알 ${S.eggs.length}개</h4>${S.eggs.map(e=>`<p class="hint" style="margin:0 0 4px">${FISH[e.i].hy&&!S.codex[e.i]?'정체 모를 교배종':FISH[e.i].n}의 알 · ${e.left>0?`부화까지 <span data-end="${now()+e.left*1000}">${hms(e.left*1000)}</span>`:'양동이에 자리가 나면 부화해요'}</p>`).join('')}`:''}
  ${hyHtml()}
  
- <p class="hint">전시한 물고기는 시간이 지나며 평균 크기의 2배까지 자라고(값도 함께 올라요), 같은 종류 두 마리를 넣으면 몇 시간마다 알을 낳아요. 매분 물고기 값의 0.5%가 관람 수입으로 들어와요.</p>`}
+ <p class="hint">전시한 물고기는 시간이 지나며 평균 크기의 2배까지 자라고(값도 함께 올라요), 같은 종류 두 마리를 넣으면 몇 시간마다 알을 낳아요. 매분 물고기 값의 0.2%가 관람 수입으로 들어와요.</p>`}
 function vPort(){const t=now();let ex='';
  if(!S.boat)ex=`<div class="card"><div><h3>탐사선이 없어요</h3><p>배를 만들면 1·4·8시간짜리 탐사를 보내서 물고기와 재료를 가득 가져와요. 앱을 꺼둬도 시간이 흘러요.</p></div><button class="btn" data-a="up" data-k="boat" ${afford(BOATC[0])?'':'disabled'}>만들기</button><div class="cost">${costHtml(BOATC[0])}</div></div>`;
  else if(S.ex){const end=S.ex.start+S.ex.h*3600e3*(S.ex.m||1);ex=S.ex.done?`<div class="card hl"><div><h3>탐사선이 돌아왔어요!</h3><p>${REG[S.ex.z].name} ${S.ex.h}시간 탐사</p></div><button class="btn gold" data-a="exc">보상 받기</button></div>`
@@ -2028,7 +2028,7 @@ function vVillage(){const bl=BLD.map(b=>{const l=S.bld[b.k],mx=l>=5,c=bCost(b,l)
  return`${S.gen?`<h4>${S.gen+1}번째 행성 · 별의 기억 <span class="num" style="color:var(--au)">${S.mem}</span>${S.mut?' · '+MUT.find(m=>m.k===S.mut).n:''}</h4>`:''}<h4>마을 — 지을 때마다 수평선에 건물이 생겨요</h4>${bl}<h4>우주선</h4>${rk}<h4>부두 꾸미기</h4>${dec}`}
 function vCodex(){const sh=Object.keys(S.shiny).length,sb='style="min-height:36px;padding:2px 8px;font-size:14px;margin-top:4px"';
  const rw=MUSR.map(([s,n])=>{const got=S.musR[s],ok=MUS>=s;return`<div class="card ${got?'done':''}"><div><h3>점수 ${s}</h3><p>${n}</p></div><button class="btn gold" data-a="musr" data-i="${s}" ${!got&&ok?'':'disabled'}>${got?'받음':ok?'받기':'진행 중'}</button></div>`}).join('');
- return`<h4>주인 물고기 — 지역마다 물고기를 많이 낚으면 나타나요</h4><div class="grid">${BOSS.map((b,z)=>{const n=S.boss[z]||0;return`<div class="cx ${n?'gold':'un'}"><img src="${bossIcon(z,!n)}" alt="">${n?b.n:'???'}<small>${REG[z].name}</small><small>${n?n+'번 포획 · ':''}기운 ${Math.min(S.bg[z]||0,bThr(z))}/${bThr(z)}</small></div>`}).join('')}</div>${vSpecial()}${vRare()}<h4>박물관 점수 <span class="num" style="color:var(--au)">${MUS}</span> · 판매가 +${(MUS*.5).toFixed(1)}% · 경험치 +${(MUS*.3).toFixed(1)}%</h4>
+ return`<h4>주인 물고기 — 지역마다 물고기를 많이 낚으면 나타나요</h4><div class="grid">${BOSS.map((b,z)=>{const n=S.boss[z]||0;return`<div class="cx ${n?'gold':'un'}"><img src="${bossIcon(z,!n)}" alt="">${n?b.n:'???'}<small>${REG[z].name}</small><small>${n?n+'번 포획 · ':''}기운 ${Math.min(S.bg[z]||0,bThr(z))}/${bThr(z)}</small></div>`}).join('')}</div>${vSpecial()}${vRare()}<h4>박물관 점수 <span class="num" style="color:var(--au)">${MUS}</span> · 판매가 +${Math.min(50,MUS*.1).toFixed(1)}%${MUS>=500?' (최대)':''} · 경험치 +${(MUS*.3).toFixed(1)}%</h4>
  <p class="hint" style="margin:0 0 10px">같은 물고기를 1·10·30·100마리째 기증할 때마다 1·2·3·5점, 이로치를 기증하면 5점. 창고와 양동이에 있는 물고기로 기증해요.</p>
  <h4>발견 <span class="num">${disc()}/40</span> · 이로치 <span class="num">${sh}/40</span> · 무지개 <span class="num">${Object.keys(S.rb).length}/40</span> · 총 <span class="num">${fmt(S.total)}</span>마리</h4>`+REG.map((R,z)=>`<h4>${R.name}</h4><div class="grid">${FISH.filter(f=>f.z===z).map(f=>{const n=S.codex[f.id]||0,d=S.don[f.id]||0,nt=TIER.find(t=>d<t),av=haveF(f.id),hs=S.items.some(it=>it.i===f.id&&it.x);
  return`<div class="cx ${n?'':'un'} ${S.donS[f.id]?'gold':''}"><img src="${icon(f.id,!n,!!S.donS[f.id])}" alt="">${n?f.n:'???'}<small style="color:${RAR[f.r].c}">${RAR[f.r].n}${f.k?' · '+COND[f.k]:''}</small>${n?`<small>${n}마리 · 최대 ${fx(S.best[f.id])}cm${S.shiny[f.id]?' <em class="sh">✦</em>':''}</small><div class="tiers">${TIER.map(t=>`<i class="${d>=t?'on':''}"></i>`).join('')}</div><small>기증 ${d}${nt?'/'+nt:' 완료'}</small><button class="btn alt" ${sb} data-a="note" data-i="${f.id}">노트 ${noteN(f.id)}/3</button>${nt?`<button class="btn" ${sb} data-a="don" data-i="${f.id}" ${av?'':'disabled'}>기증 ${Math.min(av,nt-d)}</button>`:''}${!S.donS[f.id]&&hs?`<button class="btn gold" ${sb} data-a="donS" data-i="${f.id}">✦ 기증</button>`:''}`:''}</div>`}).join('')}</div>`).join('')+`<h4>박물관 보상</h4>${rw}`}

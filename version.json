@@ -1,7 +1,7 @@
 {
-  "v": 19,
-  "sha256": "169f731aa9d1250b533b5b1b44935c0a8a497a6a329f5fc48776a3a272e5c6d8",
-  "note": "골드 조정: 포장마차 자동 준비 3인분, 요리 가격·평판 보너스 낮춤, 펫 선물 줄임",
+  "v": 20,
+  "sha256": "c7a3416400216d62c0ac1007791c29c3171f389302c3bd647aeeabbb97c26978",
+  "note": "골드 조정: 박물관 보너스 상한, 수족관 수입, 주인 물고기 보상 줄임 · 배 가격 올림",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
