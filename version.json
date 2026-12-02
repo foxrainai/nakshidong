@@ -1,7 +1,7 @@
 {
-  "v": 13,
-  "sha256": "fd858ab154fa44edbe7fae14690ccdf4be491e1f4b486e6bf18c6d5462ec60a9",
-  "note": "닉네임 정하기 창 · 이름이 없으면 귀여운 기본 닉네임",
+  "v": 14,
+  "sha256": "e48d72ca9177e9687848e94794dc096ea9a29f9c99e63d9307e56c12e92f53eb",
+  "note": "채팅엔 특별한 물고기만 · 전설·무지개·보스 축하 폭죽 · 수족관 전시 칸과 마릿수 · 등급 테두리 색",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }

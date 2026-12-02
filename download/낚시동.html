@@ -170,6 +170,8 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
 .bgsel{display:flex;flex-wrap:wrap;gap:4px}
 .mnow{align-items:center}.mbtn{display:flex;gap:6px}.mvol{margin:8px 0 0}.mlist{display:grid;gap:8px}.mth{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.mth>b{min-width:88px;font-weight:600}.mtr{display:inline-flex;gap:0}.mtr .btn{min-height:30px;padding:0 9px}.mtr .mx{padding:0 6px;font-size:12px;color:var(--mut)}.mth{flex-wrap:nowrap}.mlist{gap:6px}.mtr.off>button:first-child{opacity:.45;text-decoration:line-through}
 .chl{color:var(--mut);font-size:14px;align-self:center}
+.tsum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tchip{display:inline-flex;align-items:center;gap:4px;background:var(--p2);border:2px solid var(--ln);padding:2px 8px 2px 4px;font-size:14px}.tchip img{width:24px;height:24px;image-rendering:pixelated}.tchip.pair{border-color:var(--pk)}.tchip em{color:var(--pk);font-style:normal;font-size:12px}.tchip small{color:var(--mut);font-size:11px}
+.tslots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.tslot{background:var(--p2);border:2px solid var(--ln);padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;cursor:pointer;color:var(--ink);font:inherit}.tslot:hover{border-color:var(--mut)}.tslot img{width:28px;height:28px;image-rendering:pixelated}.tslot small{font-size:11px;color:var(--mut)}.tslot{position:relative}.tpair{position:absolute;top:0;right:2px;color:var(--pk);font-style:normal;font-size:11px;line-height:1}.tslot.empty{border-style:dashed;min-height:48px;opacity:.5;cursor:default}
 </style></head><body>
 <header>
   <h1>낚시동</h1>
@@ -806,7 +808,7 @@ function hook(p){cur=rollFish(p?1:0);perf=p;if(S.bf.bait>0)S.bf.bait--;setPh('re
 function land(){const f=FISH[cur.i],isNew=!S.codex[cur.i],g=addFish(cur);sfx('catch',f.r);if(f.r>=1||Math.random()<.3)startle();gainXp(cur,true);bump('c');if(f.r>=2)bump('r');if(perf)bump('p');
  toast(cur,perf);if(g)toastTxt('드론이 '+fmt(g)+'코인에 팔았어요');
  if(f.r===3||cur.x)notify(`${cur.x===2?'무지개 이로치 ':cur.x?'이로치 ':'전설 '}${f.n}을(를) 낚았어요!`);if(f.r>=2||cur.x||isNew){addLog(`${cur.x===2?'✦ 무지개 이로치 ':cur.x?'✦ 이로치 ':''}${f.n} ${fx(cur.s)}cm${isNew?' (새로 발견)':''}`,RAR[f.r].c)}
- if(f.r>=2||isNew||cur.x||cur.s>=f.b*1.4)showcase(cur,isNew);if(f.r>=2||cur.x)cheer=1.2;coopCatch(cur);bossGauge(S.region,1);S.tok+=([1,2,4,10][f.r]+(f.ev!=null?5:0))*(S.mut==='fest'?2:1);if(evNow().k==='cup'){if(!S.cup||S.cup.wk!==S.wk)S.cup={wk:S.wk,best:0};const sc=Math.round(cur.s/f.b*100*(1+f.r*.5));if(sc>S.cup.best){S.cup.best=sc;netSubmit();if(sc>=120)pushToast('<span style="color:var(--au)">대회 신기록 '+sc+'점!</span>',1)}}if(f.r===3||cur.x===2){const cap=(cur.x===2?'무지개 이로치 ':'')+f.n;setTimeout(()=>snap(cap),700)}cur=null;
+ if(f.r>=2||isNew||cur.x||cur.s>=f.b*1.4)showcase(cur,isNew);if(f.r>=2||cur.x)cheer=1.2;if((f.r>=3||cur.x===2)&&!S.focus)spawnFW(56,34,f.r>=3&&cur.x?3:2);coopCatch(cur);bossGauge(S.region,1);S.tok+=([1,2,4,10][f.r]+(f.ev!=null?5:0))*(S.mut==='fest'?2:1);if(evNow().k==='cup'){if(!S.cup||S.cup.wk!==S.wk)S.cup={wk:S.wk,best:0};const sc=Math.round(cur.s/f.b*100*(1+f.r*.5));if(sc>S.cup.best){S.cup.best=sc;netSubmit();if(sc>=120)pushToast('<span style="color:var(--au)">대회 신기록 '+sc+'점!</span>',1)}}if(f.r===3||cur.x===2){const cap=(cur.x===2?'무지개 이로치 ':'')+f.n;setTimeout(()=>snap(cap),700)}cur=null;
  if(S.items.length>=cap()){setPh('full',0);addLog('양동이가 가득 차서 낚시를 쉬고 있어요','#ff8fa8')}else setPh('cast',.7);render();save()}
 function pill(){const e=$('pill');e.classList.toggle('hot',ph==='bite');
  e.textContent={cast:'찌를 던지는 중…',wait:'기다리는 중… (눌러서 찌 흔들기)',bite:'입질! 지금 누르면 더 좋은 물고기',reel:'낚았다!',full:'양동이가 가득 찼어요 — 팔거나 분해해 주세요'}[ph]}
@@ -985,7 +987,7 @@ function mgTick(dt){const m=MG;if(!m)return;
  if(m.p>=1)endBoss(true);else if(m.p<=0)endBoss(false)}
 function endBoss(win){const z=MG.z,b=BOSS[z];MG=null;$('mg').classList.remove('on');S.bossUp=0;
  if(win){const first=!S.boss[z];S.boss[z]=(S.boss[z]||0)+1;bump('b');S.bg[z]=0;const c=[Math.round(5000*(1+z)*(1+S.lvl*.1)),50+30*z,30+20*z,2+z];give(c);S.xp+=need(S.lvl);gainXp({i:0,x:0},true);
-  sfx('catch',3);cheer=2;startle();const m=`${b.n} 포획! +${fmt(c[0])}코인, 발광체 ${c[2]}, 별조각 ${c[3]}${first?' (주인 도감 등록)':''}`;addLog(m,'#ffd166');pushToast(`<span style="color:var(--au)">${m}</span>`,1);
+  sfx('catch',3);cheer=2;startle();if(!S.focus)spawnFW(56,34,3);myC={i:0,x:0,b:z+1,t:now()};pushPres();const m=`${b.n} 포획! +${fmt(c[0])}코인, 발광체 ${c[2]}, 별조각 ${c[3]}${first?' (주인 도감 등록)':''}`;addLog(m,'#ffd166');pushToast(`<span style="color:var(--au)">${m}</span>`,1);
   showEl.innerHTML=`<img src="${bossIcon(z)}" alt=""><div><span class="badge sh">주인</span>${first?'<span class="badge">NEW</span>':''}</div><b style="color:var(--au)">${b.n}</b><small>${REG[z].name}의 주인 · ${S.boss[z]}번째 포획</small>`;showEl.classList.add('on');clearTimeout(showTm);showTm=setTimeout(()=>showEl.classList.remove('on'),4500);
   setTimeout(()=>snap(b.n+' 포획'),600)}
  else{S.bg[z]=Math.floor(bThr(z)*.5);pushToast(`<span>${b.n}(이)가 줄을 끊고 달아났어요… 다시 기운을 모으는 중</span>`,1);addLog(b.n+'(을)를 놓쳤어요',null)}
@@ -1295,7 +1297,8 @@ function onRoom(ps){others=ps.filter(p=>!p.isMe&&p.kind==='viewer').slice(0,11);
   const pr=p.presence||{},nm=String(pr.n||'친구').slice(0,12);if(pr.mu)ytAdopt(pr.mu,true);if(seenC[p.peer]===undefined&&!pr.c)seenC[p.peer]=null;if(seenE[p.peer]===undefined&&!pr.em)seenE[p.peer]=null;
   if(Array.isArray(pr.say))for(const m of pr.say.slice(-3)){if(!m||typeof m.m!=='string')continue;const key=p.peer+':'+m.id;if(seenSay[key])continue;seenSay[key]=1;if(!muted[p.peer]){const txt=m.m.slice(0,60);addChat(nm,txt);bubT[p.peer]={m:txt,t:now()}}}
   if(pr.em&&pr.em.t&&seenE[p.peer]!==pr.em.t){if(seenE[p.peer]!==undefined)eAt[p.peer]=now();seenE[p.peer]=pr.em.t}
-  if(pr.c&&pr.c.t&&seenC[p.peer]!==pr.c.t){const first=seenC[p.peer]===undefined;seenC[p.peer]=pr.c.t;if(!first)cAt[p.peer]=now();const f=FISH[pr.c.i|0];if(!first&&f&&(f.r>=2||pr.c.x))addChat(null,`${nm}님이 ${pr.c.x===2?'무지개 이로치 ':pr.c.x?'이로치 ':''}${f.n}을(를) 낚았어요!`)}}
+  if(pr.c&&pr.c.t&&seenC[p.peer]!==pr.c.t){const first=seenC[p.peer]===undefined;seenC[p.peer]=pr.c.t;if(!first)cAt[p.peer]=now();const f=FISH[pr.c.i|0],bz=pr.c.b|0;if(!first&&bz&&BOSS[bz-1]){addChat(null,`🎉 ${nm}님이 보스 ${BOSS[bz-1].n}을(를) 잡았어요!`);fwAtPeer(p.peer,3)}
+   else if(!first&&f&&(f.r>=3||pr.c.x)){addChat(null,`${nm}님이 ${pr.c.x===2?'무지개 이로치 ':pr.c.x?'이로치 ':''}${f.r>=3?'전설 ':''}${f.n}을(를) 낚았어요!`);if(f.r>=3||pr.c.x===2)fwAtPeer(p.peer,f.r>=3&&pr.c.x?3:2)}}}
  renderCoop();ytUI()}
 let chatMem=[];try{const cm=JSON.parse(localStorage.getItem('nakshi-chat')||'null');if(cm&&Date.now()-cm.t<180000&&Array.isArray(cm.l)){chatMem=cm.l.slice(-40);if(Array.isArray(cm.k))for(const k of cm.k)if(typeof k==='string')seenSay[k]=1}}catch(e){}
 let quietJoin=false;function restoreChat(){const l=chatMem;chatMem=[];if(l.length)quietJoin=true;for(const x of l)if(x&&typeof x.m==='string')addChat(typeof x.w==='string'?x.w:null,x.m)}
@@ -1327,15 +1330,24 @@ function drawEmo(k,x,y){P(x-5,y-4,11,9,'#141428');P(x-4,y-3,9,7,'#ffffff');const
  else if(k==='clap'){P(x-3,y-2,1,1,c);P(x+3,y-1,1,1,c);P(x-1,y+1,1,1,c);P(x+1,y-2,1,1,c);P(x+2,y+2,1,1,c);P(x-2,y+2,1,1,c)}
  else if(k==='lol'){P(x-3,y,1,1,c);P(x-2,y-1,1,1,c);P(x-1,y,1,1,c);P(x+1,y,1,1,c);P(x+2,y-1,1,1,c);P(x+3,y,1,1,c)}
  else{P(x-2,y-2,1,4,c);P(x-1,y-2,1,4,c);P(x,y-2,1,4,c);P(x+1,y-1,1,3,c);P(x-2,y+2,4,1,c)}}
+/* 축하 폭죽: 전설 이상·무지개·보스를 잡으면 그 사람 머리 위에서 터져요 */
+const FW=[];const FWC=['#ff7ab6','#ffd166','#5ef2d6','#8fd8ff','#ff8a5c','#ffffff','#b48cff'];
+function spawnFW(x,y,n){const t=performance.now();for(let k=0;k<(n||2);k++){const cx=x+(Math.random()-.5)*16,cy=y-Math.random()*8,t0=t+k*380,col=FWC[Math.random()*FWC.length|0],col2=FWC[Math.random()*FWC.length|0],ps=[];
+ for(let i=0;i<18;i++){const a=i/18*6.283+Math.random()*.2,v=10+Math.random()*7;ps.push([Math.cos(a)*v,Math.sin(a)*v,i%3?col:col2])}FW.push({cx,cy,t0,ps})}
+ if(FW.length>40)FW.splice(0,FW.length-40);if(typeof sfx==='function')setTimeout(()=>sfx('flutter'),120)}
+function fwAtPeer(peer,n){const s=slotOf[peer];if(s==null||S.focus)return;const[x,y]=slotPos(s);spawnFW(x+3,y-14,n)}
+function drawFW(){const t=performance.now();for(let i=FW.length-1;i>=0;i--){const f=FW[i],k=(t-f.t0)/1000;if(k<0)continue;if(k>1.6){FW.splice(i,1);continue}
+ if(k<.25){P(f.cx,f.cy+8-k*32,1,2,'#fff6c0');continue}const e=k-.25,a=Math.max(0,1-e/1.35);ctx.globalAlpha=a;
+ for(const[vx,vy,c]of f.ps){const px=f.cx+vx*(1-Math.exp(-e*3))/1.1,py=f.cy+vy*(1-Math.exp(-e*3))/1.1+e*e*6;P(px,py,1,1,c);if(e<.5)P(px-vx*.04,py-vy*.04,1,1,c)}ctx.globalAlpha=1}}
 function drawOthers(){const t=now();
  for(const p of others){const s=slotOf[p.peer];if(s==null)continue;const[x,y]=slotPos(s),pr=p.presence||{},o=OUT.find(q=>q.k===pr.o)||OUT[0];
   P(x-5,y+6,17,1,'#c9a07a');P(x-4,y+7,15,2,'#8a5a3a');P(x-2,y+9,11,1,'#4a3022');
   spr(MINI,{o:'#141428',g:o.g,h:'#ffffff',f:'#ffd9b8',s:o.s,d:o.d},x,y);
   for(let i=0;i<=8;i++)P(x+6+i,y+4-i,1,1,i>6?'#c9a07a':'#6a4a3a');
   const bx=x+20,by=y+9;ctx.globalAlpha=.6;for(let i=0;i<=8;i++)P(x+14+(bx-x-14)*i/8,y-4+(by-y+4)*i/8+Math.sin(Math.PI*i/8)*2,1,1,'#e8ecff');ctx.globalAlpha=1;P(bx-1,by-1,2,1,'#ff4f6e');P(bx-1,by,2,1,'#ffffff');
-  const c=pr.c,ca=cAt[p.peer];if(c&&ca&&t-ca<2200&&FISH[c.i|0]){const k=(t-ca)/2200;drawFish(ctx,(x+3)|0,(y-4-Math.sin(Math.PI*Math.min(1,k*1.5))*10)|0,FISH[c.i|0],-1,false,c.x===2?2:c.x?1:0)}
+  const c=pr.c,ca=cAt[p.peer];if(c&&!c.b&&ca&&t-ca<2200&&FISH[c.i|0]){const k=(t-ca)/2200;drawFish(ctx,(x+3)|0,(y-4-Math.sin(Math.PI*Math.min(1,k*1.5))*10)|0,FISH[c.i|0],-1,false,c.x===2?2:c.x?1:0)}
   const e=pr.em,ea=eAt[p.peer];if(e&&ea&&t-ea<4000)drawEmo(String(e.k),x+3,y-12)}
- if(myE&&t-myE.t<4000)drawEmo(myE.k,55,50)}
+ if(myE&&t-myE.t<4000)drawEmo(myE.k,55,50);drawFW()}
 
 /* ---------- 유튜브 같이 듣기 ---------- */
 let MU=null,ytP=null,ytReady=false,ytLoading=false,ytCur='',ytState=-1,ytDur=0,ytAdvKey='',ytTitle='',ytFail='';
@@ -1668,9 +1680,9 @@ function groups(){const g={};S.items.forEach(it=>{const k=gkey(it);(g[k]=g[k]||[
 function vBucket(){const n=S.items.length,c=cap(),tv=S.items.reduce((a,it)=>a+val(it),0),tf=S.tankF.length>=tcap();
  return`<div class="cap"><span>양동이 <span class="num">${n}/${c}</span></span><div class="bar ${n>=c?'full':''}"><i style="width:${n/c*100}%"></i></div></div>
  <div class="row2"><button class="btn" data-a="sellAll" ${n?'':'disabled'}>모두 판매 +${fmt(tv)}</button><button class="btn alt" data-a="disAll" ${n?'':'disabled'}>모두 분해</button>${stCap()?`<button class="btn alt" data-a="stoAll" ${n?'':'disabled'}>모두 창고로</button>`:''}</div>
- ${n?groups().map(([k,a])=>{const f=FISH[a[0].i],sh=a[0].x,mx=Math.max(...a.map(x=>x.s)),sv=a.reduce((p,x)=>p+val(x),0);
+ ${n?groups().map(([k,a])=>{const f=FISH[a[0].i],sh=a[0].x,mx=Math.max(...a.map(x=>x.s)),sv=a.reduce((p,x)=>p+val(x),0),tn=S.tankF.filter(x=>x.i===f.id).length;
   return`<div class="it"><img src="${icon(f.id,false,sh)}" alt=""><div><b>${f.n}${sh?` <em class="sh">${sh===2?'✦ 무지개 이로치':'✦ 이로치'}</em>`:''}</b><small><span style="color:${RAR[f.r].c}">${RAR[f.r].n}</span> · 최대 ${fx(mx)}cm · 합계 ${fmt(sv)}코인</small></div><span class="n">×${a.length}</span>
-  <div class="acts"><button class="btn" data-a="sell" data-k="${k}">판매</button><button class="btn alt" data-a="dis" data-k="${k}">분해</button><button class="btn alt" data-a="put" data-k="${k}" ${tf?'disabled':''}>수족관에 전시</button>${!sh&&stCap()?`<button class="btn alt" data-a="sto" data-k="${k}">창고로</button>`:''}</div></div>`}).join('')
+  <div class="acts"><button class="btn" data-a="sell" data-k="${k}">판매</button><button class="btn alt" data-a="dis" data-k="${k}">분해</button><button class="btn alt${!tf&&tn===1?' gold':''}" data-a="put" data-k="${k}" ${tf?'disabled':''} title="수족관에 지금 ${tn}마리 있어요">${tf?'수족관 꽉 참':tn===0?'수족관에 전시 (첫 마리)':tn===1?'전시하면 한 쌍! (1→2마리)':`수족관에 전시 (${tn}→${tn+1}마리)`}</button>${!sh&&stCap()?`<button class="btn alt" data-a="sto" data-k="${k}">창고로</button>`:''}</div></div>`}).join('')
  :'<p class="hint">아직 비어 있어요. 낚시꾼이 알아서 낚고 있으니 그냥 두셔도 돼요.</p>'}
  <p class="hint">${S.drone?'드론이 양동이가 차면 알아서 정리해요. 드론이 팔면 배달 수수료 '+Math.round(AUTO_FEE*100)+'%를 떼요. 직접 팔면 수수료가 없어요. 설정은 성장 탭에서 바꿀 수 있어요.':'양동이가 차면 낚시가 멈춰요. 성장 탭의 배달 드론을 만들면 하루 종일 쉬지 않고 낚아요.'} 입질(!) 때 화면을 누르면 확률을 한 번 더 굴려요.</p>${vStore()}`}
 function upCard(u){const l=S[u.k],mx=l>=u.max,c=u.cost(l);
@@ -1694,11 +1706,13 @@ function vQuest(){const d=S.dly,allDone=d.t.every(x=>x.cl);
 function vAqua(){const c=tcap(),cnt={};S.tankF.forEach(it=>cnt[it.i]=(cnt[it.i]||0)+1);const pairs=Object.keys(cnt).filter(k=>cnt[k]>=2);
  return`<canvas id="tank" width="160" height="90"></canvas>
  <div class="cap"><span>전시 <span class="num">${S.tankF.length}/${c}</span></span><div class="bar"><i style="width:${S.tankF.length/c*100}%"></i></div><span>관람 수입 <span class="num">${rate()<100?rate().toFixed(1):fmt(rate())}</span>/분</span></div>
+ ${S.tankF.length?`<div class="tsum">${Object.keys(cnt).map(k=>{const f=FISH[k],n2=cnt[k];return`<span class="tchip" style="border-color:${RAR[f.r].c}" title="${f.n} ${n2}마리${n2>=2?' · 번식 중':' · 한 마리 더 넣으면 알을 낳아요'}"><img src="${icon(f.id,false,0)}" alt="">${f.n} <b>×${n2}</b>${n2>=2?' <em>♥ 번식</em>':' <small>+1이면 한 쌍</small>'}</span>`}).join('')}</div>`:''}
+ ${S.tankF.length?`<p class="hint" style="margin:0 0 4px">테두리 색은 등급이고 ♥는 번식 중이에요. 칸을 누르면 양동이로 옮기고, 점선 칸은 빈 자리예요.</p><div class="tslots">${S.tankF.map((it,i)=>[it,i]).sort((p,q)=>p[0].i-q[0].i||q[0].s-p[0].s).map(([it,i])=>{const f=FISH[it.i],n2=cnt[it.i];return`<button type="button" class="tslot" style="border-color:${RAR[f.r].c}" data-a="take" data-i="${i}" title="${f.n} · ${RAR[f.r].n} · ${fx(it.s)}cm${it.s>=f.b*2?' (다 자람)':''}${it.t>=0?' · '+TR[it.t].n:''} · 분당 ${(val(it)*.005).toFixed(1)}코인 · 눌러서 양동이로">${n2>=2?'<i class="tpair" title="번식 중">♥</i>':''}<img src="${icon(f.id,false,it.x)}" alt="${f.n}"><small>${it.x?'✦':''}${fx(it.s)}cm</small></button>`}).join('')}${Array.from({length:Math.max(0,c-S.tankF.length)},()=>'<div class="tslot empty" title="빈 자리"></div>').join('')}</div>`
+:'<p class="hint">수족관이 비어 있어요. 양동이에서 "수족관에 전시"를 누르면 여기서 헤엄쳐요.</p>'}
  ${pairs.length?`<h4>번식 중</h4>${pairs.map(k=>`<p class="hint" style="margin:0 0 4px">${FISH[k].n} 한 쌍 · 다음 알까지 약 ${hms((brPeriod()-(S.br[k]||0))*1000)}</p>`).join('')}`:''}
  ${S.eggs.length?`<h4>알 ${S.eggs.length}개</h4>${S.eggs.map(e=>`<p class="hint" style="margin:0 0 4px">${FISH[e.i].hy&&!S.codex[e.i]?'정체 모를 교배종':FISH[e.i].n}의 알 · ${e.left>0?`부화까지 <span data-end="${now()+e.left*1000}">${hms(e.left*1000)}</span>`:'양동이에 자리가 나면 부화해요'}</p>`).join('')}`:''}
- ${hyHtml()}<h4>전시 중</h4>
- ${S.tankF.length?S.tankF.map((it,i)=>{const f=FISH[it.i];return`<div class="it"><img src="${icon(f.id,false,it.x)}" alt=""><div><b>${f.n}${it.x?' <em class="sh">✦</em>':''}</b><small><span style="color:${RAR[f.r].c}">${RAR[f.r].n}</span> · ${fx(it.s)}cm${it.s>=f.b*2?' (다 자람)':''}${it.t>=0?' · <span style="color:var(--au)">'+TR[it.t].n+'</span>':''} · 분당 ${(val(it)*.005).toFixed(1)}코인</small></div><span></span><div class="acts"><button class="btn alt" data-a="take" data-i="${i}">양동이로 옮기기</button></div></div>`}).join('')
- :'<p class="hint">수족관이 비어 있어요. 양동이에서 "수족관에 전시"를 누르면 여기서 헤엄쳐요.</p>'}
+ ${hyHtml()}
+ 
  <p class="hint">전시한 물고기는 시간이 지나며 평균 크기의 2배까지 자라고(값도 함께 올라요), 같은 종류 두 마리를 넣으면 몇 시간마다 알을 낳아요. 매분 물고기 값의 0.5%가 관람 수입으로 들어와요.</p>`}
 function vPort(){const t=now();let ex='';
  if(!S.boat)ex=`<div class="card"><div><h3>탐사선이 없어요</h3><p>배를 만들면 1·4·8시간짜리 탐사를 보내서 물고기와 재료를 가득 가져와요. 앱을 꺼둬도 시간이 흘러요.</p></div><button class="btn" data-a="up" data-k="boat" ${afford(BOATC[0])?'':'disabled'}>만들기</button><div class="cost">${costHtml(BOATC[0])}</div></div>`;
