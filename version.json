@@ -1,7 +1,7 @@
 {
-  "v": 15,
-  "sha256": "8d660004b275224d810aa91d79ac4810cc958aa8a22dcd6f06cdbb5f5aa82545",
-  "note": "친구가 꾸민 모습으로 배에 앉아 보이기 · 수족관 종류별/전시 칸 나누기와 칩 눌러 빼기",
+  "v": 16,
+  "sha256": "2561055ff038b21c9d6ae2ad12e1a351e11a881ff2d3d123245429d55036af33",
+  "note": "내 배: 돛단배·요트·유람선·크루즈, 크루즈 탭, 배 색 꾸미기, 단계별 버프, 수평선에 내 배",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
