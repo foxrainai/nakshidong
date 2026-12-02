@@ -580,7 +580,7 @@ function audioInit(){if(AC)return true;try{AC=new(window.AudioContext||window.we
  AU.master=AC.createGain();AU.master.gain.value=0;AU.master.connect(AC.destination);
  for(const k of['mus','amb','fx']){AU[k]=AC.createGain();AU[k].gain.value=vol(k);AU[k].connect(AU.master)}
  AU.wave=loopNoise('brown','lowpass',520);AU.rain=loopNoise('white','highpass',1800);AU.wind=loopNoise('brown','bandpass',380,.6);
- const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.11;lg.gain.value=.05;lfo.connect(lg).connect(AU.wave.gain);lfo.start();return true}
+ const lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.11;lg.gain.value=.05;AU.lfo=lg;lfo.connect(lg).connect(AU.wave.gain);lfo.start();return true}
 function tone(f,d,type,v,t0,f2,bus){if(!AC||!S.snd)return;const t=AC.currentTime+(t0||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AU[bus]||AU.fx);o.start(t);o.stop(t+d+.05)}
 function noiseBurst(d,fq,v){if(!AC||!S.snd)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=AU.nb||(AU.nb=noiseBuf('white'));const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(AU.fx);s.start(t,Math.random()*2);s.stop(t+d)}
@@ -592,7 +592,7 @@ function sfx(k,r){if(!AC||!S.snd)return;
  else if(k==='flutter')noiseBurst(.35,2600,.04);
  else if(k==='coin')[0,7].forEach((n,i)=>tone(nf(24+n),.12,'square',.025,i*.06))}
 function soundTick(dt){if(!AC||!S.snd)return;AU.acc+=dt;if(AU.acc<.25)return;dt=AU.acc;AU.acc=0;const t=AC.currentTime;
- AU.master.gain.setTargetAtTime(.7*vol('all'),t,.3);for(const k of['mus','amb','fx'])AU[k].gain.setTargetAtTime(vol(k),t,.2);AU.wave.gain.setTargetAtTime(.08,t,.8);AU.rain.gain.setTargetAtTime(wx==='rain'?.045:0,t,1.5);AU.wind.gain.setTargetAtTime(wx==='snow'||wx==='fog'?.11:.015,t,1.5);
+ AU.master.gain.setTargetAtTime(.7*vol('all'),t,.3);for(const k of['mus','amb','fx'])AU[k].gain.setTargetAtTime(vol(k),t,.2);ambSet('wave',AU.wave,.08,t,.8);ambSet('rain',AU.rain,wx==='rain'?.045:0,t,1.5);AU.wind.gain.setTargetAtTime(wx==='snow'||wx==='fog'?.11:.015,t,1.5);
  if(isNight()){AU.chirp-=dt;if(AU.chirp<=0){AU.chirp=.6+Math.random()*1.8;const f=3800+Math.random()*900;for(let i=0;i<3;i++)tone(f,.04,'sine',.02,i*.07,0,'amb')}}
  else if(wx!=='rain'){AU.bird-=dt;if(AU.bird<=0){AU.bird=6+Math.random()*12;const b=2200+Math.random()*800,n=2+(Math.random()*3|0);for(let i=0;i<n;i++)tone(b+i*150,.09,'sine',.028,i*.13,b*1.4,'amb')}}
  AU.rg=(AU.rg||2)-dt;if(AU.rg<=0){const z=S.region;AU.rg=3+Math.random()*6;
@@ -608,8 +608,8 @@ if(!S.vol||typeof S.vol!=='object'){S.vol={all:.8,mus:S.snd===1?0:.6,amb:.8,fx:.
 const vol=k=>{const v=+((S.vol||{})[k]);return isFinite(v)?Math.max(0,Math.min(1,v)):.8};
 function sndBtn(){const b=$('snd');if(b)b.textContent=S.snd?'설정':'설정 · 소리 꺼짐'}
 function openSnd(){$('mt').textContent='설정';const mb=$('mb');const rows=[['all','전체'],['mus','배경 음악'],['amb','자연음 (파도·비·새)'],['fx','효과음 (낚시·동전)'],['yt','유튜브 같이 듣기']];
- mb.innerHTML=`<div class="row2" style="margin:0 0 10px"><button class="btn ${S.snd?'on':'alt'}" type="button" id="sndon">${S.snd?'소리 켜짐':'소리 꺼짐'}</button></div>`+rows.map(([k,n])=>`<label class="vrow"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vk="${k}" value="${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}"><b>${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}</b></label>`).join('')+'<p class="hint">유튜브 음량은 나한테만 적용돼요. 유튜브가 나오는 동안에는 배경 음악이 잠깐 쉬어요.</p>'+`<h4 style="margin:12px 0 6px">배경 음악</h4><div class="bgsel">${BGMM.map(([k,n])=>`<button type="button" class="btn sm ${S.bgm===k?'on':'alt'}" data-bgm="${k}">${n}</button>`).join('')}</div><p class="hint" id="bgnow" style="margin:6px 0 0">${bgNowTxt()}</p><p class="hint" style="margin:2px 0 0">자동은 낮엔 시티팝, 아침·저녁엔 재즈, 비·눈·안개엔 로파이, 밤엔 몽환적인 밤이 나와요.</p>`+`<h4 style="margin:12px 0 6px">절전 모드</h4><div class="row2" style="margin:0"><button class="btn ${S.focus?'on':'alt'}" type="button" id="focuson">${S.focus?'절전 모드 켜짐':'절전 모드 꺼짐'}</button></div><p class="hint">켜 두고 다른 일을 할 때 쓰세요. 화면을 덜 자주 그리고 자잘한 알림과 계절 효과를 줄여요. 전설 물고기 같은 중요한 알림은 그대로 나와요.</p>`;
- $('sndon').onclick=()=>{setSnd(S.snd?0:2);openSnd()};$('focuson').onclick=()=>{S.focus=S.focus?0:1;save();openSnd()};mb.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>{S.bgm=b.dataset.bgm;save();BG.gest=true;openSnd()});
+ mb.innerHTML=`<div class="row2" style="margin:0 0 10px"><button class="btn ${S.snd?'on':'alt'}" type="button" id="sndon">${S.snd?'소리 켜짐':'소리 꺼짐'}</button></div>`+rows.map(([k,n])=>`<label class="vrow"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vk="${k}" value="${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}"><b>${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}</b></label>`).join('')+[['wave','won','파도 소리'],['rain','ron','빗소리']].map(([k,o,n])=>`<label class="vrow"><span>${n} <button type="button" class="btn sm ${S.av[o]!==0?'on':'alt'}" data-aon="${o}" style="min-height:24px;padding:0 8px;margin-left:4px">${S.av[o]!==0?'켜짐':'꺼짐'}</button></span><input type="range" min="0" max="100" step="5" data-ak="${k}" value="${Math.round((S.av[k]==null?1:S.av[k])*100)}"><b>${Math.round((S.av[k]==null?1:S.av[k])*100)}</b></label>`).join('')+'<p class="hint">파도 소리와 빗소리는 자연음 음량 안에서 따로 조절돼요. 유튜브 음량은 나한테만 적용돼요. 유튜브가 나오는 동안에는 배경 음악이 잠깐 쉬어요.</p>'+`<h4 style="margin:12px 0 6px">배경 음악</h4><div class="bgsel">${BGMM.map(([k,n])=>`<button type="button" class="btn sm ${S.bgm===k?'on':'alt'}" data-bgm="${k}">${n}</button>`).join('')}</div><p class="hint" id="bgnow" style="margin:6px 0 0">${bgNowTxt()}</p><p class="hint" style="margin:2px 0 0">자동은 낮엔 시티팝, 아침·저녁엔 재즈, 비·눈·안개엔 로파이, 밤엔 몽환적인 밤이 나와요.</p>`+`<h4 style="margin:12px 0 6px">절전 모드</h4><div class="row2" style="margin:0"><button class="btn ${S.focus?'on':'alt'}" type="button" id="focuson">${S.focus?'절전 모드 켜짐':'절전 모드 꺼짐'}</button></div><p class="hint">켜 두고 다른 일을 할 때 쓰세요. 화면을 덜 자주 그리고 자잘한 알림과 계절 효과를 줄여요. 전설 물고기 같은 중요한 알림은 그대로 나와요.</p>`;
+ $('sndon').onclick=()=>{setSnd(S.snd?0:2);openSnd()};$('focuson').onclick=()=>{S.focus=S.focus?0:1;save();openSnd()};mb.querySelectorAll('[data-ak]').forEach(r=>r.oninput=()=>{S.av[r.dataset.ak]=+r.value/100;r.nextElementSibling.textContent=r.value;save()});mb.querySelectorAll('[data-aon]').forEach(b=>b.onclick=e=>{e.preventDefault();const o=b.dataset.aon;S.av[o]=S.av[o]===0?1:0;save();openSnd()});mb.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>{S.bgm=b.dataset.bgm;save();BG.gest=true;openSnd()});
  mb.querySelectorAll('[data-vk]').forEach(r=>r.oninput=()=>{const k=r.dataset.vk,v=+r.value;r.nextElementSibling.textContent=v;
   if(k==='yt'){S.ytVol=v;S.ytMute=false;ytVol();ytUI();const y=$('ytvol');if(y)y.value=v}else{S.vol[k]=v/100;if(k==='all')ytVol();if(AC&&AU[k==='all'?'master':k]){if(k==='all')AU.master.gain.setTargetAtTime(.7*vol('all'),AC.currentTime,.05);else AU[k].gain.setTargetAtTime(vol(k),AC.currentTime,.05)}
    if(v>0&&!S.snd)setSnd(2)}save()});
@@ -648,6 +648,18 @@ function bgTick(){if(!AC)return;const want=bgWant()&&BG.gest&&AC.state==='runnin
 const bgNowTxt=()=>BG.track?`지금 나오는 곡: ${BGMT[BG.track.th].n} ${BG.track.n}`:S.bgm==='synth'?'코드로 만든 배경음이 나와요':ytOn()?'유튜브 같이 듣기 중이라 쉬고 있어요':!S.snd?'소리가 꺼져 있어요':'곡을 불러오는 중이에요';
 document.addEventListener('pointerdown',()=>{BG.gest=true},{capture:true});document.addEventListener('keydown',()=>{BG.gest=true},{capture:true});
 
+/* ---------- 실제 녹음된 자연음 (파도·비) ----------
+   GitHub의 sfx/ 폴더에서 한 번 받아 저장하고, 이음새 없이 반복 재생해요. 못 받으면 코드로 만든 소리를 써요. */
+const SFX_BASE=BGM_BASE.replace(/music\/$/,'sfx/');
+const AMBF={wave:{v:.35},rain:{v:.6}};
+async function ambLoad(k){const A=AMBF[k];if(A.st)return;A.st=1;
+ try{const u=SFX_BASE+k+'.m4a';let r=null;try{if(window.caches){const c=await caches.open('nakshi-bgm-v1');r=await c.match(u);if(!r){const n=await fetch(u);if(!n.ok)throw 0;await c.put(u,n.clone());r=n}}}catch(e){r=null}
+  if(!r){r=await fetch(u);if(!r.ok)throw 0}
+  const buf=await AC.decodeAudioData(await r.arrayBuffer());const src=AC.createBufferSource();src.buffer=buf;src.loop=true;const g=AC.createGain();g.gain.value=0;src.connect(g).connect(AU.amb);src.start();A.g=g;A.st=2}
+ catch(e){A.st=0;A.retry=Date.now()}}
+if(!S.av||typeof S.av!=='object')S.av={wave:1,rain:1,won:1,ron:1};
+const avol=k=>{const on=S.av[k==='wave'?'won':'ron'],x=+S.av[k];return on===0?0:isFinite(x)?Math.max(0,Math.min(1,x)):1};
+function ambSet(k,noise,v0,t,tc){const A=AMBF[k],v=v0*avol(k);if(A.st===2){A.g.gain.setTargetAtTime(v>0?A.v*(v/(k==='wave'?.08:.045)):0,t,tc);noise.gain.setTargetAtTime(0,t,.5);if(k==='wave'&&AU.lfo)AU.lfo.gain.setTargetAtTime(0,t,.5)}else{noise.gain.setTargetAtTime(v,t,tc);if(!A.st&&(!A.retry||Date.now()-A.retry>60000))ambLoad(k)}}
 function setSnd(v){S.snd=v;if(v&&audioInit()){AC.resume();}if(AC&&!v)AU.master.gain.setTargetAtTime(0,AC.currentTime,.2);sndBtn();save();if(typeof ytVol==='function')ytVol()}
 
 /* ---------- 배경 ---------- */

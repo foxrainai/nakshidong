@@ -1,7 +1,7 @@
 {
-  "v": 10,
-  "sha256": "4a16c5ec2b94deb6eb7bba754b26e9231744f2586bf59f4d30606a6ee26b96e3",
-  "note": "배경 음악(시티팝·재즈·로파이·몽환적인 밤) · 공개/비공개 방 목록 · 이름 바꾸기 · 받을 것 맨 앞과 하위 탭 표시 · 절전 모드를 설정으로",
+  "v": 11,
+  "sha256": "3fbc59a6eef6509691370912593d2d475c7b863dd98bad67c7719915350ba1a1",
+  "note": "실제 녹음한 파도 소리·빗소리 · 설정에서 파도·비 따로 켜기/끄기와 음량",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
