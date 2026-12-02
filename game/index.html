@@ -171,7 +171,7 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
 .mnow{align-items:center}.mbtn{display:flex;gap:6px}.mvol{margin:8px 0 0}.mlist{display:grid;gap:8px}.mth{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.mth>b{min-width:88px;font-weight:600}.mtr{display:inline-flex;gap:0}.mtr .btn{min-height:30px;padding:0 9px}.mtr .mx{padding:0 6px;font-size:12px;color:var(--mut)}.mth{flex-wrap:nowrap}.mlist{gap:6px}.mtr.off>button:first-child{opacity:.45;text-decoration:line-through}
 .chl{color:var(--mut);font-size:14px;align-self:center}
 .tsum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.tchip{display:inline-flex;align-items:center;gap:4px;background:var(--p2);border:2px solid var(--ln);padding:2px 8px 2px 4px;font-size:14px}.tchip img{width:24px;height:24px;image-rendering:pixelated}.tchip.pair{border-color:var(--pk)}.tchip em{color:var(--pk);font-style:normal;font-size:12px}.tchip small{color:var(--mut);font-size:11px}
-.tslots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.tslot{background:var(--p2);border:2px solid var(--ln);padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;cursor:pointer;color:var(--ink);font:inherit}.tslot:hover{border-color:var(--mut)}.tslot img{width:28px;height:28px;image-rendering:pixelated}.tslot small{font-size:11px;color:var(--mut)}.tslot{position:relative}.tpair{position:absolute;top:0;right:2px;color:var(--pk);font-style:normal;font-size:11px;line-height:1}.tslot.empty{border-style:dashed;min-height:48px;opacity:.5;cursor:default}
+.grid.tslots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:6px}.grid.tsum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.tchip{cursor:pointer;color:var(--ink);font:inherit;font-size:13px;padding:1px 6px 1px 3px}.tchip img{width:20px!important;height:20px!important}.tchip:hover{background:#26306a}#tank{max-height:24vh;width:auto;max-width:100%;display:block;margin:0 auto}.tslot{background:var(--p2);border:2px solid var(--ln);padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:0;min-width:0;cursor:pointer;color:var(--ink);font:inherit}.tslot:hover{border-color:var(--mut)}.tslot img{width:28px;height:28px;image-rendering:pixelated}.tslot small{font-size:11px;color:var(--mut)}.tslot{position:relative}.tpair{position:absolute;top:0;right:2px;color:var(--pk);font-style:normal;font-size:11px;line-height:1}.tslot.empty{border-style:dashed;min-height:48px;opacity:.5;cursor:default}
 </style></head><body>
 <header>
   <h1>낚시동</h1>
@@ -1322,7 +1322,7 @@ function renderCoop(){const st=$('coopst');if(!st)return;const on=coopState==='o
 function slotPos(s){const[x,y]=SL[s%SL.length];return[x,y+Math.round(Math.sin(T*1.4+s))]}
 function updLabels(){const box=$('bub');if(!box)return;box.textContent='';const t=now();
  for(const p of others){const s=slotOf[p.peer];if(s==null)continue;const[x,y]=slotPos(s),pr=p.presence||{};const n=document.createElement('div');n.className='nm';n.style.left=(x+3)/W*100+'%';n.style.top=(y+11)/H*100+'%';n.textContent=String(pr.n||'친구').slice(0,12);box.appendChild(n);
-  const b=bubT[p.peer];if(b&&t-b.t<6000&&!muted[p.peer]){const d=document.createElement('div');d.className='bub';d.style.left=(x+3)/W*100+'%';d.style.top=(y-2)/H*100+'%';d.textContent=b.m;box.appendChild(d)}}
+  const b=bubT[p.peer];if(b&&t-b.t<6000&&!muted[p.peer]){const d=document.createElement('div');d.className='bub';d.style.left=(x+3)/W*100+'%';d.style.top=(y-11)/H*100+'%';d.textContent=b.m;box.appendChild(d)}}
  const b=bubT.me;if(b&&t-b.t<6000){const d=document.createElement('div');d.className='bub';d.style.left=55/W*100+'%';d.style.top=62/H*100+'%';d.textContent=b.m;box.appendChild(d)}}
 function drawEmo(k,x,y){P(x-5,y-4,11,9,'#141428');P(x-4,y-3,9,7,'#ffffff');const c=k==='heart'?'#ff7ab6':k==='wow'?'#ff3b5c':k==='clap'?'#e0a040':'#3a3f8f';
  if(k==='heart'){P(x-2,y-1,2,1,c);P(x+1,y-1,2,1,c);P(x-3,y,7,1,c);P(x-2,y+1,5,1,c);P(x-1,y+2,3,1,c);P(x,y+3,1,1,c)}
@@ -1335,18 +1335,23 @@ const FW=[];const FWC=['#ff7ab6','#ffd166','#5ef2d6','#8fd8ff','#ff8a5c','#fffff
 function spawnFW(x,y,n){const t=performance.now();for(let k=0;k<(n||2);k++){const cx=x+(Math.random()-.5)*16,cy=y-Math.random()*8,t0=t+k*380,col=FWC[Math.random()*FWC.length|0],col2=FWC[Math.random()*FWC.length|0],ps=[];
  for(let i=0;i<18;i++){const a=i/18*6.283+Math.random()*.2,v=10+Math.random()*7;ps.push([Math.cos(a)*v,Math.sin(a)*v,i%3?col:col2])}FW.push({cx,cy,t0,ps})}
  if(FW.length>40)FW.splice(0,FW.length-40);if(typeof sfx==='function')setTimeout(()=>sfx('flutter'),120)}
-function fwAtPeer(peer,n){const s=slotOf[peer];if(s==null||S.focus)return;const[x,y]=slotPos(s);spawnFW(x+3,y-14,n)}
+function fwAtPeer(peer,n){const s=slotOf[peer];if(s==null||S.focus)return;const[x,y]=slotPos(s);spawnFW(x+3,y-23,n)}
 function drawFW(){const t=performance.now();for(let i=FW.length-1;i>=0;i--){const f=FW[i],k=(t-f.t0)/1000;if(k<0)continue;if(k>1.6){FW.splice(i,1);continue}
  if(k<.25){P(f.cx,f.cy+8-k*32,1,2,'#fff6c0');continue}const e=k-.25,a=Math.max(0,1-e/1.35);ctx.globalAlpha=a;
  for(const[vx,vy,c]of f.ps){const px=f.cx+vx*(1-Math.exp(-e*3))/1.1,py=f.cy+vy*(1-Math.exp(-e*3))/1.1+e*e*6;P(px,py,1,1,c);if(e<.5)P(px-vx*.04,py-vy*.04,1,1,c)}ctx.globalAlpha=1}}
+const PLK={};
+function peerLook(v){if(typeof v!=='string')return null;if(PLK[v]!==undefined)return PLK[v];const[a,b,c,d,e]=v.split('.');let L=null;
+ if((a==='F'||a==='M')&&LK.h[b]&&LK.b[d]){L=lkFix({sex:a,hair:b,hc:c,cloth:d,oc:e||'',pick:1})}if(Object.keys(PLK).length>60)for(const k in PLK)delete PLK[k];return PLK[v]=L}
 function drawOthers(){const t=now();
  for(const p of others){const s=slotOf[p.peer];if(s==null)continue;const[x,y]=slotPos(s),pr=p.presence||{},o=OUT.find(q=>q.k===pr.o)||OUT[0];
-  P(x-5,y+6,17,1,'#c9a07a');P(x-4,y+7,15,2,'#8a5a3a');P(x-2,y+9,11,1,'#4a3022');
-  spr(MINI,{o:'#141428',g:o.g,h:'#ffffff',f:'#ffd9b8',s:o.s,d:o.d},x,y);
-  for(let i=0;i<=8;i++)P(x+6+i,y+4-i,1,1,i>6?'#c9a07a':'#6a4a3a');
-  const bx=x+20,by=y+9;ctx.globalAlpha=.6;for(let i=0;i<=8;i++)P(x+14+(bx-x-14)*i/8,y-4+(by-y+4)*i/8+Math.sin(Math.PI*i/8)*2,1,1,'#e8ecff');ctx.globalAlpha=1;P(bx-1,by-1,2,1,'#ff4f6e');P(bx-1,by,2,1,'#ffffff');
-  const c=pr.c,ca=cAt[p.peer];if(c&&!c.b&&ca&&t-ca<2200&&FISH[c.i|0]){const k=(t-ca)/2200;drawFish(ctx,(x+3)|0,(y-4-Math.sin(Math.PI*Math.min(1,k*1.5))*10)|0,FISH[c.i|0],-1,false,c.x===2?2:c.x?1:0)}
-  const e=pr.em,ea=eAt[p.peer];if(e&&ea&&t-ea<4000)drawEmo(String(e.k),x+3,y-12)}
+  const lk=peerLook(pr.lk);
+  const boat=()=>{P(x-9,y+6,25,1,'#c9a07a');P(x-8,y+7,23,2,'#8a5a3a');P(x-6,y+9,19,1,'#4a3022')};
+  if(lk){P(x-8,y+5,23,1,'#5a3a26');const c=lkCanvas(lk,'s',((t/1000+x)%5)<.15);ctx.drawImage(c,x-7,y-10);boat()}
+  else{boat();spr(MINI,{o:'#141428',g:o.g,h:'#ffffff',f:'#ffd9b8',s:o.s,d:o.d},x,y)}
+  const hx=lk?x+9:x+6,hy=lk?y+4:y+4;for(let i=0;i<=8;i++)P(hx+i,hy-i,1,1,i>6?'#c9a07a':'#6a4a3a');
+  const bx=hx+14,by=y+9;ctx.globalAlpha=.6;for(let i=0;i<=8;i++)P(hx+8+(bx-hx-8)*i/8,hy-8+(by-hy+8)*i/8+Math.sin(Math.PI*i/8)*2,1,1,'#e8ecff');ctx.globalAlpha=1;P(bx-1,by-1,2,1,'#ff4f6e');P(bx-1,by,2,1,'#ffffff');
+  const c=pr.c,ca=cAt[p.peer];if(c&&!c.b&&ca&&t-ca<2200&&FISH[c.i|0]){const k=(t-ca)/2200;drawFish(ctx,(x+3)|0,(y-13-Math.sin(Math.PI*Math.min(1,k*1.5))*10)|0,FISH[c.i|0],-1,false,c.x===2?2:c.x?1:0)}
+  const e=pr.em,ea=eAt[p.peer];if(e&&ea&&t-ea<4000)drawEmo(String(e.k),x+3,y-19)}
  if(myE&&t-myE.t<4000)drawEmo(myE.k,55,50);drawFW()}
 
 /* ---------- 유튜브 같이 듣기 ---------- */
@@ -1706,8 +1711,8 @@ function vQuest(){const d=S.dly,allDone=d.t.every(x=>x.cl);
 function vAqua(){const c=tcap(),cnt={};S.tankF.forEach(it=>cnt[it.i]=(cnt[it.i]||0)+1);const pairs=Object.keys(cnt).filter(k=>cnt[k]>=2);
  return`<canvas id="tank" width="160" height="90"></canvas>
  <div class="cap"><span>전시 <span class="num">${S.tankF.length}/${c}</span></span><div class="bar"><i style="width:${S.tankF.length/c*100}%"></i></div><span>관람 수입 <span class="num">${rate()<100?rate().toFixed(1):fmt(rate())}</span>/분</span></div>
- ${S.tankF.length?`<div class="tsum">${Object.keys(cnt).map(k=>{const f=FISH[k],n2=cnt[k];return`<span class="tchip" style="border-color:${RAR[f.r].c}" title="${f.n} ${n2}마리${n2>=2?' · 번식 중':' · 한 마리 더 넣으면 알을 낳아요'}"><img src="${icon(f.id,false,0)}" alt="">${f.n} <b>×${n2}</b>${n2>=2?' <em>♥ 번식</em>':' <small>+1이면 한 쌍</small>'}</span>`}).join('')}</div>`:''}
- ${S.tankF.length?`<p class="hint" style="margin:0 0 4px">테두리 색은 등급이고 ♥는 번식 중이에요. 칸을 누르면 양동이로 옮기고, 점선 칸은 빈 자리예요.</p><div class="tslots">${S.tankF.map((it,i)=>[it,i]).sort((p,q)=>p[0].i-q[0].i||q[0].s-p[0].s).map(([it,i])=>{const f=FISH[it.i],n2=cnt[it.i];return`<button type="button" class="tslot" style="border-color:${RAR[f.r].c}" data-a="take" data-i="${i}" title="${f.n} · ${RAR[f.r].n} · ${fx(it.s)}cm${it.s>=f.b*2?' (다 자람)':''}${it.t>=0?' · '+TR[it.t].n:''} · 분당 ${(val(it)*.005).toFixed(1)}코인 · 눌러서 양동이로">${n2>=2?'<i class="tpair" title="번식 중">♥</i>':''}<img src="${icon(f.id,false,it.x)}" alt="${f.n}"><small>${it.x?'✦':''}${fx(it.s)}cm</small></button>`}).join('')}${Array.from({length:Math.max(0,c-S.tankF.length)},()=>'<div class="tslot empty" title="빈 자리"></div>').join('')}</div>`
+ ${S.tankF.length?`<h4 title="테두리 색은 등급, ♥는 번식 중이에요. 누르면 가장 작은 한 마리를 양동이로 옮겨요.">종류별 마릿수 · 누르면 1마리 빼기</h4><div class="grid tsum">${Object.keys(cnt).map(k=>{const f=FISH[k],n2=cnt[k];let mi=-1;S.tankF.forEach((it,ix)=>{if(it.i==k&&(mi<0||it.s<S.tankF[mi].s))mi=ix});return`<button type="button" class="tchip" style="border-color:${RAR[f.r].c}" data-a="take" data-i="${mi}" title="${f.n} ${n2}마리${n2>=2?' · 번식 중':' · 한 마리 더 넣으면 알을 낳아요'} · 누르면 가장 작은 한 마리를 양동이로"><img src="${icon(f.id,false,0)}" alt="">${f.n} <b>×${n2}</b>${n2>=2?' <em>♥</em>':' <small title="한 마리 더 넣으면 알을 낳아요">+1 → 쌍</small>'}</button>`}).join('')}</div>
+ <h4 title="칸을 누르면 그 물고기를 양동이로 옮겨요. 점선 칸은 빈 자리예요.">전시 칸 ${S.tankF.length}/${c} · 누르면 빼기</h4><div class="grid tslots">${S.tankF.map((it,i)=>[it,i]).sort((p,q)=>p[0].i-q[0].i||q[0].s-p[0].s).map(([it,i])=>{const f=FISH[it.i],n2=cnt[it.i];return`<button type="button" class="tslot" style="border-color:${RAR[f.r].c}" data-a="take" data-i="${i}" title="${f.n} · ${RAR[f.r].n} · ${fx(it.s)}cm${it.s>=f.b*2?' (다 자람)':''}${it.t>=0?' · '+TR[it.t].n:''} · 분당 ${(val(it)*.005).toFixed(1)}코인 · 눌러서 양동이로">${n2>=2?'<i class="tpair" title="번식 중">♥</i>':''}<img src="${icon(f.id,false,it.x)}" alt="${f.n}"><small>${it.x?'✦':''}${fx(it.s)}cm</small></button>`}).join('')}${Array.from({length:Math.max(0,c-S.tankF.length)},()=>'<div class="tslot empty" title="빈 자리"></div>').join('')}</div>`
 :'<p class="hint">수족관이 비어 있어요. 양동이에서 "수족관에 전시"를 누르면 여기서 헤엄쳐요.</p>'}
  ${pairs.length?`<h4>번식 중</h4>${pairs.map(k=>`<p class="hint" style="margin:0 0 4px">${FISH[k].n} 한 쌍 · 다음 알까지 약 ${hms((brPeriod()-(S.br[k]||0))*1000)}</p>`).join('')}`:''}
  ${S.eggs.length?`<h4>알 ${S.eggs.length}개</h4>${S.eggs.map(e=>`<p class="hint" style="margin:0 0 4px">${FISH[e.i].hy&&!S.codex[e.i]?'정체 모를 교배종':FISH[e.i].n}의 알 · ${e.left>0?`부화까지 <span data-end="${now()+e.left*1000}">${hms(e.left*1000)}</span>`:'양동이에 자리가 나면 부화해요'}</p>`).join('')}`:''}

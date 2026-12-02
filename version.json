@@ -1,7 +1,7 @@
 {
-  "v": 14,
-  "sha256": "e48d72ca9177e9687848e94794dc096ea9a29f9c99e63d9307e56c12e92f53eb",
-  "note": "채팅엔 특별한 물고기만 · 전설·무지개·보스 축하 폭죽 · 수족관 전시 칸과 마릿수 · 등급 테두리 색",
+  "v": 15,
+  "sha256": "8d660004b275224d810aa91d79ac4810cc958aa8a22dcd6f06cdbb5f5aa82545",
+  "note": "친구가 꾸민 모습으로 배에 앉아 보이기 · 수족관 종류별/전시 칸 나누기와 칩 눌러 빼기",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
