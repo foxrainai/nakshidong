@@ -1,7 +1,7 @@
 {
-  "v": 20,
-  "sha256": "c7a3416400216d62c0ac1007791c29c3171f389302c3bd647aeeabbb97c26978",
-  "note": "골드 조정: 박물관 보너스 상한, 수족관 수입, 주인 물고기 보상 줄임 · 배 가격 올림",
+  "v": 21,
+  "sha256": "c4a4e6ba5fc98358dac59715f9de39fd5deb97e821f9cd48383517ca3e947636",
+  "note": "골드 조정: 희귀·전설·이로치 확률과 판매가 낮춤, 판매 보너스 줄임 · PC 앱 업데이트 버튼 고침",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
