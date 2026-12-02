@@ -1,7 +1,7 @@
 {
-  "v": 18,
-  "sha256": "4628b7f026dbff3c64f31655146dd484180f3068eca9cb5f21e290e0adc19cd6",
-  "note": "꾸미기: 여성용·남성용 헤어 8개씩, 옷 6개씩으로 나눔",
+  "v": 19,
+  "sha256": "169f731aa9d1250b533b5b1b44935c0a8a497a6a329f5fc48776a3a272e5c6d8",
+  "note": "골드 조정: 포장마차 자동 준비 3인분, 요리 가격·평판 보너스 낮춤, 펫 선물 줄임",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
