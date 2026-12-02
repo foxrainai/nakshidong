@@ -1,7 +1,7 @@
 {
-  "v": 7,
-  "sha256": "a6009b36b72331403f8d26dd6149df564b287014250af662c693e8c8411fbf44",
-  "note": "남캐 기본 옷을 후드티로 · 세일러 반바지와 짧은 머리 다듬기",
+  "v": 8,
+  "sha256": "9a3781bda3ff67f446b74a93189d37ada1304e0aad1f028d7a2b8f5d94b9aae1",
+  "note": "코인 가격 2배 · 판매가 10% 낮춤 · 장비 최대 레벨 늘림(20·15·15·10)",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
