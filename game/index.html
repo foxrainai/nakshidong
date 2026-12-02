@@ -9,7 +9,7 @@
    IDEA: 오래된 휴대용 게임기 — 픽셀 화면을 감싼 두꺼운 하우징
    PICTURE: 고리 행성이 뜬 하늘, 빛나는 물, 부두 끝의 우주복 낚시꾼과 동료, 지나가는 상인 배
    COLOUR and TYPE: 심야 남색 바탕, 청록 발광, 분홍 희귀, 금빛 전설 / Do Hyeon + Silkscreen 숫자
-   LAYOUT: 왼쪽 게임 화면, 오른쪽 8탭 패널, 좁으면 위아래, 미니 모드는 화면만 */
+   LAYOUT: 왼쪽 게임 화면, 오른쪽 11탭 패널, 좁으면 위아래, 미니 모드는 화면만 */
 :root{color-scheme:dark;--bg:#0c1230;--p:#151d44;--p2:#1d2858;--ln:#0a0f24;--ink:#eaf0ff;--mut:#9aa6d6;--ac:#5ef2d6;--pk:#ff7ab6;--au:#ffd166}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Do Hyeon",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -39,7 +39,7 @@ canvas{display:block;image-rendering:pixelated}
 .show b{display:block;font-weight:400;font-size:24px}.show small{color:var(--mut);font-size:15px}
 .badge{display:inline-block;background:var(--pk);color:#2a0618;padding:0 8px;margin:0 3px 4px;font-size:14px}.badge.sh{background:var(--au);color:#2a1a00}
 .side{background:var(--p);border:4px solid var(--ln);display:flex;flex-direction:column;max-height:calc(100vh - 100px);min-height:480px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:3px solid var(--ln)}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:3px solid var(--ln)}
 .tabs button{all:unset;cursor:pointer;text-align:center;padding:8px 2px;min-height:44px;box-sizing:border-box;color:var(--mut);font-size:15px;background:#111838;position:relative;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);background:var(--p);box-shadow:inset 0 -3px 0 var(--ac)}
 .tabs button.dot::after{content:"";position:absolute;top:8px;right:10px;width:7px;height:7px;background:var(--pk)}
@@ -148,6 +148,22 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{max-height:none}}
 @media(max-width:600px){header h1{font-size:20px}.chip{padding:3px 7px}.show img{width:112px;height:72px}.hud{font-size:13px}.lvbox .bar{width:70px}}
 @media(prefers-reduced-motion:reduce){.pill.hot,.toast{animation:none}.show{transition:none}}
+.lkwrap{display:flex;flex-direction:column;gap:8px}
+.lkpv{display:flex;flex-direction:column;gap:6px}
+.lkpose{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--p2);border:2px solid var(--ln);padding:8px 4px}
+.lkpose figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;white-space:nowrap}
+.lkpose img{image-rendering:pixelated;max-width:100%}.lkpose figcaption{font-size:12px;color:var(--mut)}
+.lksx{display:flex;gap:6px;align-items:center}.lksx span{color:var(--mut);font-size:14px;margin-right:4px}
+.lkside{flex:1;display:flex;flex-direction:column;min-width:0}
+.lktabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.lkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;align-content:start}
+.lkit{background:var(--p2);border:2px solid var(--ln);padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-align:center;font-size:13px;min-width:0}
+.lkit:hover{border-color:var(--mut)}.lkit.cur{border-color:var(--ac)}.lkit.try{border-color:var(--au);box-shadow:0 0 0 1px var(--au)}
+.lkit b{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lkit small{color:var(--mut);font-size:11px}
+.lkit .lkc{min-height:18px;font-size:12px}.lkit .lkc .req{color:var(--mut);font-size:11px}.lkit .btn{min-height:30px;padding:2px 10px;font-size:13px;margin-top:2px}
+.lkth{height:46px;image-rendering:pixelated}.lksw{display:block;width:30px;height:30px;margin:7px 0;border:2px solid var(--ln)}
+.lkpg{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px}
+.lksx{justify-content:space-between}.lksx>div{display:flex;gap:6px;align-items:center}
 </style></head><body>
 <header>
   <h1>낚시동</h1>
@@ -212,6 +228,7 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
       <button role="tab" data-t="codex" aria-selected="false">박물관</button>
       <button role="tab" data-t="people" aria-selected="false">주민</button>
       <button role="tab" data-t="diary" aria-selected="false">일지</button>
+      <button role="tab" data-t="style" aria-selected="false">꾸미기</button>
     </nav>
     <div class="body" id="body"></div>
   </aside>
@@ -663,26 +680,27 @@ function regionWater(g,Q,L,R,h2,z){
  else if(z===4){ // 깊은 바닥과 빛나는 생물
   for(let y=H-18;y<H;y++){g.globalAlpha=(y-(H-18))/18*.6;Q(0,y,W,1,'#01020a')}g.globalAlpha=1;
   seed=91;for(let i=0;i<26;i++){const x=rnd()*W|0,y=HZ+14+rnd()*(H-HZ-16)|0;Q(x,y,1,1,rnd()<.5?R.glow:'#7dfce0')}}}
+function lampT(Q,pc,bc,gc){Q(30,38,2,39,pc);Q(29,75,4,2,pc);Q(30,37,7,1,pc);Q(36,37,1,2,pc);Q(34,39,5,1,bc);Q(34,40,5,4,bc);Q(35,40,3,3,gc);Q(35,44,3,1,bc)}
 function drawDockR(g,Q,L,R,z){
  const posts=[6,26,46];
  if(z===2){ // 버섯 기둥 부두
   for(const px of posts){Q(px,82,3,16,'#e8dcc0');Q(px,82,1,16,'#c8b898');g.globalAlpha=.35;Q(px,98,3,8,'#e8dcc0');g.globalAlpha=1}
   Q(0,77,60,1,'#6a9a4a');Q(0,78,60,5,'#5a3a24');for(let x=5;x<60;x+=7)Q(x,78,1,5,'#3a2414');Q(0,83,60,1,'#2a1a10');for(let x=2;x<60;x+=5)Q(x,76,2,1,'#7aba5a');
-  Q(28,64,6,2,'#ff8a5c');Q(29,62,4,2,'#ffb37a');Q(30,66,2,11,'#e8dcc0');Q(28,59,6,3,'#2a1a14');Q(29,60,4,2,mix('#ffcf7a','#7a5a3a',L*.5));return}
+  lampT(Q,'#e8dcc0','#2a1a14',mix('#ffcf7a','#7a5a3a',L*.5));Q(28,35,7,2,'#ff8a5c');Q(29,33,5,2,'#ffb37a');return}
  if(z===4){ // 돌과 금속 부두, 푸른 등불
   for(const px of posts){Q(px,82,3,16,'#2a3048');g.globalAlpha=.35;Q(px,98,3,8,'#2a3048');g.globalAlpha=1}
   Q(0,77,60,1,'#8aa6c8');Q(0,78,60,5,'#3a4460');for(let x=8;x<60;x+=10)Q(x,78,1,5,'#262c40');Q(0,83,60,1,'#161a28');
-  Q(30,62,2,15,'#3a4460');Q(28,59,6,4,'#161a28');Q(29,60,4,2,mix('#7dfce0','#2a4a5a',L*.4));return}
+  lampT(Q,'#3a4460','#161a28',mix('#7dfce0','#2a4a5a',L*.4));return}
  if(z===1){ // 하얀 유목 부두와 수정
   for(const px of posts){Q(px,82,3,16,'#b8a8b8');g.globalAlpha=.35;Q(px,98,3,8,'#b8a8b8');g.globalAlpha=1}
   Q(0,77,60,1,'#f0e0e8');Q(0,78,60,5,'#c8b0c0');for(let x=5;x<60;x+=7)Q(x,78,1,5,'#a890a8');Q(0,83,60,1,'#7a6078');
   for(const[x,h]of[[8,4],[50,5]]){Q(x,77-h,2,h,'#9ad8ff');Q(x,77-h,1,1,'#ffffff')}
-  Q(30,62,2,15,'#a890a8');Q(28,59,6,4,'#5a3a58');Q(29,60,4,2,mix('#ffd6f0','#7a5a7a',L*.5));return}
+  lampT(Q,'#a890a8','#5a3a58',mix('#ffd6f0','#7a5a7a',L*.5));return}
  // 기본 나무 부두 (호수·얼음 바다)
  for(const px of posts){Q(px,82,3,16,'#4a3022');g.globalAlpha=.35;Q(px,98,3,8,'#4a3022');g.globalAlpha=1}
  Q(0,77,60,1,z===3?'#ffffff':'#d9a56e');Q(0,78,60,5,'#8a5a3a');for(let x=5;x<60;x+=7)Q(x,78,1,5,'#6a4028');Q(0,83,60,1,'#4a3022');
  if(z===3){Q(0,76,60,1,'#e8f6ff');for(let x=3;x<60;x+=6){Q(x,84,1,2+(x%3),'#c8e8ff');Q(x,86+(x%3),1,1,'#ffffff')}}
- Q(30,62,2,15,'#4a3022');Q(28,59,6,4,'#2a1a14');Q(29,60,4,2,mix('#ffcf7a','#7a5a3a',L*.5));if(z===3)Q(28,58,6,1,'#ffffff')}
+ lampT(Q,'#4a3022','#2a1a14',mix('#ffcf7a','#7a5a3a',L*.5));if(z===3){Q(29,36,9,1,'#ffffff');Q(34,38,5,1,'#ffffff')}}
 /* 지역마다 움직이는 것 */
 const rfx=[];seed=77;for(let i=0;i<24;i++)rfx.push([rnd()*W,rnd(),rnd()*6,rnd()]);
 function regionFx(L,R,z){
@@ -1188,7 +1206,7 @@ let RM=null,CH=null,chK='',chNight=false,others=[],lobby=[],slotOf={},seenSay={}
 const bubT={};
 const coopN=()=>others.length;
 const chName=k=>(CHS.find(c=>c.k===k)||{n:'친구 방 '+String(k).slice(2)}).n;
-function pres(){return{n:(S.name||'낚시꾼').slice(0,12),o:S.outfit,c:myC,em:myE,say:mySay,best:sessBest,ch:chK,mu:MU,yw:S.ytBig&&MU&&MU.v?1:0}}
+function pres(){return{n:(S.name||'낚시꾼').slice(0,12),o:S.outfit,lk:[S.lk.sex,S.lk.hair,S.lk.hc,S.lk.cloth,S.lk.oc].join('.'),c:myC,em:myE,say:mySay,best:sessBest,ch:chK,mu:MU,yw:S.ytBig&&MU&&MU.v?1:0}}
 function pushPres(){if(CH)CH.presence(pres()).catch(()=>{});if(RM)RM.presence({ch:chK,mu:MU,ms:ytScope()}).catch(()=>{})}
 setTimeout(async()=>{let r=null;try{if(window.claude&&window.claude.use)r=await window.claude.use('room')}catch(e){}if(!r&&!window.claude&&typeof WebSocket!=='undefined')try{r=mqRoom()}catch(e){}if(!r){coopState='off';renderCoop();return}RM=r;
  RM.onPeers(c=>{lobby=c.peers;if(chK)for(const p of lobby){const pr=p.presence||{};if(!p.isMe&&pr.mu&&pr.ms===ytScope())ytAdopt(pr.mu,true)}renderCoop()},()=>{coopState='off';renderCoop()});
@@ -1336,22 +1354,100 @@ setInterval(()=>{if(!ytP||!MU||!MU.v||!ytP.getCurrentTime)return;try{
  if(ytState===1){const d=ytP.getCurrentTime()-ytExpected();if(Math.abs(d)>2.5)ytP.seekTo(ytExpected(),true)}
  else if((ytState===2||ytState===5||ytState===-1)&&ytExpected()<(ytDur||1e9)-1)ytP.playVideo();
  if(ytDur&&Date.now()>MU.t0+ytDur*1000+6000)ytAdvance(false)}catch(e){}},4000);
+/* ---------- 캐릭터 꾸미기: 부품 데이터 · 합성 · 캐시 ----------
+   헤어·옷을 층으로 겹쳐서, 룩이 바뀔 때 한 번만 작은 캔버스로 합쳐 두고
+   매 프레임에는 그 캔버스를 붙이기만 해요. 왼쪽 모습은 오른쪽을 뒤집어 써요. */
+const LK={"h":{"long":{"s":[".....oooooo......","...oohhHHHhoo....","..ohhHHHhhhhho...",".ohhHHhhhhhhhho..",".ohhhhhhhhhhhhho.","ohhjhhhjhhhjhhhho","ohhjhhhjhhjffjfho","ohhjhhhjhfffffffo","ohhjhhhjhffffefo.","ohhjhhhjhffffefo.","ohhjhhhhffkkfffo.",".ohhjhhhofffmfo..","..ohhhhjoooooo...",".ohhhj...........",".ohhjh...........","..ohhh...........","...ooo..........."],"f":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohjffjhffhjffjho.","ohjffffffffffjho.","ohffeffffffeffho.","ohffeffffffeffho.","ohfkkffffffkkfho.","ohhffffmmffffhho.","ohoohffffffhooho.","oh............ho.","oh............ho.","oh............ho."],"b":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhhjhhjhhjhhjho.","ohoohjhhhhjhooho.","oh.ohjhhjhhjo.ho.","oh.ohjhhjhhjo.ho.","oh..oooooooo..ho."]},"bob":{"s":[".....oooooo......","...oohhHHHhoo....","..ohhHHHhhhhho...",".ohhHHhhhhhhhho..",".ohhhhhhhhhhhhho.","ohhjhhhjhhhjhhhho","ohhjhhhjhhjffjfho","ohhjhhhjhfffffffo","ohhjhhhjhffffefo.","ohhjhhhjhffffefo.","ohhjhhhhffkkfffo.",".ohhjhhhofffmfo..","..oooooooooooo..."],"f":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohjffjhffhjffjho.","ohjffffffffffjho.","ohffeffffffeffho.","ohffeffffffeffho.","ohfkkffffffkkfho.","ohhffffmmffffhho.","..oohffffffhoo..."],"b":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhhjhhjhhjhhjho.","..oohjhhhhjhoo..."]},"pony":{"s":[".....oooooo......","...oohhHHHhoo....","..ohhHHHhhhhho...","orohHHhhhhhhhho..","hjohhhhhhhhhhhho.","hjohjhhjhhhjhhhho","hjohjhhjhhjffjfho","hjohhjhjhfffffffo","hjohhjhjhffffefo.","hjoohjhhhffffefo.","oo.ohhhhffkkfffo.","...ohhhhofffmfo..","....ooooooooo...."],"f":["....oooooooo.....","..oohhHHHHhhorro.",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohjffjhffhjffjho.","ohjffffffffffjho.","ohffeffffffeffho.","ohffeffffffeffho.","ohfkkffffffkkfho.",".ohffffmmffffho..","..oohffffffhoo..."],"b":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhorrohhjhho.","ohhjhhohjohhjhho.",".ohhjhojhojhhjo..","..ohhjohjohjho...","...oohojhohoo....","......ohjo.......","......ojho.......",".......oo........"]},"braid":{"s":[".....oooooo......","...oohhHHHhoo....","..ohhHHHhhhhho...",".ohhHHhhhhhhhho..",".ohhhhhhhhhhhhho.","ohhjhhhjhhhjhhhho","ohhjhhhjhhjffjfho","ohhjhhhjhfffffffo","ohhjhhhjhffffefo.","ohhjhhhjhffffefo.","ohhjhhhhffkkfffo.",".ohhjhhhofffmfo..","..ohhhhjoooooo...",".ohhho...........",".ohjo............",".ojho............",".ohjo............",".orro............","..oo............."],"f":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohjffjhffhjffjho.","ohjffffffffffjho.","ohffeffffffeffho.","ohffeffffffeffho.","ohfkkffffffkkfho.","ohhffffmmffffhho.","ohoohffffffhooho.","oj............jo.","oh............ho.","oj............jo.","oh............ho.","rr............rr."],"b":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhhjhhjhhjhhjho.","..oohjhhhhjhoo...","......ohjo.......","......ojho.......","......ohjo.......","......ojho.......","......ohjo.......","......orro......."]},"short":{"s":[".....oooooo......","...oohhHHHhoo....","..ohhHHHhhhhho...",".ohhHHhhhhhhhho..",".ohhhhhhhhhhhhho.",".ohjhhhjhhhjhhhho",".ohjhhhjhhjffjfho",".ohhjhhjhfffffffo",".ohhjhhjhffffefo.","..ohhjhhhffffefo.","..ohhhhhffkkfffo.","...ohhhhofffmfo..","....ooooooooo...."],"f":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohjffjhffhjffjho.","ohjffffffffffjho.","ohffeffffffeffho.","ooffeffffffeffoo.","oofkkffffffkkfoo.",".ohffffmmffffho..","..oohffffffhoo..."],"b":["....oooooooo.....","..oohhHHHHhhoo...",".ohhHHHhhhhhhho..","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.",".ohhjhhjhhjhhjo..","..ohhjhhjhhjho...","...oohhhhhhoo...."]},"spiky":{"s":["...o..o..o.o.....","..ohoohhohhoo....",".ohhhHHHhhhhho...",".ohhHHhhhhhhhho..",".ohhhhhhhhhhhhho.",".ohjhhhjhhhjhhhho",".ohjhhhjhhjffjfho",".ohhjhhjhfffffffo",".ohhjhhjhffffefo.","..ohhjhhhffffefo.","..ohhhhhffkkfffo.","...ohhhhofffmfo..","....ooooooooo...."],"f":["..o.oooooooo.o...",".ohohohhhhohoho..","ohhhohHHHhhohhho.","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohjffjhffhjffjho.","ohjffffffffffjho.","ohffeffffffeffho.","ooffeffffffeffoo.","oofkkffffffkkfoo.",".ohffffmmffffho..","..oohffffffhoo..."],"b":["..o.oooooooo.o...",".ohohohhhhohoho..","ohhhohHHHhhohhho.","ohhHHhhhhhhhhhho.","ohhhhhhhhhhhhhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.","ohhjhhjhhjhhjhho.",".ohhjhhjhhjhhjo..","..ohhjhhjhhjho...","...oohhhhhhoo...."]},"curly":{"s":["....oooooooo.....","..oohhHHHhhoo....",".ohhHHHhhhhhho...","ohjhHhhjhhhjhhho.","ohhjhhjhhjhhjhho.","ohjhhjhhjhhjhhhho","ohhjhjhjhhjffjfho","ohjhhjhjhfffffffo","ohhjhjhjhffffefo.",".ohjhhjhhffffefo.",".ohhjhjhhffkkfffo","..ohjhhhofffmfo..","...ooooooooooo..."],"f":["...oooooooooo....",".oohhHHHHhhhoo...","ohhjHHhhjhhjhhho.","ohjhhjhhjhhjhjho.","ohhjhjhhjhjhhjho.","ohhjhhjhhjhhjhho.","ojjffjhffhjffjjo.","ojjffffffffffjjo.","ojffeffffffeffjo.","ojffeffffffeffjo.","ojfkkffffffkkfjo.","ojhffffmmffffhjo.","..oohffffffhoo..."],"b":["...oooooooooo....",".oohhHHHHhhhoo...","ohhjHHhhjhhjhhho.","ohjhhjhhjhhjhjho.","ohhjhjhhjhjhhjho.","ohjhhjhjhhjhjhho.","ojhjhjhhjhjhhjjo.","ojhjhhjhhjhhjhjo.","ojhjhhjhhjhhjhjo.","ojhjhhjhhjhhjhjo.","ojhjhhjhhjhhjhjo.","ojhhjhhjhhjhhjjo.","..oohjhhhhjhoo..."]}},"b":{"sailor":{"f":{"y":13,"r":["....oddwwddo.....","...owwwggwwwo....","..ofowwwwwwofo...","...oddddddddo....","..oddddddddddo...","....offooffo.....","....offooffo.....","....owwoowwo.....","....obboobbo.....","....oooooooo....."]},"b":{"y":13,"r":["....oddddddo.....","...oddddddddo....","..ofowwwwwwofo...","...oddddddddo....","..oddddddddddo...","....offooffo.....","....offooffo.....","....owwoowwo.....","....obboobbo.....","....oooooooo....."]},"r":{"y":13,"r":["......odwwgo.....","......owwwwfo....","......oddddo.....",".....oddddddo....",".......offo......",".......offo......",".......owwo......",".......obbbo.....",".......ooooo....."]},"s":{"y":13,"r":["......oswwgwo....","......owwwwwwwffo","......oddddddo...","......oddddddo...","......oooooffo...","..........owwo...","..........obbo...","..........oooo..."]}},"sailorm":{"f":{"y":13,"r":["....oddwwddo.....","...owwwggwwwo....","..ofowwwwwwofo...","...oddddddddo....","...odddoodddo....","....offooffo.....","....offooffo.....","....owwoowwo.....","....obboobbo.....","....oooooooo....."]},"b":{"y":13,"r":["....oddddddo.....","...oddddddddo....","..ofowwwwwwofo...","...oddddddddo....","...odddoodddo....","....offooffo.....","....offooffo.....","....owwoowwo.....","....obboobbo.....","....oooooooo....."]},"r":{"y":13,"r":["......odwwgo.....","......owwwwfo....","......oddddo.....","......oddddo.....",".......offo......",".......offo......",".......owwo......",".......obbbo.....",".......ooooo....."]},"s":{"y":13,"r":["......oswwgwo....","......owwwwwwwffo","......oddddddo...","......oddddddo...","......oooooffo...","..........offo...","..........obbo...","..........oooo..."]}},"hood":{"f":{"y":13,"r":["...osssssssso....","...osswsswsso....","..ofossssssofo...","...osddddddso....","...oppppppppo....","....oppooppo.....","....oppooppo.....","....oppooppo.....","....obboobbo.....","....oooooooo....."]},"b":{"y":13,"r":["...osdsssddso....","...osssssssso....","..ofossssssofo...","...osssssssso....","...oppppppppo....","....oppooppo.....","....oppooppo.....","....oppooppo.....","....obboobbo.....","....oooooooo....."]},"r":{"y":13,"r":[".....osssswo.....","......ossssfo....","......osddso.....","......opppo......",".......oppo......",".......oppo......",".......oppo......",".......obbbo.....",".......ooooo....."]},"s":{"y":13,"r":[".....osssswo.....","......osssssssffo","......oppppppo...","......oppppppo...","......oooooppo...","..........oppo...","..........obbo...","..........oooo..."]}},"suit":{"f":{"y":13,"r":["....owwggwwo.....","...oswwgwwwso....","..ofosswwssofo...","...osssssssso....","...oppppppppo....","....oppooppo.....","....oppooppo.....","....oppooppo.....","....obboobbo.....","....oooooooo....."]},"b":{"y":13,"r":["....osssssso.....","...osssssssso....","..ofossssssofo...","...osssssssso....","...oppppppppo....","....oppooppo.....","....oppooppo.....","....oppooppo.....","....obboobbo.....","....oooooooo....."]},"r":{"y":13,"r":["......oswgo......","......oswwfo.....","......osswo......","......opppo......",".......oppo......",".......oppo......",".......oppo......",".......obbbo.....",".......ooooo....."]},"s":{"y":13,"r":["......oswgwo.....","......osswwwwwffo","......oppppppo...","......oppppppo...","......oooooppo...","..........oppo...","..........obbo...","..........oooo..."]}},"apron":{"f":{"y":13,"r":["....osswwsso.....","...oswwwwwwso....","..ofowwwwwwofo...","...owwwwwwwwo....","..osssssssssso...","....offooffo.....","....offooffo.....","....owwoowwo.....","....obboobbo.....","....oooooooo....."]},"b":{"y":13,"r":["....osssssso.....","...osssssssso....","..ofossssssofo...","...osswwwwsso....","..osssssssssso...","....offooffo.....","....offooffo.....","....owwoowwo.....","....obboobbo.....","....oooooooo....."]},"r":{"y":13,"r":["......oswwwo.....","......owwwwfo....","......owwwwo.....",".....osssssso....",".......offo......",".......offo......",".......owwo......",".......obbbo.....",".......ooooo....."]},"s":{"y":13,"r":["......osswwso....","......oswwwwssffo","......owwwwwwo...","......osssssso...","......oooooffo...","..........owwo...","..........obbo...","..........oooo..."]}}},"p":{"sailor":{"w":"#f6f2ea","d":"#2f3f7a","g":"#e8506a","s":"#2f3f7a","S":"#5a6ab0","p":"#2f3f7a"},"sailorm":{"w":"#f6f2ea","d":"#2f3f7a","g":"#e8506a","s":"#2f3f7a","S":"#5a6ab0","p":"#2f3f7a"},"hood":{"s":"#f29ab8","d":"#c4688a","w":"#ffffff","p":"#5a5a72","S":"#ffc4d8","g":"#ffffff"},"suit":{"s":"#8a5a3a","d":"#5a3a24","w":"#f6f2ea","g":"#3a6ac8","p":"#3a3448","S":"#b07a52"},"apron":{"s":"#7a5ac0","d":"#523a90","w":"#fff8ee","S":"#a88ae8","g":"#ffffff","p":"#523a90"}},"base":{"o":"#3d2a2a","f":"#ffd9b5","F":"#eaa889","e":"#3d2a2a","w":"#fffaf0","k":"#f2949a","m":"#e0707a","b":"#5a3a30"}};
+const LKI={
+ hair:[{k:'long',n:'긴 생머리',c:0},{k:'short',n:'짧은 머리',c:0},{k:'bob',n:'단발',c:1500},{k:'pony',n:'포니테일',c:2500},{k:'spiky',n:'뾰족머리',c:2500},{k:'braid',n:'땋은 머리',c:4000},{k:'curly',n:'곱슬머리',c:4000}],
+ hc:[{k:'brown',n:'밤색',c:0,h:'#9a6440',H:'#c99168',j:'#6a4028'},{k:'black',n:'흑발',c:0,h:'#3a3c5c',H:'#6a6e98',j:'#24253a'},{k:'blond',n:'금발',c:1200,h:'#f2c84a',H:'#fff0a0',j:'#c49a2a'},
+  {k:'pink',n:'분홍',c:2000,h:'#e86aa8',H:'#ff9ad0',j:'#b04a80'},{k:'red',n:'빨강',c:2000,h:'#d8503e',H:'#ff8a6a',j:'#9a2e2a'},{k:'mint',n:'민트',c:3000,h:'#4ec9b0',H:'#9af0de',j:'#2a8a7a'},{k:'silver',n:'은발',c:3000,h:'#c8d0e8',H:'#ffffff',j:'#8a92b0'}],
+ cloth:[{k:'hood',n:'후드티',c:0},{k:'sailor',n:'세일러 (치마)',c:0,sx:'F'},{k:'sailorm',n:'세일러 (반바지)',c:0,sx:'M'},{k:'suit',n:'조끼 정장',c:4000},{k:'apron',n:'앞치마 원피스',c:5000,sx:'F'}]
+};
+const LKT=[['hair','헤어'],['hc','머리색'],['cloth','옷'],['oc','옷 색']];
+const lkDef=sx=>({sex:sx,hair:sx==='M'?'short':'long',hc:sx==='M'?'black':'brown',cloth:sx==='M'?'sailorm':'sailor',oc:'',pick:1});
+if(!S.lk||typeof S.lk!=='object')S.lk=Object.assign(lkDef('F'),{pick:0,oc:S.outfit&&S.outfit!=='base'?S.outfit:''});
+if(!S.lko||typeof S.lko!=='object')S.lko={};
+const lkOk=(t,it,sx)=>!it.sx||it.sx===(sx||S.lk.sex);
+const lkOwn=(t,k)=>{if(t==='oc')return !k||!!S.own[k];const it=LKI[t].find(x=>x.k===k);return !!it&&(it.c===0||!!S.lko[t+':'+k])};
+function lkFix(L){L=Object.assign({},lkDef(L&&L.sex==='M'?'M':'F'),L||{});for(const t of['hair','hc','cloth']){const it=LKI[t].find(x=>x.k===L[t]);if(!it||!lkOk(t,it,L.sex))L[t]=lkDef(L.sex)[t]}if(L.oc&&!OUT.some(o=>o.k===L.oc))L.oc='';return L}
+S.lk=lkFix(S.lk);
+const lkPal=L=>{const p=Object.assign({},LK.base,LK.p[L.cloth]||{}),h=LKI.hc.find(x=>x.k===L.hc)||LKI.hc[0];p.h=h.h;p.H=h.H;p.j=h.j;p.r='#e8506a';p.F='#eaa889';
+ const o=L.oc&&OUT.find(x=>x.k===L.oc);if(o){p.s=o.s;p.d=o.d;p.S=mix(o.s,'#ffffff',.35)}return p};
+function lkGrid(L,pose){const P0=pose==='l'?'r':pose,hl=LK.h[L.hair][P0==='f'?'f':P0==='b'?'b':'s'],bl=LK.b[L.cloth][P0],h=Math.max(bl.y+bl.r.length,hl.length),g=[];
+ for(let y=0;y<h;y++){const row=new Array(LKW).fill('.');const br=y>=bl.y?bl.r[y-bl.y]:null;if(br)for(let x=0;x<br.length&&x<LKW;x++)if(br[x]!=='.')row[x]=br[x];
+  const hr=hl[y];if(hr)for(let x=0;x<LKW&&x<hr.length;x++)if(hr[x]!=='.')row[x]=hr[x];g.push(row)}
+ return pose==='l'?g.map(r=>r.slice().reverse()):g}
+const LKW=17,lkCache={};
+function lkCanvas(L,pose,closed){const key=[L.sex,L.hair,L.hc,L.cloth,L.oc,pose,closed?1:0].join('|');if(lkCache[key])return lkCache[key];
+ const g=lkGrid(L,pose),p=lkPal(L),c=document.createElement('canvas');c.width=LKW;c.height=g.length;const x=c.getContext('2d');
+ g.forEach((r,y)=>r.forEach((ch,i)=>{if(ch==='.')return;if(closed&&ch==='e')ch='f';x.fillStyle=p[ch]||'#ff00ff';x.fillRect(i,y,1,1)}));
+ if(Object.keys(lkCache).length>200)for(const k in lkCache)delete lkCache[k];
+ return lkCache[key]=c}
+const lkURL={};
+function lkImg(L,pose){const key=[L.sex,L.hair,L.hc,L.cloth,L.oc,pose].join('|');if(lkURL[key])return lkURL[key];const c=lkCanvas(L,pose,false);
+ try{return lkURL[key]=c.toDataURL()}catch(e){return ''}}
+/* ---------- 꾸미기 탭 ---------- */
+const STY={t:'hair',p:{},try:null};
+const lkCur=()=>lkFix(Object.assign({},S.lk,STY.try||{}));
+function lkItems(t){if(t==='oc')return[{k:'',n:'디자인 기본색',c:0}].concat(OUT.filter(o=>o.k!=='base').map(o=>({k:o.k,n:o.n,o})));return LKI[t].filter(it=>lkOk(t,it))}
+function lkSw(t,it){if(t==='hc')return`<i class="lksw" style="background:${it.h};box-shadow:inset -3px -3px 0 ${it.j}"></i>`;if(t==='oc')return it.o?`<i class="lksw" style="background:${it.o.s};box-shadow:inset -3px -3px 0 ${it.o.d}"></i>`:'<i class="lksw" style="background:linear-gradient(135deg,#f6f2ea 50%,#2f3f7a 50%)"></i>';
+ const L=lkFix(Object.assign({},S.lk,{[t]:it.k}));return`<img class="lkth" src="${lkImg(L,'f')}" alt="">`}
+function lkCard(t,it){const cur=(S.lk[t]||'')===it.k,own=lkOwn(t,it.k),tr=STY.try&&STY.try[t]===it.k;let btn,cost='';
+ if(cur)btn=`<button class="btn sm on" disabled>착용 중</button>`;
+ else if(own)btn=`<button class="btn sm" data-a="lkb" data-k="${t}:${it.k}">입기</button>`;
+ else if(t==='oc'){const o=it.o;if(o.c){btn=`<button class="btn sm gold" data-a="lkb" data-k="${t}:${it.k}" ${afford(o.c)?'':'disabled'}>사기</button>`;cost=costHtml(o.c)}else btn=`<button class="btn sm" disabled>잠김</button>`,cost=`<span class="req">${o.req||''}</span>`}
+ else{const c=[it.c,0,0,0];btn=`<button class="btn sm gold" data-a="lkb" data-k="${t}:${it.k}" ${afford(c)?'':'disabled'}>사기</button>`;cost=costHtml(c)}
+ const tag=it.sx?`<small>${it.sx==='F'?'여자용':'남자용'}</small>`:(t==='hair'||t==='cloth'?'<small>공용</small>':'');
+ return`<div class="lkit${cur?' cur':''}${tr?' try':''}" data-a="lkt" data-k="${t}:${it.k}" title="눌러서 입어 보기">${lkSw(t,it)}<b>${it.n}</b>${tag}<div class="lkc">${own||cur?'':cost}</div>${btn}</div>`}
+function vStyle(){const L=lkCur(),t=STY.t,items=lkItems(t),per=6,pages=Math.max(1,Math.ceil(items.length/per)),pg=Math.min(STY.p[t]||0,pages-1);STY.p[t]=pg;
+ const poses=[['f','앞'],['b','뒤'],['l','왼쪽'],['r','오른쪽'],['s','앉기']];
+ const pv=poses.map(([p,n])=>{const c=lkCanvas(L,p,false);return`<figure><img src="${lkImg(L,p)}" alt="${n} 모습" style="width:${c.width*4}px;height:${c.height*4}px"><figcaption>${n}</figcaption></figure>`}).join('');
+ const tabs=LKT.map(([k,n])=>`<button type="button" class="btn sm ${k===t?'on':'alt'}" data-a="lks" data-k="${k}">${n}</button>`).join('');
+ const trying=STY.try&&Object.keys(STY.try).some(k=>STY.try[k]!==S.lk[k]);const sx=`<div class="lksx"><div><span>캐릭터</span><button type="button" class="btn sm ${S.lk.sex==='F'?'on':'alt'}" data-a="lksex" data-k="F">여자</button><button type="button" class="btn sm ${S.lk.sex==='M'?'on':'alt'}" data-a="lksex" data-k="M">남자</button></div>${trying?'<div><small style="color:var(--au)">입어 보는 중</small><button type="button" class="btn sm alt" data-a="lkr">되돌리기</button></div>':''}</div>`;
+ 
+ return`<div class="lkwrap"><div class="lkpv"><div class="lkpose">${pv}</div>${sx}</div>
+ <div class="lkside"><div class="lktabs">${tabs}</div><div class="lkgrid">${items.slice(pg*per,pg*per+per).map(it=>lkCard(t,it)).join('')}</div>
+ ${pages>1?`<div class="lkpg"><button type="button" class="btn sm alt" data-a="lkp" data-i="-1" ${pg?'':'disabled'}>◀ 이전</button><span title="카드를 누르면 입어 볼 수 있어요. 모양만 바뀌고 능력치는 그대로예요.">${pg+1} / ${pages}</span><button type="button" class="btn sm alt" data-a="lkp" data-i="1" ${pg<pages-1?'':'disabled'}>다음 ▶</button></div>`:''}
+ </div></div>`}
+function lkAct(a,k,i){
+ if(a==='lks'){STY.t=k;return}
+ if(a==='lkp'){STY.p[STY.t]=Math.max(0,(STY.p[STY.t]||0)+i);return}
+ if(a==='lkr'){STY.try=null;return}
+ if(a==='lksex'){if(S.lk.sex!==k&&(k==='F'||k==='M')){S.lkm=S.lkm||{};S.lkm[S.lk.sex]={hair:S.lk.hair,cloth:S.lk.cloth};const n=lkFix(Object.assign({},S.lk,{sex:k},S.lkm[k]||{}));S.lk=n;STY.try=null;toastTxt(k==='F'?'여자 캐릭터로 바꿨어요':'남자 캐릭터로 바꿨어요')}return 'p'}
+ const[t,key]=String(k).split(':');if(!LKT.some(x=>x[0]===t))return;
+ if(a==='lkt'){STY.try=Object.assign({},STY.try||{},{[t]:key});return}
+ if(a==='lkb'){if(lkOwn(t,key)){S.lk=lkFix(Object.assign({},S.lk,{[t]:key}))}
+  else if(t==='oc'){const o=OUT.find(x=>x.k===key);if(o&&o.c&&afford(o.c)){pay(o.c);S.own[key]=1;S.lk.oc=key;toastTxt(o.n+' 구매!')}else return}
+  else{const it=LKI[t].find(x=>x.k===key);if(!it||!lkOk(t,it))return;const c=[it.c,0,0,0];if(!afford(c))return;pay(c);S.lko[t+':'+key]=1;S.lk=lkFix(Object.assign({},S.lk,{[t]:key}));toastTxt(it.n+' 구매!')}
+  if(STY.try){delete STY.try[t];if(!Object.keys(STY.try).length)STY.try=null}
+  S.outfit=S.lk.oc||'base';return 'p'}}
+function lkPick(){if(S.lk.pick||modal.classList.contains('on'))return false;
+ const im=sx=>{const L=lkDef(sx);return`<img src="${lkImg(L,'f')}" alt="" style="width:84px;image-rendering:pixelated"><img src="${lkImg(L,'r')}" alt="" style="width:84px;image-rendering:pixelated">`};
+ $('mt').textContent='낚시꾼을 골라 주세요';
+ $('mb').innerHTML=`<p>새로운 모습이 생겼어요. 나중에 꾸미기 탭에서 언제든 바꿀 수 있어요.</p><div class="row2"><button class="btn alt" data-sx="F" style="height:auto;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="display:flex;gap:4px;align-items:flex-end">${im('F')}</span>여자</button><button class="btn alt" data-sx="M" style="height:auto;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="display:flex;gap:4px;align-items:flex-end">${im('M')}</span>남자</button></div>`;
+ modal.classList.add('on');$('mok').style.display='none';
+ $('mb').querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{S.lk=Object.assign(lkDef(b.dataset.sx),{oc:S.lk.oc||''});S.outfit=S.lk.oc||'base';save();modal.classList.remove('on');$('mok').style.display='';if(curTab==='style')render();pushPres()});return true}
 /* ---------- 1차: 캐릭터 · 야생동물 · 반사 ---------- */
 const HERO2=["....ooooo.....","...ohhgggo....","..ohggggggo...","..oggggffffo..","..ogggfefefo..","..oggggffffo..","...oggggggo...","..ppoooooooo..",".ppposssssso..",".ppposssssssfo",".ppposssssddo.","..pposssssso..","...oddddddddo.","...osssssssso.","....ooooosssso",".........osso.",".........osso.",".........obbo."];
 const BIRD=[".bb..","kebbb",".bwwb","..l.l"],FLA=["b...b",".b.b.","..b.."],FLB=[".....","bb.bb","..b.."];
 const DUCK=[".hh....","khh....",".bbbbbt","..bbbb."];
 const birds=[{p:0,st:'sit',x:0,y:0,t:0,vx:0,vy:0},{p:1,st:'sit',x:0,y:0,t:0,vx:0,vy:0}];
-const perchAt=i=>i===0?[29,55]:(S.region<4?[118,31]:[98,46]);
+const perchAt=i=>i===0?[29,S.region===2?29:33]:(S.region<4?[118,31]:[98,46]);
 let flock=null,flT=12,blinkT=2,blink=0,sleepy=0;
 const ducks=[{x:160,y:HZ+5,v:-4,dv:0,t:9},{x:210,y:HZ+12,v:3,dv:0,t:17}],wakes=[];
 const jels=[];seed=51;for(let i=0;i<10;i++)jels.push([100+rnd()*130,HZ+16+rnd()*28,rnd()*6]);
 function startle(){let any=0;for(const b of birds)if(b.st==='sit'){const[px,py]=perchAt(b.p);b.st='fly';b.x=px;b.y=py;b.vx=(28+Math.random()*18)*(Math.random()<.5?-1:1);b.vy=-22-Math.random()*10;any=1}if(any)sfx('flutter')}
 function drawHero(x0,y0,pal){const lean=ph==='bite'?1:ph==='reel'?-1:0,sw=Math.sin(T*1.6),lg=sw>.35?1:sw<-.35?-1:0,br=Math.sin(T*2.2)>.8?1:0,sl=sleepy>0;
- HERO2.forEach((r,j)=>{const up=j<=11,dx=up?lean+(sl&&j<=6?1:0):(j>=15?lg:0),dy=(j<=6?(br||sl?1:0):0);
-  for(let i=0;i<r.length;i++){let ch=r[i];if(ch==='.')continue;if(ch==='e'&&(blink>0||sl))ch='f';if(cheer>0&&(j===9||j===10)&&i>=10)continue;P(x0+i+dx,y0+j+dy,1,1,pal[ch])}});
- if(cheer>0){const w=((cheer*6)|0)%2;P(x0+10,y0+3+w,2,6-w,pal.s);P(x0+9,y0+3+w,1,6-w,pal.o);P(x0+12,y0+3+w,1,6-w,pal.o);P(x0+10,y0+2+w,2,1,pal.f)}
- if(sl){for(let k=0;k<2;k++){const a=((T*.6+k*.5)%1),zx=x0+12+a*6,zy=y0-1-a*8;ctx.globalAlpha=1-a;P(zx,zy,3,1,'#ffffff');P(zx+1,zy+1,1,1,'#ffffff');P(zx,zy+2,3,1,'#ffffff')}ctx.globalAlpha=1}
- return[x0+12+lean,y0+9]}
+ const L=S.lk,c=lkCanvas(L,'s',blink>0||sl),ox=x0-2,oy=y0-3,cw=c.width;
+ const sl1=(y,h,dx,dy,w)=>ctx.drawImage(c,0,y,w||cw,h,ox+dx,oy+y+dy,w||cw,h);
+ sl1(0,13,lean+(sl?1:0),br||sl?1:0);
+ if(cheer>0){sl1(13,1,lean,0);sl1(14,1,lean,0,10);sl1(15,2,lean,0)}else sl1(13,4,lean,0);
+ sl1(17,c.height-17,lg,0);
+ if(cheer>0){const w=((cheer*6)|0)%2,ac=lkPal(L),arm=(LK.b[L.cloth].s.r[1]||'')[8]||'s',col=ac[arm]||ac.s;
+  P(ox+11+lean,oy+7+w,2,7-w,col);P(ox+10+lean,oy+7+w,1,7-w,ac.o);P(ox+13+lean,oy+7+w,1,7-w,ac.o);P(ox+11+lean,oy+6+w,2,1,ac.f);P(ox+11+lean,oy+5+w,2,1,ac.o)}
+ if(sl){for(let k=0;k<2;k++){const a=((T*.6+k*.5)%1),zx=ox+15+a*6,zy=oy-1-a*8;ctx.globalAlpha=1-a;P(zx,zy,3,1,'#ffffff');P(zx+1,zy+1,1,1,'#ffffff');P(zx,zy+2,3,1,'#ffffff')}ctx.globalAlpha=1}
+ return[ox+16+lean,oy+14]}
 function rodTip(){if(ph==='cast'){const t=Math.min(1,pt/dur);if(t<.3){const k=t/.3;return[82+(62-82)*k,52+(42-52)*k]}const k=Math.min(1,(t-.3)/.25);return[62+(84-62)*k,42+(54-42)*k]}
  if(ph==='bite')return[83+(Math.random()<.3?1:0),57+(Math.random()<.5?1:0)];if(ph==='reel')return[78+(Math.random()<.4?1:0),59];return[82,52+(Math.sin(T*1.3)>.7?1:0)]}
 function frame(){const R=reg(),z=S.region,gm=(now()/1000)%1440,hr=gm/60;
@@ -1374,7 +1470,7 @@ function frame(){const R=reg(),z=S.region,gm=(now()/1000)%1440,hr=gm/60;
  regionFx(L,R,z);
  ctx.globalAlpha=1;
  if(S.mer)drawMerchant(L);
- if(L<.55){ctx.globalAlpha=(.55-L)*.4;ctx.fillStyle='#ffcf7a';ctx.beginPath();ctx.arc(31,61,14,0,6.283);ctx.fill();ctx.globalAlpha=1}
+ if(L<.55){ctx.globalAlpha=(.55-L)*.4;ctx.fillStyle='#ffcf7a';ctx.beginPath();ctx.arc(36,42,14,0,6.283);ctx.fill();ctx.globalAlpha=1}
  /* 앉은 새 */
  const bpal={b:mix('#5a6ab8',R.glow,.25),w:mix('#b48cff',R.glow,.3),k:'#ffb347',e:day?'#141428':mix('#5a6ab8',R.glow,.25),l:'#ffb347'};
  for(const b of birds){const[px,py]=perchAt(b.p);
@@ -1561,7 +1657,7 @@ function vVillage(){const bl=BLD.map(b=>{const l=S.bld[b.k],mx=l>=5,c=bCost(b,l)
  else{const c=rCost(rs),ok=afford(c.c)&&canF(c.f);rk=`<div class="card"><div><h3>${rs+1}단계 · ${ROCK[rs].n}<span class="lv">${rs}/5</span></h3><p>추락한 우주선을 고쳐 새 행성으로 떠나요. 단계마다 수평선의 우주선이 완성돼 가요.</p></div><button class="btn" data-a="rock" ${ok?'':'disabled'}>수리</button><div class="cost">${costHtml(c.c)}</div><div class="req">${reqHtml(c.f)}</div></div>`}
  const out=OUT.map(o=>{const own=S.own[o.k],cur=S.outfit===o.k;return`<div class="card"><div><h3><span class="ic" style="background:${o.s};box-shadow:0 0 0 2px ${o.d}"></span> ${o.n}</h3><p>${own?'보유 중':o.req||'구매 가능'}</p></div><button class="btn ${cur?'on':''}" data-a="outfit" data-k="${o.k}" ${cur||(!own&&(!o.c||!afford(o.c)))?'disabled':''}>${cur?'입는 중':own?'입기':'사기'}</button>${!own&&o.c?`<div class="cost">${costHtml(o.c)}</div>`:''}</div>`}).join('');
  const dec=DEC.map(d=>{const own=S.decor[d.k];return`<div class="card ${own?'done':''}"><div><h3>${d.n}</h3><p>${d.d}</p></div><button class="btn" data-a="decor" data-k="${d.k}" ${own||!afford(d.c)?'disabled':''}>${own?'설치함':'설치'}</button>${own?'':`<div class="cost">${costHtml(d.c)}</div>`}</div>`}).join('');
- return`${S.gen?`<h4>${S.gen+1}번째 행성 · 별의 기억 <span class="num" style="color:var(--au)">${S.mem}</span>${S.mut?' · '+MUT.find(m=>m.k===S.mut).n:''}</h4>`:''}<h4>마을 — 지을 때마다 수평선에 건물이 생겨요</h4>${bl}<h4>우주선</h4>${rk}<h4>옷장</h4>${out}<h4>부두 꾸미기</h4>${dec}`}
+ return`${S.gen?`<h4>${S.gen+1}번째 행성 · 별의 기억 <span class="num" style="color:var(--au)">${S.mem}</span>${S.mut?' · '+MUT.find(m=>m.k===S.mut).n:''}</h4>`:''}<h4>마을 — 지을 때마다 수평선에 건물이 생겨요</h4>${bl}<h4>우주선</h4>${rk}<h4>부두 꾸미기</h4>${dec}`}
 function vCodex(){const sh=Object.keys(S.shiny).length,sb='style="min-height:36px;padding:2px 8px;font-size:14px;margin-top:4px"';
  const rw=MUSR.map(([s,n])=>{const got=S.musR[s],ok=MUS>=s;return`<div class="card ${got?'done':''}"><div><h3>점수 ${s}</h3><p>${n}</p></div><button class="btn gold" data-a="musr" data-i="${s}" ${!got&&ok?'':'disabled'}>${got?'받음':ok?'받기':'진행 중'}</button></div>`}).join('');
  return`<h4>주인 물고기 — 지역마다 물고기를 많이 낚으면 나타나요</h4><div class="grid">${BOSS.map((b,z)=>{const n=S.boss[z]||0;return`<div class="cx ${n?'gold':'un'}"><img src="${bossIcon(z,!n)}" alt="">${n?b.n:'???'}<small>${REG[z].name}</small><small>${n?n+'번 포획 · ':''}기운 ${Math.min(S.bg[z]||0,bThr(z))}/${bThr(z)}</small></div>`}).join('')}</div>${vSpecial()}${vRare()}<h4>박물관 점수 <span class="num" style="color:var(--au)">${MUS}</span> · 판매가 +${(MUS*.5).toFixed(1)}% · 경험치 +${(MUS*.3).toFixed(1)}%</h4>
@@ -1611,11 +1707,12 @@ function paginate(){const tab=curTab,st=PG[tab]||(PG[tab]={s:0,p:{}});const kids
 let pgRT=0;addEventListener('resize',()=>{clearTimeout(pgRT);pgRT=setTimeout(()=>render(),150)});
 /* 마우스 휠을 메뉴 위에서 굴리면 스크롤 대신 페이지를 넘겨요 */
 body.addEventListener('wheel',e=>{if(!body.classList.contains('paged'))return;const bar=body.querySelector('.pgbar');if(!bar||bar.hidden)return;e.preventDefault();const t=performance.now();if(t-(body._wt||0)<350)return;body._wt=t;const[b1,,b2]=bar.children;const b=e.deltaY>0?b2:b1;if(b&&!b.disabled)b.click()},{passive:false});
-function render(){renderTop();body.classList.remove('paged');body.innerHTML={bucket:vBucket,grow:vGrow,quest:vQuest,aqua:vAqua,port:vPort,cook:vCook,village:vVillage,people:vPeople,codex:vCodex,region:vRegion,diary:vDiary}[curTab]();paginate()}
+function render(){renderTop();body.classList.remove('paged');body.innerHTML={bucket:vBucket,grow:vGrow,quest:vQuest,aqua:vAqua,port:vPort,cook:vCook,village:vVillage,people:vPeople,codex:vCodex,region:vRegion,diary:vDiary,style:vStyle}[curTab]();if(curTab!=='style')paginate()}
 function tab(t){curTab=t;resetArm=false;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));render()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
 body.addEventListener('input',e=>{if(e.target.id==='pname'){S.name=e.target.value.slice(0,12);save();pushPres()}});
 body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k,i=+b.dataset.i;
+ if(a.startsWith('lk')){const r=lkAct(a,k,i);if(r==='p')pushPres();save();render();return}
  if(/sell|stSell/i.test(a))sfx('coin');if(a==='sellAll')sellWhere(()=>true);else if(a==='disAll')disWhere(()=>true);
  else if(a==='sell')sellWhere(it=>gkey(it)===k);else if(a==='dis')disWhere(it=>gkey(it)===k);
  else if(a==='put'){if(S.tankF.length<tcap()){let bi=-1;S.items.forEach((it,j)=>{if(gkey(it)===k&&(bi<0||it.s>S.items[bi].s))bi=j});if(bi>=0)S.tankF.push(S.items.splice(bi,1)[0])}}
@@ -1723,6 +1820,7 @@ $('mgq').addEventListener('click',()=>{if(MG)endBoss(false)});
 
 /* ---------- 자리 비운 동안 ---------- */
 const modal=$('modal');$('mok').onclick=()=>modal.classList.remove('on');
+const lkPT=setInterval(()=>{if(S.lk.pick)clearInterval(lkPT);else lkPick()},2500);
 function report(el,online){const eff=online?1:offEff(),sec=Math.min(el,online?7*86400:offCap());const r=catchup(sec,eff,online);S.last=now();
  if(!r.cnt&&!r.inc&&!r.gifts.length&&!r.sv)return;
  const m=Math.round(el/60),tm=m>=60?Math.floor(m/60)+'시간 '+m%60+'분':m+'분';

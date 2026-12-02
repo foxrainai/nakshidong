@@ -1,7 +1,7 @@
 {
-  "v": 5,
-  "sha256": "f97a21ec4513d537975fdca108eb0a58c4bcbcf846cc59a50722d191aba7ad1a",
-  "note": "낚시터를 옮겨도 같이 듣기 유지 · 재생목록 보기",
+  "v": 6,
+  "sha256": "de441ddd6643e564b46fb368170980044de078ccdc4ae458ca8a84dd7954b270",
+  "note": "SD 캐릭터와 꾸미기 탭(헤어·머리색·옷·옷 색) · 키 큰 가로등",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
