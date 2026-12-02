@@ -168,6 +168,8 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
 .pgt{position:relative}.pgt.dot::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;background:var(--pk)}
 #coopbody[data-v=place]{gap:6px}
 .bgsel{display:flex;flex-wrap:wrap;gap:4px}
+.mnow{align-items:center}.mbtn{display:flex;gap:6px}.mvol{margin:8px 0 0}.mlist{display:grid;gap:8px}.mth{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.mth>b{min-width:88px;font-weight:600}.mtr{display:inline-flex;gap:0}.mtr .btn{min-height:30px;padding:0 9px}.mtr .mx{padding:0 6px;font-size:12px;color:var(--mut)}.mth{flex-wrap:nowrap}.mlist{gap:6px}.mtr.off>button:first-child{opacity:.45;text-decoration:line-through}
+.chl{color:var(--mut);font-size:14px;align-self:center}
 </style></head><body>
 <header>
   <h1>낚시동</h1>
@@ -234,6 +236,7 @@ body.widget .stage:hover .wbar{opacity:1}.wdrag{flex:1;font-size:11px;color:var(
       <button role="tab" data-t="people" aria-selected="false">주민</button>
       <button role="tab" data-t="diary" aria-selected="false">일지</button>
       <button role="tab" data-t="style" aria-selected="false">꾸미기</button>
+      <button role="tab" data-t="music" aria-selected="false">음악</button>
     </nav>
     <div class="body" id="body"></div>
   </aside>
@@ -306,8 +309,8 @@ const biteTime=()=>Math.max(5,biteBase()*(wx==='rain'?.85:1)*(on('frenzy')?.5:1)
 const wts=(b0=S.bait,w=wx)=>{const b=b0*2/3,e=(1+.05*S.sk[1]+.04*S.bld.light+(isNight()?.03*hearts('oz'):0)+(S.rsd[1]?.05:0))*(S.bf.bait>0?2:1);return[60,28*(1+.12*b),10*(1+.3*b)*(w==='fog'?1.25:1)*e,2*(1+.5*b)*(w==='meteor'?1.6:1)*e]};
 const rarePct=b=>{const w=wts(b,'clear');return((w[2]+w[3])/w.reduce((a,c)=>a+c)*100).toFixed(1)};
 const shinyP=o=>1/60*(o&&wx==='aurora'?2:1)*(S.pFox?2+.1*(petLv('pFox')-1):1)*(1+.08*S.sk[3])*(on('luck')?3:1)*(1+.1*S.bld.obs)*(S.rsd[3]?1.15:1)*(S.mut==='shiny'?2:1);
-const offEff=()=>Math.min(.9,.5+.02*S.sk[4]);
-const offCap=()=>(12+.5*S.sk[4])*3600;
+const offEff=()=>Math.min(.65,.35+.015*S.sk[4]);
+const offCap=()=>(8+.5*S.sk[4])*3600;
 const rollR=w=>{const a=wts(S.bait,w);let x=Math.random()*a.reduce((p,c)=>p+c);for(let i=0;i<4;i++){if((x-=a[i])<0)return i}return 0};
 function rollFish0(b,o=true,z=S.region,minR=0){const w=o?wx:'clear',nt=o&&isNight();let r=rollR(w);for(let k=0;k<b;k++)r=Math.max(r,rollR(w));r=Math.max(r,minR);
  for(;r>=0;r--){const p=FISH.filter(f=>f.z===z&&f.r===r&&(!f.k||(f.k==='n'?nt:f.k===w)));
@@ -337,7 +340,7 @@ const SK=[
  {n:'눈썰미',d:'희귀·전설 확률 +5%',e:l=>'+'+l*5+'%'},
  {n:'흥정',d:'판매가 +3%',e:l=>'+'+l*3+'%'},
  {n:'행운',d:'이로치 확률 +8%',e:l=>'+'+l*8+'%'},
- {n:'끈기',d:'앱을 껐을 때 효율 +2%, 최대 시간 +30분',e:l=>Math.round(Math.min(.9,.5+.02*l)*100)+'% · '+(12+.5*l)+'시간'}];
+ {n:'끈기',d:'앱을 껐을 때 효율 +1.5%, 최대 시간 +30분',e:l=>Math.round(Math.min(.65,.35+.015*l)*100)+'% · '+(8+.5*l)+'시간'}];
 /* 골드 소모처 가격 배율: 모든 코인 가격에 한 번에 곱해요 (보상에는 안 곱해요) */
 const COIN_MUL=2;
 const cc=v=>{if(!v)return 0;const x=v*COIN_MUL;return x<1000?Math.round(x/10)*10:x<10000?Math.round(x/100)*100:Math.round(x/500)*500};
@@ -348,8 +351,8 @@ const ext=(k,sec)=>{S.bf[k]=Math.max(now(),S.bf[k]||0)+sec*1000};
 function addLog(m,c){S.log.unshift({t:now(),m,c});if(S.log.length>60)S.log.length=60}
 function addFish(it){const f=FISH[it.i];if(it.t>=0)S.trs[it.t]=1;noteCheck(it.i,(S.codex[it.i]||0)+1);S.items.push(it);S.codex[it.i]=(S.codex[it.i]||0)+1;S.best[it.i]=Math.max(S.best[it.i]||0,it.s);
  if(it.x)S.shiny[it.i]=1;if(it.x===2)S.rb[it.i]=1;if(it.s>=f.b*1.4)S.big++;S.total++;return S.items.length>=cap()&&S.drone?droneRun():0}
-function droneRun(){const fn=it=>FISH[it.i].r<=S.dm.r&&!it.x;if(S.dm.a==='store'&&stCap()){S.items=S.items.filter(it=>!(fn(it)&&toStore(it.i,1)));return sellWhere(fn)}if(S.dm.a==='dis'){disWhere(fn);return 0}return sellWhere(fn)}
-function sellWhere(fn){let g=0;S.items=S.items.filter(it=>{if(fn(it)){g+=val(it);return false}return true});S.coins+=g;bump('g',g);return g}
+function droneRun(){const fn=it=>FISH[it.i].r<=S.dm.r&&!it.x;if(S.dm.a==='store'&&stCap()){S.items=S.items.filter(it=>!(fn(it)&&toStore(it.i,1)));return sellWhere(fn,1-AUTO_FEE)}if(S.dm.a==='dis'){disWhere(fn);return 0}return sellWhere(fn,1-AUTO_FEE)}
+function sellWhere(fn,mul=1){let g=0;S.items=S.items.filter(it=>{if(fn(it)){g+=val(it);return false}return true});g=Math.round(g*mul);S.coins+=g;bump('g',g);return g}
 function disWhere(fn){S.items=S.items.filter(it=>{if(!fn(it))return true;const r=FISH[it.i].r,m=it.x?2:1;S.mat[0]+=(1+r)*m;S.mat[1]+=r*m;if(r===3)S.mat[2]+=m;bump('d');return false})}
 function gainXp(it,loud){S.xp+=Math.round([2,5,12,40][FISH[it.i].r]*(it.x?3:1)*(on('xp')?2:1)*xpMul());
  while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.sp++;let m='레벨 '+S.lvl+' 달성! 스킬 포인트 +1';if(S.lvl%10===0){S.mat[2]++;m+=', 별조각 +1'}addLog(m,'#ffd166');if(loud)toastTxt(m)}}
@@ -469,7 +472,9 @@ const TIER=[1,10,30,100],TPT=[1,2,3,5];
 let MUS=0;
 function calcMus(){let s=0;FISH.forEach(f=>{const d=S.don[f.id]||0;TIER.forEach((t,j)=>{if(d>=t)s+=TPT[j]});if(S.donS[f.id])s+=5});MUS=s}
 const MUSR=[[10,'별조각 2개',()=>{S.mat[2]+=2}],[30,'스킬 포인트 2',()=>{S.sp+=2}],[60,'발광체 100개',()=>{S.mat[1]+=100}],[100,'황금 수트 (옷장)',()=>{S.own.gold=1}],[150,'스킬 포인트 5',()=>{S.sp+=5}],[250,'별조각 20개',()=>{S.mat[2]+=20}],[400,'스킬 포인트 10',()=>{S.sp+=10}],[600,'무지개 수트 (옷장)',()=>{S.own.rainbow=1}]];
-const SELL_MUL=.9;
+const SELL_MUL=.75;
+/* 드론 자동 판매는 수수료를 떼고 줘요 */
+const AUTO_FEE=.2;
 const sellMul=()=>SELL_MUL*(1+.06*S.bld.market)*(1+.005*MUS)*(1+.1*S.mem)*(on('sell')?1.5:1)*(1+(S.rsd[6]?.05:0)+(S.rsd[9]?.08:0))*(S.mut==='rich'?1.5:S.mut==='shiny'?.8:1)*(S.pWhale?1+.01*(petLv('pWhale')-1):1);
 const xpMul=()=>(1+.08*S.bld.lab)*(1+.003*MUS)*(1+.05*S.mem)*(1+.02*hearts('tobi'))*(1+(S.rsd[12]?.05:0)+(S.rsd[16]?.1:0));
 /* 요리 */
@@ -608,8 +613,8 @@ if(!S.vol||typeof S.vol!=='object'){S.vol={all:.8,mus:S.snd===1?0:.6,amb:.8,fx:.
 const vol=k=>{const v=+((S.vol||{})[k]);return isFinite(v)?Math.max(0,Math.min(1,v)):.8};
 function sndBtn(){const b=$('snd');if(b)b.textContent=S.snd?'설정':'설정 · 소리 꺼짐'}
 function openSnd(){$('mt').textContent='설정';const mb=$('mb');const rows=[['all','전체'],['mus','배경 음악'],['amb','자연음 (파도·비·새)'],['fx','효과음 (낚시·동전)'],['yt','유튜브 같이 듣기']];
- mb.innerHTML=`<div class="row2" style="margin:0 0 10px"><button class="btn ${S.snd?'on':'alt'}" type="button" id="sndon">${S.snd?'소리 켜짐':'소리 꺼짐'}</button></div>`+rows.map(([k,n])=>`<label class="vrow"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vk="${k}" value="${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}"><b>${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}</b></label>`).join('')+[['wave','won','파도 소리'],['rain','ron','빗소리']].map(([k,o,n])=>`<label class="vrow"><span>${n} <button type="button" class="btn sm ${S.av[o]!==0?'on':'alt'}" data-aon="${o}" style="min-height:24px;padding:0 8px;margin-left:4px">${S.av[o]!==0?'켜짐':'꺼짐'}</button></span><input type="range" min="0" max="100" step="5" data-ak="${k}" value="${Math.round((S.av[k]==null?1:S.av[k])*100)}"><b>${Math.round((S.av[k]==null?1:S.av[k])*100)}</b></label>`).join('')+'<p class="hint">파도 소리와 빗소리는 자연음 음량 안에서 따로 조절돼요. 유튜브 음량은 나한테만 적용돼요. 유튜브가 나오는 동안에는 배경 음악이 잠깐 쉬어요.</p>'+`<h4 style="margin:12px 0 6px">배경 음악</h4><div class="bgsel">${BGMM.map(([k,n])=>`<button type="button" class="btn sm ${S.bgm===k?'on':'alt'}" data-bgm="${k}">${n}</button>`).join('')}</div><p class="hint" id="bgnow" style="margin:6px 0 0">${bgNowTxt()}</p><p class="hint" style="margin:2px 0 0">자동은 낮엔 시티팝, 아침·저녁엔 재즈, 비·눈·안개엔 로파이, 밤엔 몽환적인 밤이 나와요.</p>`+`<h4 style="margin:12px 0 6px">절전 모드</h4><div class="row2" style="margin:0"><button class="btn ${S.focus?'on':'alt'}" type="button" id="focuson">${S.focus?'절전 모드 켜짐':'절전 모드 꺼짐'}</button></div><p class="hint">켜 두고 다른 일을 할 때 쓰세요. 화면을 덜 자주 그리고 자잘한 알림과 계절 효과를 줄여요. 전설 물고기 같은 중요한 알림은 그대로 나와요.</p>`;
- $('sndon').onclick=()=>{setSnd(S.snd?0:2);openSnd()};$('focuson').onclick=()=>{S.focus=S.focus?0:1;save();openSnd()};mb.querySelectorAll('[data-ak]').forEach(r=>r.oninput=()=>{S.av[r.dataset.ak]=+r.value/100;r.nextElementSibling.textContent=r.value;save()});mb.querySelectorAll('[data-aon]').forEach(b=>b.onclick=e=>{e.preventDefault();const o=b.dataset.aon;S.av[o]=S.av[o]===0?1:0;save();openSnd()});mb.querySelectorAll('[data-bgm]').forEach(b=>b.onclick=()=>{S.bgm=b.dataset.bgm;save();BG.gest=true;openSnd()});
+ mb.innerHTML=`<div class="row2" style="margin:0 0 10px"><button class="btn ${S.snd?'on':'alt'}" type="button" id="sndon">${S.snd?'소리 켜짐':'소리 꺼짐'}</button></div>`+rows.map(([k,n])=>`<label class="vrow"><span>${n}</span><input type="range" min="0" max="100" step="5" data-vk="${k}" value="${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}"><b>${k==='yt'?(S.ytVol==null?60:S.ytVol):Math.round(vol(k)*100)}</b></label>`).join('')+[['wave','won','파도 소리'],['rain','ron','빗소리']].map(([k,o,n])=>`<label class="vrow"><span>${n} <button type="button" class="btn sm ${S.av[o]!==0?'on':'alt'}" data-aon="${o}" style="min-height:24px;padding:0 8px;margin-left:4px">${S.av[o]!==0?'켜짐':'꺼짐'}</button></span><input type="range" min="0" max="100" step="5" data-ak="${k}" value="${Math.round((S.av[k]==null?1:S.av[k])*100)}"><b>${Math.round((S.av[k]==null?1:S.av[k])*100)}</b></label>`).join('')+'<p class="hint">파도 소리와 빗소리는 자연음 음량 안에서 따로 조절돼요. 유튜브 음량은 나한테만 적용돼요. 유튜브가 나오는 동안에는 배경 음악이 잠깐 쉬어요.</p>'+'<p class="hint" style="margin:4px 0 0">배경 음악 곡 고르기는 <b>음악</b> 탭에서 해요.</p>'+`<h4 style="margin:12px 0 6px">절전 모드</h4><div class="row2" style="margin:0"><button class="btn ${S.focus?'on':'alt'}" type="button" id="focuson">${S.focus?'절전 모드 켜짐':'절전 모드 꺼짐'}</button></div><p class="hint">켜 두고 다른 일을 할 때 쓰세요. 화면을 덜 자주 그리고 자잘한 알림과 계절 효과를 줄여요. 전설 물고기 같은 중요한 알림은 그대로 나와요.</p>`;
+ $('sndon').onclick=()=>{setSnd(S.snd?0:2);openSnd()};$('focuson').onclick=()=>{S.focus=S.focus?0:1;save();openSnd()};mb.querySelectorAll('[data-ak]').forEach(r=>r.oninput=()=>{S.av[r.dataset.ak]=+r.value/100;r.nextElementSibling.textContent=r.value;save()});mb.querySelectorAll('[data-aon]').forEach(b=>b.onclick=e=>{e.preventDefault();const o=b.dataset.aon;S.av[o]=S.av[o]===0?1:0;save();openSnd()});
  mb.querySelectorAll('[data-vk]').forEach(r=>r.oninput=()=>{const k=r.dataset.vk,v=+r.value;r.nextElementSibling.textContent=v;
   if(k==='yt'){S.ytVol=v;S.ytMute=false;ytVol();ytUI();const y=$('ytvol');if(y)y.value=v}else{S.vol[k]=v/100;if(k==='all')ytVol();if(AC&&AU[k==='all'?'master':k]){if(k==='all')AU.master.gain.setTargetAtTime(.7*vol('all'),AC.currentTime,.05);else AU[k].gain.setTargetAtTime(vol(k),AC.currentTime,.05)}
    if(v>0&&!S.snd)setSnd(2)}save()});
@@ -621,31 +626,33 @@ const BGM_BASE=window.SF_BGM_BASE||'https://raw.githubusercontent.com/foxrainai/
 const BGMT={citypop:{n:'시티팝',c:4},jazz:{n:'재즈',c:4},lofi:{n:'로파이',c:4},night:{n:'몽환적인 밤',c:3}};
 const BGMM=[['auto','자동'],['citypop','시티팝'],['jazz','재즈'],['lofi','로파이'],['night','몽환적인 밤'],['all','전체 섞기'],['synth','코드 음악']];
 if(!BGMM.some(m=>m[0]===S.bgm))S.bgm='auto';
-const BG={a:[],g:[],cur:-1,track:null,mode:null,fail:{},busy:false,gest:false,last:{}};window.__BG=BG;
+const BG={a:[],g:[],cur:-1,track:null,mode:null,fail:{},busy:false,gest:false,last:{},req:null};
+if(!S.bgx||typeof S.bgx!=='object')S.bgx={};
+const bgAvail=th=>{const r=[];for(let i=1;i<=BGMT[th].c;i++)if(!S.bgx[th+'-'+i])r.push(i);return r};window.__BG=BG;
 const bgAuto=()=>isNight()?'night':(wx==='rain'||wx==='fog'||wx==='snow')?'lofi':curL<.65?'jazz':'citypop';
-function bgTheme(){const m=S.bgm;if(m==='all'){const ks=Object.keys(BGMT);return ks[Math.random()*ks.length|0]}return m==='auto'?bgAuto():m}
-function bgWant(){return !!(AC&&S.snd&&vol('mus')>0&&!ytOn()&&S.bgm!=='synth')}
+function bgTheme(){const m=S.bgm;if(m==='all'){const ks=Object.keys(BGMT).filter(k=>bgAvail(k).length);const a=ks.length?ks:Object.keys(BGMT);return a[Math.random()*a.length|0]}return m==='auto'?bgAuto():m}
+function bgWant(){return !!(AC&&S.snd&&vol('mus')>0&&!ytOn()&&S.bgm!=='synth'&&!S.bgp)}
 const bgOn=()=>BG.cur>=0&&BG.a[BG.cur]&&!BG.a[BG.cur].paused;
 async function bgURL(f){const u=BGM_BASE+f;try{if(window.caches){const c=await caches.open('nakshi-bgm-v1');let r=await c.match(u);if(!r){const n=await fetch(u);if(!n.ok)throw 0;await c.put(u,n.clone());r=n}return URL.createObjectURL(await r.blob())}}catch(e){}
  const n=await fetch(u);if(!n.ok)throw new Error('bgm');return URL.createObjectURL(await n.blob())}
 function bgSlot(i){if(!BG.a[i]){const a=new Audio();a.preload='auto';const s=AC.createMediaElementSource(a),g=AC.createGain();g.gain.value=0;s.connect(g).connect(AU.mus);BG.a[i]=a;BG.g[i]=g}return i}
-function bgPick(th){const c=BGMT[th].c;let n=1+(Math.random()*c|0);if(c>1&&n===BG.last[th])n=n%c+1;BG.last[th]=n;return n}
-async function bgPlay(fadeIn){if(BG.busy)return;const th=bgTheme();if(!BGMT[th]||Date.now()-(BG.fail[th]||0)<60000)return;BG.busy=true;
- try{const n=bgPick(th),url=await bgURL(`${th}-${n}.m4a`);if(!bgWant()){URL.revokeObjectURL(url);return}
+function bgPick(th){let a=bgAvail(th);if(!a.length)a=[...Array(BGMT[th].c)].map((_,i)=>i+1);const b=a.length>1?a.filter(n=>n!==BG.last[th]):a;const n=b[Math.random()*b.length|0];BG.last[th]=n;return n}
+async function bgPlay(fadeIn){if(BG.busy)return;const rq=BG.req;BG.req=null;const th=rq?rq.th:bgTheme();if(!BGMT[th]||(!rq&&Date.now()-(BG.fail[th]||0)<60000))return;BG.busy=true;
+ try{const n=rq?rq.n:bgPick(th),url=await bgURL(`${th}-${n}.m4a`);if(!bgWant()){URL.revokeObjectURL(url);return}
   const nx=bgSlot(BG.cur===0?1:0),a=BG.a[nx],g=BG.g[nx],t=AC.currentTime;if(a.src&&a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);a.src=url;a.currentTime=0;
   await a.play();g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.75,t+(fadeIn||3));
   if(BG.cur>=0&&BG.cur!==nx){const o=BG.cur,og=BG.g[o];og.gain.cancelScheduledValues(t);og.gain.setValueAtTime(og.gain.value,t);og.gain.linearRampToValueAtTime(0,t+3);setTimeout(()=>{if(BG.cur!==o)BG.a[o].pause()},3300)}
-  BG.cur=nx;BG.track={th,n};BG.mode=S.bgm;if($('bgnow'))$('bgnow').textContent=bgNowTxt()}
+  BG.cur=nx;BG.track={th,n};BG.mode=S.bgm;if(curTab==='music')render()}
  catch(e){if(e&&e.name==='NotAllowedError')BG.gest=false;else BG.fail[th]=Date.now()}
  finally{BG.busy=false}}
-function bgStop(){if(BG.cur<0)return;const i=BG.cur,g=BG.g[i],t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.5);BG.cur=-1;BG.track=null;if($('bgnow'))$('bgnow').textContent=bgNowTxt();setTimeout(()=>{if(BG.cur!==i)BG.a[i].pause()},1700)}
+function bgStop(){if(BG.cur<0)return;const i=BG.cur,g=BG.g[i],t=AC.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.5);BG.cur=-1;BG.track=null;if(curTab==='music')render();setTimeout(()=>{if(BG.cur!==i)BG.a[i].pause()},1700)}
 function bgTick(){if(!AC)return;const want=bgWant()&&BG.gest&&AC.state==='running';
  if(!want){if(bgOn())bgStop();return}
- if(!bgOn()){bgPlay(2);return}
+ if(!bgOn()||BG.req){bgPlay(BG.req?1.5:2);return}
  const a=BG.a[BG.cur],left=(a.duration||0)-a.currentTime;
  if(BG.mode!==S.bgm&&S.bgm!=='all'&&BG.track&&bgTheme()===BG.track.th){BG.mode=S.bgm;return}
  if(BG.mode!==S.bgm||(isFinite(left)&&a.duration&&left<3))bgPlay(3)}
-const bgNowTxt=()=>BG.track?`지금 나오는 곡: ${BGMT[BG.track.th].n} ${BG.track.n}`:S.bgm==='synth'?'코드로 만든 배경음이 나와요':ytOn()?'유튜브 같이 듣기 중이라 쉬고 있어요':!S.snd?'소리가 꺼져 있어요':'곡을 불러오는 중이에요';
+const bgNowTxt=()=>BG.track?`지금 나오는 곡: ${BGMT[BG.track.th].n} ${BG.track.n}`:S.bgp?'일시정지했어요':S.bgm==='synth'?'코드로 만든 배경음이 나와요':vol('mus')<=0?'배경 음악 음량이 0이에요':ytOn()?'유튜브 같이 듣기 중이라 쉬고 있어요':!S.snd?'소리가 꺼져 있어요':'곡을 불러오는 중이에요';
 document.addEventListener('pointerdown',()=>{BG.gest=true},{capture:true});document.addEventListener('keydown',()=>{BG.gest=true},{capture:true});
 
 /* ---------- 실제 녹음된 자연음 (파도·비) ----------
@@ -893,7 +900,7 @@ const stallOpen=()=>S.stall>0&&(gHour()>=18||gHour()<2);
 const repLv=()=>Math.min(20,Math.floor(Math.sqrt(S.rep/15)));
 const stallSlots=()=>Math.min(5,1+S.stall);
 const custIv=()=>14/((1+.15*repLv())*(1+.1*Math.max(0,S.stall-1))*(S.rsd[7]?1.1:1)*(evNow().k==='lantern'?2:1));
-const stallPrice=k=>{const r=STALL.find(x=>x.k===k);return Math.round(r.p*(1+.1*Math.max(0,S.stall-1))*(1+.05*hearts('mu'))*(1+.04*repLv())*(1+.1*S.mem))};
+const stallPrice=k=>{const r=STALL.find(x=>x.k===k);return Math.round(r.p*.8*(1+.1*Math.max(0,S.stall-1))*(1+.05*hearts('mu'))*(1+.04*repLv())*(1+.1*S.mem))};
 const stallCost=l=>l===0?[3000,50,10,0]:[Math.round(2500*3**l),40*2**l,8*2**l,l>=3?1:0];
 function prep(k){const r=STALL.find(x=>x.k===k);if(!r||!canF(r.need)||!afford(r.c))return false;r.need.forEach(takeF);pay(r.c);S.stk[k]=(S.stk[k]||0)+5;return true}
 function stallSim(el){if(!S.stall||!S.menu.length)return{n:0,g:0};let n=Math.floor(el*8/24/(custIv()+6)),sv=0,g=0;
@@ -1256,28 +1263,31 @@ function mqRoom(){
     async leave(){pub(BASE+'c/'+k+'/'+cid,null);unsub(topic);delete chans[k]}}}}
 }
 /* ---------- 같이 낚시 ---------- */
-const CHS=[{k:'plaza',n:'광장 부두'},{k:'z0',n:'루미나 호수',z:0},{k:'z1',n:'수정 산호초',z:1},{k:'z2',n:'반딧불 버섯늪',z:2},{k:'z3',n:'얼음 고리 바다',z:3},{k:'z4',n:'오리온 해구',z:4},{k:'night',n:'밤낚시터'},{k:'cup',n:'대회장'}];
+/* 낚시터(배경)는 혼자 바꾸고, 사람들은 같은 방에 그대로 있어요 */
+const CHS=[{k:'plaza',n:'모두의 광장'},{k:'z0',n:'루미나 호수',z:0},{k:'z1',n:'수정 산호초',z:1},{k:'z2',n:'반딧불 버섯늪',z:2},{k:'z3',n:'얼음 고리 바다',z:3},{k:'z4',n:'오리온 해구',z:4},{k:'night',n:'밤낚시터'},{k:'cup',n:'대회장'}];
 const SL=[[96,HZ+6],[132,HZ+15],[164,HZ+6],[196,HZ+15],[224,HZ+6],[108,HZ+28],[142,HZ+35],[176,HZ+28],[210,HZ+35],[86,HZ+42],[230,HZ+26]];
 const MINI=["..ooo..",".oghgo.",".ogffo.","..ooo..",".sdsss.","osssss."];
-let RM=null,CH=null,chK='',chNight=false,others=[],lobby=[],slotOf={},seenSay={},seenC={},seenE={},cAt={},eAt={},muted={},mySay=[],sayN=0,lastSay=0,sessBest=0,coopState='wait',myC=null,myE=null;
+let RM=null,CH=null,chK='',spotK=S.spot==='night'||S.spot==='cup'?S.spot:'',chNight=spotK==='night',others=[],lobby=[],slotOf={},seenSay={},seenC={},seenE={},cAt={},eAt={},muted={},mySay=[],sayN=0,lastSay=0,sessBest=0,coopState='wait',myC=null,myE=null;
 const bubT={};
 const coopN=()=>others.length;
 const RMETA={};
 const rmClean=v=>String(v||'').replace(/[<>&"']/g,'').trim().slice(0,12);
 const chName=k=>{const c=CHS.find(c=>c.k===k);if(c)return c.n;const m=RMETA[k];return m&&m.n?m.n:'친구 방 '+String(k).slice(2)};
-function pres(){return{n:(S.name||'낚시꾼').slice(0,12),o:S.outfit,lk:[S.lk.sex,S.lk.hair,S.lk.hc,S.lk.cloth,S.lk.oc].join('.'),c:myC,em:myE,say:mySay,best:sessBest,ch:chK,mu:MU,yw:S.ytBig&&MU&&MU.v?1:0}}
+function pres(){return{n:(S.name||'낚시꾼').slice(0,12),o:S.outfit,lk:[S.lk.sex,S.lk.hair,S.lk.hc,S.lk.cloth,S.lk.oc].join('.'),c:myC,em:myE,say:mySay,best:sessBest,ch:chK,sp:spotK||'z'+S.region,mu:MU,yw:S.ytBig&&MU&&MU.v?1:0}}
 function pushPres(){if(CH)CH.presence(pres()).catch(()=>{});const rm=typeof chK==='string'&&chK.startsWith('f-')&&RMETA[chK];if(RM)RM.presence(Object.assign({ch:chK,mu:MU,ms:ytScope()},rm?{rn:rm.n,rp:rm.p?1:0}:{})).catch(()=>{})}
 setTimeout(async()=>{let r=null;try{if(window.claude&&window.claude.use)r=await window.claude.use('room')}catch(e){}if(!r&&!window.claude&&typeof WebSocket!=='undefined')try{r=mqRoom()}catch(e){}if(!r){coopState='off';renderCoop();return}RM=r;
  RM.onPeers(c=>{lobby=c.peers;for(const p of lobby){const pr=p.presence||{};if(!p.isMe&&typeof pr.ch==='string'&&pr.ch.startsWith('f-')&&pr.rn&&!(RMETA[pr.ch]&&RMETA[pr.ch].mine))RMETA[pr.ch]={n:rmClean(pr.rn),p:pr.rp?1:0}}if(chK)for(const p of lobby){const pr=p.presence||{};if(!p.isMe&&pr.mu&&pr.ms===ytScope())ytAdopt(pr.mu,true)}renderCoop()},()=>{coopState='off';renderCoop()});
- let lc=S.lastCh;const okC=typeof lc==='string'&&(/^f-[a-z0-9]{3,12}$/.test(lc)||CHS.some(c=>c.k===lc&&(c.z==null||S.open[c.z])));
+ let lc=S.lastCh;if(lc==='night'||lc==='cup'){spotK=lc;S.spot=lc;chNight=lc==='night'}const okC=typeof lc==='string'&&/^f-[a-z0-9]{3,12}$/.test(lc);
  restoreChat();await joinCh(okC?lc:'plaza');renderCoop()},0);
+function selectSpot(k){if(k==='night'||k==='cup'){spotK=spotK===k?'':k}else{const c=CHS.find(x=>x.k===k);if(!c||c.z==null||!S.open[c.z])return;spotK='';if(S.region!==c.z){S.region=c.z;jump=null;setWx(true);if(ph!=='full')setPh('cast',.7)}}
+ S.spot=spotK;chNight=spotK==='night';bgKey='';save();pushPres();render();renderCoop()}
+const spotName=()=>spotK==='night'?'밤낚시터':spotK==='cup'?'대회장':(REG[S.region]||{}).name||'';
 async function joinCh(k){if(!RM)return;if(CH){try{await CH.leave()}catch(e){}CH=null}const prevSc=chK?ytScope():'';others=[];for(const s in slotOf)delete slotOf[s];
  try{CH=await RM.join(k)}catch(e){if(coopState==='wait')coopState='off';else toastTxt('낚시터에 들어가지 못했어요');renderCoop();return}
- chK=k;coopState='on';chNight=k==='night';if(S.lastCh!==k){S.lastCh=k;save()}
- if(prevSc!==ytScope()){MU=null;ytApply();ytUI();try{const sm=JSON.parse(localStorage.getItem('nakshi-mu')||'null');if(sm&&sm.sc===ytScope()&&Date.now()-sm.t<15*60e3&&sm.mu)ytAdopt(sm.mu,false)}catch(e){}}bgKey='';const c=CHS.find(x=>x.k===k);
- if(c&&c.z!=null&&S.open[c.z]&&S.region!==c.z){S.region=c.z;jump=null;setWx(true);if(ph!=='full')setPh('cast',.7);render()}
+ chK=k;coopState='on';if(S.lastCh!==k){S.lastCh=k;save()}
+ if(prevSc!==ytScope()){MU=null;ytApply();ytUI();try{const sm=JSON.parse(localStorage.getItem('nakshi-mu')||'null');if(sm&&sm.sc===ytScope()&&Date.now()-sm.t<15*60e3&&sm.mu)ytAdopt(sm.mu,false)}catch(e){}}bgKey='';
  CH.onPeers(ch=>onRoom(ch.peers),()=>{others=[];renderCoop()});
- pushPres();if(!quietJoin)addChat(null,chName(k)+'에 들어왔어요');quietJoin=false;renderCoop()}
+ pushPres();if(!quietJoin)addChat(null,(k==='plaza'?'모두의 광장':chName(k))+'에 들어왔어요');quietJoin=false;renderCoop()}
 function onRoom(ps){others=ps.filter(p=>!p.isMe&&p.kind==='viewer').slice(0,11);
  const live=new Set(others.map(p=>p.peer));for(const s in slotOf)if(!live.has(s))delete slotOf[s];
  const used=new Set(Object.values(slotOf));
@@ -1294,17 +1304,18 @@ function sendChat(txt){txt=String(txt).replace(/[\u0000-\u001f\u007f­​-‏‪
 function sendEmo(k){myE={k,t:now()};pushPres()}
 function coopCatch(it){const f=FISH[it.i];myC={i:it.i,x:it.x||0,t:now()};const sc=Math.round(it.s/f.b*100*(1+f.r*.5));if(sc>sessBest)sessBest=sc;pushPres()}
 function renderCoop(){const st=$('coopst');if(!st)return;const on=coopState==='on';
- st.textContent=coopState==='off'?'혼자 낚시 중':on?`${MQ_DOWN?'중계 서버에 다시 연결하는 중 · ':''}${chName(chK)} · 나 포함 ${others.length+1}명${others.length?' · 같이 낚시 보너스 입질 -'+Math.min(others.length,6)*5+'%':''}`:'연결 중…';
+ st.textContent=coopState==='off'?'혼자 낚시 중':on?`${MQ_DOWN?'중계 서버에 다시 연결하는 중 · ':''}${chK==='plaza'?'모두의 광장':chName(chK)} · ${spotName()} · 나 포함 ${others.length+1}명${others.length?' · 같이 낚시 보너스 입질 -'+Math.min(others.length,6)*5+'%':''}`:'연결 중…';
  $('coopbody').hidden=!on;$('coopoff').hidden=coopState!=='off';if(!on)return;
  const cnt={};for(const p of lobby){const c=p.presence&&p.presence.ch;if(typeof c==='string')cnt[c]=(cnt[c]||0)+1}
- $('chans').innerHTML=CHS.map(c=>`<button type="button" class="btn sm ${c.k===chK?'on':'alt'}" data-ch="${c.k}" ${c.z!=null&&!S.open[c.z]?'disabled title="아직 해금 안 된 지역이에요"':''}>${c.n}${cnt[c.k]?' · '+cnt[c.k]:''}</button>`).join('');
+ const sc={};for(const p of others){const v=(p.presence||{}).sp;if(typeof v==='string')sc[v]=(sc[v]||0)+1}
+ $('chans').innerHTML='<span class="chl">낚시터</span>'+CHS.filter(c=>c.k!=='plaza').map(c=>{const on=c.z!=null?(!spotK&&S.region===c.z):spotK===c.k;return`<button type="button" class="btn sm ${on?'on':'alt'}" data-sp="${c.k}" ${c.z!=null&&!S.open[c.z]?'disabled title="아직 해금 안 된 지역이에요"':''} title="${c.z!=null?'배경만 바뀌어요. 같은 방 사람들은 그대로 있어요':'켜고 끌 수 있어요'}">${c.n}${sc[c.k]?' · '+sc[c.k]:''}</button>`}).join('');
  const rl=$('rooms');if(rl){const pubs=Object.keys(cnt).filter(k=>k.startsWith('f-')&&RMETA[k]&&RMETA[k].p);if(chK&&chK.startsWith('f-')&&RMETA[chK]&&RMETA[chK].p&&!pubs.includes(chK))pubs.push(chK);
-  rl.innerHTML='<span>공개 방</span>'+(pubs.length?pubs.sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)).map(k=>`<button type="button" class="btn sm ${k===chK?'on':'alt'}" data-ch="${k}">${rmClean(RMETA[k].n)||'친구 방'} · ${cnt[k]||1}명</button>`).join(''):'<span>지금 열린 공개 방이 없어요. 아래에서 만들어 보세요.</span>')}
+  rl.innerHTML='<span>방</span>'+`<button type="button" class="btn sm ${chK==='plaza'?'on':'alt'}" data-ch="plaza">모두의 광장 · ${cnt.plaza||1}명</button>`+(pubs.length?pubs.sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)).map(k=>`<button type="button" class="btn sm ${k===chK?'on':'alt'}" data-ch="${k}">${rmClean(RMETA[k].n)||'친구 방'} · ${cnt[k]||1}명</button>`).join(''):'')}
  if(rl&&chK&&chK.startsWith('f-')){const m=RMETA[chK]||{};rl.insertAdjacentHTML('beforeend',`<span style="margin-left:auto">${m.p?'공개':'비공개'} · 코드 <b style="color:var(--ink)">${chK.slice(2)}</b></span><button type="button" class="btn sm alt" id="rcopy">코드 복사</button>`)}
  const cn=$('cname');if(cn&&document.activeElement!==cn)cn.value=S.name||'';
  const pl=$('cppl');pl.textContent='';const me=document.createElement('button');me.type='button';me.className='pp';me.id='meName';me.title='눌러서 이름 바꾸기';me.textContent=(S.name||'낚시꾼')+' (나)';pl.appendChild(me);
- for(const p of others){const s=document.createElement('button');s.type='button';s.className='pp'+(muted[p.peer]?' mute':'');s.dataset.mute=p.peer;s.title=muted[p.peer]?'눌러서 채팅 다시 보기':'눌러서 이 사람 채팅 가리기';const pr=p.presence||{};s.textContent=String(pr.n||'친구').slice(0,12)+(chK==='cup'?' '+(Math.max(0,pr.best|0))+'점':'');pl.appendChild(s)}
- const cc=$('ccup');if(chK==='cup'){const rows=[[(S.name||'나')+' (나)',sessBest]].concat(others.map(p=>[String((p.presence||{}).n||'친구').slice(0,12),Math.max(0,(p.presence||{}).best|0)])).sort((a,b)=>b[1]-a[1]);cc.hidden=false;cc.textContent='대회장 순위 (이번 접속 최고 기록, 점수 = 크기 비율 × 희귀도): '+rows.map((r,i)=>`${i+1}위 ${r[0]} ${r[1]}`).join(' · ')}else cc.hidden=true}
+ for(const p of others){const s=document.createElement('button');s.type='button';s.className='pp'+(muted[p.peer]?' mute':'');s.dataset.mute=p.peer;s.title=muted[p.peer]?'눌러서 채팅 다시 보기':'눌러서 이 사람 채팅 가리기';const pr=p.presence||{};s.textContent=String(pr.n||'친구').slice(0,12)+(spotK==='cup'&&pr.sp==='cup'?' '+(Math.max(0,pr.best|0))+'점':'');pl.appendChild(s)}
+ const cc=$('ccup');if(spotK==='cup'){const rows=[[(S.name||'나')+' (나)',sessBest]].concat(others.filter(p=>(p.presence||{}).sp==='cup').map(p=>[String((p.presence||{}).n||'친구').slice(0,12),Math.max(0,(p.presence||{}).best|0)])).sort((a,b)=>b[1]-a[1]);cc.hidden=false;cc.textContent='대회장 순위 (이번 접속 최고 기록, 점수 = 크기 비율 × 희귀도): '+rows.map((r,i)=>`${i+1}위 ${r[0]} ${r[1]}`).join(' · ')}else cc.hidden=true}
 function slotPos(s){const[x,y]=SL[s%SL.length];return[x,y+Math.round(Math.sin(T*1.4+s))]}
 function updLabels(){const box=$('bub');if(!box)return;box.textContent='';const t=now();
  for(const p of others){const s=slotOf[p.peer];if(s==null)continue;const[x,y]=slotPos(s),pr=p.presence||{};const n=document.createElement('div');n.className='nm';n.style.left=(x+3)/W*100+'%';n.style.top=(y+11)/H*100+'%';n.textContent=String(pr.n||'친구').slice(0,12);box.appendChild(n);
@@ -1444,7 +1455,8 @@ function lkGrid(L,pose){const P0=pose==='l'?'r':pose,hl=LK.h[L.hair][P0==='f'?'f
 const LKW=17,lkCache={};
 function lkCanvas(L,pose,closed){const key=[L.sex,L.hair,L.hc,L.cloth,L.oc,pose,closed?1:0].join('|');if(lkCache[key])return lkCache[key];
  const g=lkGrid(L,pose),p=lkPal(L),c=document.createElement('canvas');c.width=LKW;c.height=g.length;const x=c.getContext('2d');
- g.forEach((r,y)=>r.forEach((ch,i)=>{if(ch==='.')return;if(closed&&ch==='e')ch='f';x.fillStyle=p[ch]||'#ff00ff';x.fillRect(i,y,1,1)}));
+ if(closed){for(let y=0;y<g.length;y++)for(let i=0;i<g[y].length;i++)if(g[y][i]==='e'){const below=g[y+1]&&g[y+1][i]==='e';if(below)g[y][i]='f';else{g[y][i]='E';if(g[y][i-1]==='f')g[y][i-1]='E'}}}
+ g.forEach((r,y)=>r.forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=ch==='E'?mix(p.e,p.f,.25):p[ch]||'#ff00ff';x.fillRect(i,y,1,1)}));
  if(Object.keys(lkCache).length>200)for(const k in lkCache)delete lkCache[k];
  return lkCache[key]=c}
 const lkURL={};
@@ -1651,7 +1663,7 @@ function vBucket(){const n=S.items.length,c=cap(),tv=S.items.reduce((a,it)=>a+va
   return`<div class="it"><img src="${icon(f.id,false,sh)}" alt=""><div><b>${f.n}${sh?` <em class="sh">${sh===2?'✦ 무지개 이로치':'✦ 이로치'}</em>`:''}</b><small><span style="color:${RAR[f.r].c}">${RAR[f.r].n}</span> · 최대 ${fx(mx)}cm · 합계 ${fmt(sv)}코인</small></div><span class="n">×${a.length}</span>
   <div class="acts"><button class="btn" data-a="sell" data-k="${k}">판매</button><button class="btn alt" data-a="dis" data-k="${k}">분해</button><button class="btn alt" data-a="put" data-k="${k}" ${tf?'disabled':''}>수족관에 전시</button>${!sh&&stCap()?`<button class="btn alt" data-a="sto" data-k="${k}">창고로</button>`:''}</div></div>`}).join('')
  :'<p class="hint">아직 비어 있어요. 낚시꾼이 알아서 낚고 있으니 그냥 두셔도 돼요.</p>'}
- <p class="hint">${S.drone?'드론이 양동이가 차면 알아서 정리해요. 설정은 성장 탭에서 바꿀 수 있어요.':'양동이가 차면 낚시가 멈춰요. 성장 탭의 배달 드론을 만들면 하루 종일 쉬지 않고 낚아요.'} 입질(!) 때 화면을 누르면 확률을 한 번 더 굴려요.</p>${vStore()}`}
+ <p class="hint">${S.drone?'드론이 양동이가 차면 알아서 정리해요. 드론이 팔면 배달 수수료 '+Math.round(AUTO_FEE*100)+'%를 떼요. 직접 팔면 수수료가 없어요. 설정은 성장 탭에서 바꿀 수 있어요.':'양동이가 차면 낚시가 멈춰요. 성장 탭의 배달 드론을 만들면 하루 종일 쉬지 않고 낚아요.'} 입질(!) 때 화면을 누르면 확률을 한 번 더 굴려요.</p>${vStore()}`}
 function upCard(u){const l=S[u.k],mx=l>=u.max,c=u.cost(l);
  let extra='';if(u.k==='drone'&&l)extra=`<div class="row2 span" style="margin:0"><button class="btn ${S.dm.r===1?'on':'alt'}" data-a="dmr" data-i="1">고급까지</button><button class="btn ${S.dm.r===2?'on':'alt'}" data-a="dmr" data-i="2">희귀까지</button><button class="btn ${S.dm.a==='sell'?'on':'alt'}" data-a="dma" data-k="sell">판매</button><button class="btn ${S.dm.a==='dis'?'on':'alt'}" data-a="dma" data-k="dis">분해</button>${S.bld.store?`<button class="btn ${S.dm.a==='store'?'on':'alt'}" data-a="dma" data-k="store">창고</button>`:''}</div>`;
  return`<div class="card"><div><h3>${u.n}${u.max>1?`<span class="lv">LV ${l}/${u.max}</span>`:''}</h3><p>${u.eff?`${u.d} · ${mx?u.eff(l):u.eff(l)+' → '+u.eff(l+1)}`:u.d}</p></div>
@@ -1699,7 +1711,7 @@ function vDiary(){const td=S.td,hm=s=>{const m=Math.floor(s/60);return m>=60?Mat
  return`${vAlbum()}${vStory()}${vJournal()}${vShare()}<h4>오늘 (${S.dly.day.replace(/-/g,'.')})</h4><div class="sum">
  <div><b>${fmt(td.c)}</b><small>낚은 물고기</small></div><div><b>${td.r}</b><small>희귀 이상</small></div><div><b>${fmt(td.g)}</b><small>판매 코인</small></div><div><b>${hm(td.on)}</b><small>켜둔 시간</small></div></div>
  <h4>지금까지</h4><div class="sum"><div><b>${fmt(S.total)}</b><small>총 물고기</small></div><div><b>${hm(S.onSec)}</b><small>함께한 시간</small></div><div><b>${S.streak}일</b><small>목표 연속 달성</small></div><div><b>LV ${S.lvl}</b><small>낚시꾼 레벨</small></div></div>
- <p class="hint">앱을 켜두면(최소화해도) 100% 속도로 낚고, 완전히 끄면 ${Math.round(offEff()*100)}% 속도로 최대 ${12+.5*S.sk[4]}시간까지만 진행돼요.</p>
+ <p class="hint">앱을 켜두면(최소화해도) 100% 속도로 낚고, 완전히 끄면 ${Math.round(offEff()*100)}% 속도로 최대 ${8+.5*S.sk[4]}시간까지만 진행돼요.</p>
  <h4>기록</h4>${S.log.length?`<ul class="tl">${S.log.map(l=>`<li><time>${tm(l.t)}</time><span${l.c?` style="color:${l.c}"`:''}>${l.m}</span></li>`).join('')}</ul>`:'<p class="hint">아직 기록이 없어요. 희귀한 물고기, 레벨 업, 손님 방문 같은 일이 여기에 남아요.</p>'}`}
 let migArm=false;
 function vStore(){if(!stCap())return`<h4>냉동 창고</h4><p class="hint">마을 탭에서 냉동 창고를 지으면 물고기를 종류별로 수천 마리까지 쌓아두고 요리·박물관 기증·건설·우주선 수리에 쓸 수 있어요.</p>`;
@@ -1778,12 +1790,26 @@ function paginate(){const tab=curTab,st=PG[tab]||(PG[tab]={s:0,p:{}});const kids
 let pgRT=0;addEventListener('resize',()=>{clearTimeout(pgRT);pgRT=setTimeout(()=>render(),150)});
 /* 마우스 휠을 메뉴 위에서 굴리면 스크롤 대신 페이지를 넘겨요 */
 body.addEventListener('wheel',e=>{if(!body.classList.contains('paged'))return;const bar=body.querySelector('.pgbar');if(!bar||bar.hidden)return;e.preventDefault();const t=performance.now();if(t-(body._wt||0)<350)return;body._wt=t;const[b1,,b2]=bar.children;const b=e.deltaY>0?b2:b1;if(b&&!b.disabled)b.click()},{passive:false});
-function render(){renderTop();body.classList.remove('paged');body.innerHTML={bucket:vBucket,grow:vGrow,quest:vQuest,aqua:vAqua,port:vPort,cook:vCook,village:vVillage,people:vPeople,codex:vCodex,region:vRegion,diary:vDiary,style:vStyle}[curTab]();if(curTab!=='style')paginate()}
+function vMusic(){const tr=BG.track,mv=Math.round(vol('mus')*100);
+ const now=`<div class="card mnow"><div><h3>${tr?`♪ ${BGMT[tr.th].n} ${tr.n}`:'음악 없음'}</h3><p>${tr?(BGMM.find(m=>m[0]===S.bgm)||['',''])[1]+' 재생 중':bgNowTxt()}</p></div><div class="mbtn"><button class="btn ${S.bgp?'gold':'alt'}" data-a="bgpause">${S.bgp?'▶ 재생':'일시정지'}</button><button class="btn alt" data-a="bgnext" ${S.bgm==='synth'||S.bgp?'disabled':''}>다음 곡</button></div></div>
+ <label class="vrow mvol"><span>배경 음악 음량</span><input type="range" min="0" max="100" step="5" data-mv="1" value="${mv}"><b>${mv}</b></label>`;
+ const modes=`<div class="bgsel">${BGMM.map(([k,n])=>`<button type="button" class="btn sm ${S.bgm===k?'on':'alt'}" data-a="bgmode" data-k="${k}">${n}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">${S.bgm==='auto'?'자동: 낮엔 시티팝, 아침·저녁엔 재즈, 비·눈·안개엔 로파이, 밤엔 몽환적인 밤이 나와요.':S.bgm==='all'?'모든 곡을 섞어서 들어요.':S.bgm==='synth'?'예전처럼 코드로 만든 잔잔한 배경음이 나와요.':BGMT[S.bgm].n+' 곡만 나와요.'}</p>`;
+ const list=Object.entries(BGMT).map(([th,T])=>`<div class="mth"><b>${T.n}</b>${[...Array(T.c)].map((_,i)=>{const n=i+1,k=th+'-'+n,on=tr&&tr.th===th&&tr.n===n,x=!!S.bgx[k];return`<span class="mtr${on?' on':''}${x?' off':''}"><button type="button" class="btn sm ${on?'on':'alt'}" data-a="bgtrack" data-k="${k}" title="${T.n} ${n}번 듣기">${on?'♪':''}${n}</button><button type="button" class="btn sm alt mx" data-a="bgx" data-k="${k}" title="${x?'다시 재생 목록에 넣기':'재생 목록에서 빼기'}" aria-label="${x?'넣기':'빼기'}">${x?'↺':'✕'}</button></span>`}).join('')}</div>`).join('');
+ return`<h4>지금 나오는 곡</h4>${now}<h4>재생 방식</h4>${modes}<h4>재생 목록</h4><div class="mlist">${list}</div><p class="hint" style="margin:6px 0 0">번호를 누르면 바로 듣고, ✕로 뺀 곡은 자동·섞기에서 나오지 않아요.</p>`}
+function bgAct(a,k){BG.gest=true;if(audioInit()&&AC.state!=='running')AC.resume();
+ if(a==='bgmode'){if(BGMM.some(m=>m[0]===k)){S.bgm=k;S.bgp=0}return}
+ if(a==='bgpause'){S.bgp=S.bgp?0:1;return}
+ if(a==='bgnext'){if(bgOn())bgPlay(2);return}
+ const[th,ns]=String(k).split('-'),n=+ns;if(!BGMT[th]||!(n>=1&&n<=BGMT[th].c))return;
+ if(a==='bgtrack'){S.bgp=0;if(S.bgm==='synth')S.bgm='auto';BG.req={th,n};if(!S.snd)setSnd(2);return}
+ if(a==='bgx'){if(S.bgx[k])delete S.bgx[k];else S.bgx[k]=1}}
+function render(){renderTop();body.classList.remove('paged');body.innerHTML={bucket:vBucket,grow:vGrow,quest:vQuest,aqua:vAqua,port:vPort,cook:vCook,village:vVillage,people:vPeople,codex:vCodex,region:vRegion,diary:vDiary,style:vStyle,music:vMusic}[curTab]();if(curTab!=='style'&&curTab!=='music')paginate()}
 function tab(t){if(t!==curTab)(PG[t]||(PG[t]={s:0,p:{}})).auto=1;curTab=t;resetArm=false;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));render()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
-body.addEventListener('input',e=>{if(e.target.id==='pname'){S.name=e.target.value.slice(0,12);save();pushPres()}});
+body.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.mv){const v=+e.target.value;S.vol.mus=v/100;e.target.nextElementSibling.textContent=v;if(AC&&AU.mus)AU.mus.gain.setTargetAtTime(vol('mus'),AC.currentTime,.05);if(v>0&&!S.snd)setSnd(2);save();return}if(e.target.id==='pname'){S.name=e.target.value.slice(0,12);save();pushPres()}});
 body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,k=b.dataset.k,i=+b.dataset.i;
  if(a.startsWith('lk')){const r=lkAct(a,k,i);if(r==='p')pushPres();save();render();return}
+ if(a.startsWith('bg')){bgAct(a,k);save();render();return}
  if(/sell|stSell/i.test(a))sfx('coin');if(a==='sellAll')sellWhere(()=>true);else if(a==='disAll')disWhere(()=>true);
  else if(a==='sell')sellWhere(it=>gkey(it)===k);else if(a==='dis')disWhere(it=>gkey(it)===k);
  else if(a==='put'){if(S.tankF.length<tcap()){let bi=-1;S.items.forEach((it,j)=>{if(gkey(it)===k&&(bi<0||it.s>S.items[bi].s))bi=j});if(bi>=0)S.tankF.push(S.items.splice(bi,1)[0])}}
@@ -1861,7 +1887,7 @@ $('wbtn').addEventListener('click',()=>toggleWidget());$('wnorm').addEventListen
 $('whide').addEventListener('click',()=>{if(DESK)DESK.window.hide().catch(()=>{})});
 $('wsize').addEventListener('click',()=>{S.wbig=!S.wbig;S.view=S.wbig?1:2;applyView();save();wPlace(true)});
 
-$('chans').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b&&!b.disabled&&b.dataset.ch!==chK)joinCh(b.dataset.ch)});
+$('chans').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b&&!b.disabled)selectSpot(b.dataset.sp)});
 $('rooms').addEventListener('click',e=>{if(e.target.id==='rcopy'&&chK){const c=chK.slice(2);try{navigator.clipboard.writeText(c).then(()=>toastTxt('방 코드를 복사했어요'),()=>toastTxt('방 코드: '+c))}catch(x){toastTxt('방 코드: '+c)}return}const b=e.target.closest('[data-ch]');if(b&&b.dataset.ch!==chK)joinCh(b.dataset.ch)});
 $('rmake').addEventListener('click',()=>{const n=rmClean($('rname').value)||((S.name||'낚시꾼').slice(0,9)+'의 방'),p=$('rpub').checked;let c='';const A='abcdefghjkmnpqrstuvwxyz23456789';for(let i=0;i<6;i++)c+=A[Math.random()*A.length|0];
  RMETA['f-'+c]={n,p:p?1:0,mine:1};$('rname').value='';joinCh('f-'+c).then(()=>{pushPres();toastTxt(p?'공개 방을 만들었어요':'비공개 방을 만들었어요. 코드 '+c+'를 친구에게 알려 주세요')})});

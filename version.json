@@ -1,7 +1,7 @@
 {
-  "v": 11,
-  "sha256": "3fbc59a6eef6509691370912593d2d475c7b863dd98bad67c7719915350ba1a1",
-  "note": "실제 녹음한 파도 소리·빗소리 · 설정에서 파도·비 따로 켜기/끄기와 음량",
+  "v": 12,
+  "sha256": "d3d52bbaa1cecbc4af8f0302a84c69f6b59e5bcc22065443ff2667c7b8248aec",
+  "note": "음악 탭(재생 목록) · 판매가 0.75배와 드론 수수료 20% · 앱 끈 동안 보상 줄임 · 졸 때 감은 눈 · 낚시터를 옮겨도 같은 방 사람 유지",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
