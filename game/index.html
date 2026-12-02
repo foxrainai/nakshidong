@@ -1497,6 +1497,15 @@ function lkAct(a,k,i){
   else{const it=LKI[t].find(x=>x.k===key);if(!it||!lkOk(t,it))return;const c=[it.c,0,0,0];if(!afford(c))return;pay(c);S.lko[t+':'+key]=1;S.lk=lkFix(Object.assign({},S.lk,{[t]:key}));toastTxt(it.n+' 구매!')}
   if(STY.try){delete STY.try[t];if(!Object.keys(STY.try).length)STY.try=null}
   S.outfit=S.lk.oc||'base';return 'p'}}
+/* 닉네임: 비어 있으면 귀여운 이름을 하나 붙여 주고, 처음 한 번 정하게 해요 */
+const NA=['졸린','배고픈','반짝이는','느긋한','용감한','수줍은','신난','조용한','몽글몽글','바람 부는'],NB=['고등어','해파리','수달','펭귄','복어','갈매기','오징어','물개','불가사리','청어'];
+if(!S.name||!String(S.name).trim())S.name=NA[Math.random()*NA.length|0]+' '+NB[Math.random()*NB.length|0];
+function nickPick(){if(S.nickSet||modal.classList.contains('on'))return false;
+ $('mt').textContent='닉네임을 정해 주세요';
+ $('mb').innerHTML=`<p>같이 낚시할 때 친구들에게 이 이름으로 보여요. 나중에 같이 낚시의 <b>낚시터</b> 탭이나 채팅의 내 이름을 눌러서 바꿀 수 있어요.</p><input id="nickin" maxlength="12" value="${esc(S.name)}" style="width:100%;font:inherit;font-size:18px;background:#0f1638;color:var(--ink);border:2px solid var(--ln);padding:8px 10px;margin:4px 0 10px" aria-label="닉네임"><div class="row2"><button class="btn" type="button" id="nickok">이 이름으로 할게요</button></div>`;
+ modal.classList.add('on');$('mok').style.display='none';const inp=$('nickin');setTimeout(()=>{inp.focus();inp.select()},50);
+ const done=()=>{const v=inp.value.replace(/[<>&"']/g,'').trim().slice(0,12);if(v)S.name=v;S.nickSet=1;save();modal.classList.remove('on');$('mok').style.display='';pushPres();renderCoop();if(curTab==='diary')render()};
+ $('nickok').onclick=done;inp.onkeydown=e=>{if(e.key==='Enter')done()};return true}
 function lkPick(){if(S.lk.pick||modal.classList.contains('on'))return false;
  const im=sx=>{const L=lkDef(sx);return`<img src="${lkImg(L,'f')}" alt="" style="width:84px;image-rendering:pixelated"><img src="${lkImg(L,'r')}" alt="" style="width:84px;image-rendering:pixelated">`};
  $('mt').textContent='낚시꾼을 골라 주세요';
@@ -1923,7 +1932,7 @@ $('mgq').addEventListener('click',()=>{if(MG)endBoss(false)});
 
 /* ---------- 자리 비운 동안 ---------- */
 const modal=$('modal');$('mok').onclick=()=>modal.classList.remove('on');
-const lkPT=setInterval(()=>{if(S.lk.pick)clearInterval(lkPT);else lkPick()},2500);
+const lkPT=setInterval(()=>{if(!S.lk.pick)lkPick();else if(!S.nickSet)nickPick();else clearInterval(lkPT)},2500);
 function report(el,online){const eff=online?1:offEff(),sec=Math.min(el,online?7*86400:offCap());const r=catchup(sec,eff,online);S.last=now();
  if(!r.cnt&&!r.inc&&!r.gifts.length&&!r.sv)return;
  const m=Math.round(el/60),tm=m>=60?Math.floor(m/60)+'시간 '+m%60+'분':m+'분';

@@ -1,7 +1,7 @@
 {
-  "v": 12,
-  "sha256": "d3d52bbaa1cecbc4af8f0302a84c69f6b59e5bcc22065443ff2667c7b8248aec",
-  "note": "음악 탭(재생 목록) · 판매가 0.75배와 드론 수수료 20% · 앱 끈 동안 보상 줄임 · 졸 때 감은 눈 · 낚시터를 옮겨도 같은 방 사람 유지",
+  "v": 13,
+  "sha256": "fd858ab154fa44edbe7fae14690ccdf4be491e1f4b486e6bf18c6d5462ec60a9",
+  "note": "닉네임 정하기 창 · 이름이 없으면 귀여운 기본 닉네임",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
