@@ -287,7 +287,7 @@ FISH.forEach((f,i)=>{f.id=i;f.b=Math.round(BASE[f.s]*(1+f.r*.5)*(1+f.z*.15))});
 /* ---------- 저장 ---------- */
 const KEY='starfish-v2';
 const D={coins:0,mat:[0,0,0],rod:0,bait:0,bucket:0,tank:0,drone:0,boat:0,pJelly:0,pFox:0,pWhale:0,region:0,open:[1,0,0,0,0],items:[],tankF:[],codex:{},best:{},shiny:{},total:0,qdone:0,q:[],ach:{},big:0,acc:0,last:Date.now(),
- lvl:1,xp:0,sp:0,sk:[0,0,0,0,0],onSec:0,gift:0,td:{c:0,r:0,p:0,g:0,q:0,on:0,d:0,k:0,m:0,sv:0,h:0},dly:{day:'',t:[],all:0},streak:0,streakDay:'',log:[],bf:{frenzy:0,luck:0,xp:0,bait:0,sell:0},mer:null,nextMer:0,ex:null,eggs:[],br:{},dm:{r:1,a:'sell'},hatched:0,exN:0,st:{},don:{},donS:{},musR:{},bld:{store:0,light:0,market:0,lab:0,garden:0,obs:0},rocket:0,gen:0,mem:0,pan:{},outfit:'base',own:{base:1},decor:{},gacc:[0,0],cooked:0,donN:0,snd:0,ppl:{},stall:0,menu:[],stk:{},rep:0,autoPrep:0,svN:0,tok:0,wk:null,tw:{},wq:{t:[],all:0},cup:null,eb:{},rsd:{},rsa:null,hb:{},story:{},wqN:0,cupWins:0,evs:{},diary:[],tdw:[],tde:[],mut:'',trs:{},pb:{},name:'',snackD:'',snackN:0,bg:[0,0,0,0,0],boss:[0,0,0,0,0],bossUp:0,photos:[],rb:{},view:0,focus:0};
+ lvl:1,xp:0,sp:0,sk:[0,0,0,0,0,0,0,0,0,0],onSec:0,gift:0,td:{c:0,r:0,p:0,g:0,q:0,on:0,d:0,k:0,m:0,sv:0,h:0},dly:{day:'',t:[],all:0},streak:0,streakDay:'',log:[],bf:{frenzy:0,luck:0,xp:0,bait:0,sell:0},mer:null,nextMer:0,ex:null,eggs:[],br:{},dm:{r:1,a:'sell'},hatched:0,exN:0,st:{},don:{},donS:{},musR:{},bld:{store:0,light:0,market:0,lab:0,garden:0,obs:0},rocket:0,gen:0,mem:0,pan:{},outfit:'base',own:{base:1},decor:{},gacc:[0,0],cooked:0,donN:0,snd:0,ppl:{},stall:0,menu:[],stk:{},rep:0,autoPrep:0,svN:0,tok:0,wk:null,tw:{},wq:{t:[],all:0},cup:null,eb:{},rsd:{},rsa:null,hb:{},story:{},wqN:0,cupWins:0,evs:{},diary:[],tdw:[],tde:[],mut:'',trs:{},pb:{},name:'',snackD:'',snackN:0,bg:[0,0,0,0,0],boss:[0,0,0,0,0],bossUp:0,photos:[],rb:{},view:0,focus:0};
 let S=JSON.parse(JSON.stringify(D));
 try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');
  if(sv)S=Object.assign(S,sv);
@@ -307,7 +307,8 @@ const now=()=>Date.now();
 const isNight=()=>curL<.35;
 /* 내 배 버프: 가진 가장 높은 단계까지 아래 단계 버프를 모두 받아요 */
 const shT=()=>(S.ship&&S.ship.t)|0;
-const cap=(l=S.bucket)=>10+Math.round(10*l/3)+(S.rsd&&S.rsd[2]?10:0)+(shT()>=1?3:0);
+const skl=i=>(S.sk&&S.sk[i])|0;
+const cap=(l=S.bucket)=>10+Math.round(10*l/3)+(S.rsd&&S.rsd[2]?10:0)+(shT()>=1?3:0)+skl(5);
 const tcap=(l=S.tank)=>4+Math.floor(l*4/5);
 const on=k=>S.bf[k]>now();
 /* 입질 간격: 처음 30초 → 낚싯대 최대 12초. 영구 보너스는 합쳐서 최대 -40%, 모든 보너스 합친 최저 5초 */
@@ -352,7 +353,12 @@ const SK=[
  {n:'눈썰미',d:'희귀·전설 확률 +5%',e:l=>'+'+l*5+'%'},
  {n:'흥정',d:'판매가 +1.5%',e:l=>'+'+(l*1.5)+'%'},
  {n:'행운',d:'이로치 확률 +8%',e:l=>'+'+l*8+'%'},
- {n:'끈기',d:'앱을 껐을 때 효율 +1.5%, 최대 시간 +30분',e:l=>Math.round(Math.min(.65,.35+.015*l)*100)+'% · '+(8+.5*l)+'시간'}];
+ {n:'끈기',d:'앱을 껐을 때 효율 +1.5%, 최대 시간 +30분',e:l=>Math.round(Math.min(.65,.35+.015*l)*100)+'% · '+(8+.5*l)+'시간'},
+ {n:'넉넉한 양동이',d:'양동이 +1칸',e:l=>'+'+l+'칸'},
+ {n:'주인 사냥꾼',d:'주인 기운 +3% 빨리 모임, 주인 낚시 1% 쉬워짐',e:l=>'+'+l*3+'% · '+l+'% 쉬움'},
+ {n:'항해술',d:'탐사선 시간 -2%',e:l=>'-'+l*2+'%'},
+ {n:'사육사',d:'수족관 번식·알 부화 +5% 빠르게',e:l=>'+'+l*5+'%'},
+ {n:'요리 솜씨',d:'포장마차 평판 +5%, 재료가 없어도 평판이 안 깎일 확률 +5%',e:l=>'+'+l*5+'% · '+l*5+'%'}];
 /* 골드 소모처 가격 배율: 모든 코인 가격에 한 번에 곱해요 (보상에는 안 곱해요) */
 const COIN_MUL=2;
 const cc=v=>{if(!v)return 0;const x=v*COIN_MUL;return x<1000?Math.round(x/10)*10:x<10000?Math.round(x/100)*100:Math.round(x/500)*500};
@@ -451,12 +457,12 @@ function exReward(h,z){const b=(1+.25*(S.boat-1))*(S.rsd[10]?1.25:1),n=Math.roun
  if(h>=8&&!fish.some(it=>FISH[it.i].r>=2))fish[0]=rollFish(0,false,z,2);
  return{coins:Math.round(h*120*(1+S.lvl*.1)*b),mat:[0,Math.round(h*6*b),Math.round(h*1.5*b),h>=8&&Math.random()<.35*b?1:0],fish}}
 /* 수족관 시간 흐름: 성장, 번식, 부화 */
-const brPeriod=()=>10800/(1+.06*S.tank)/(S.rsd[13]?1.25:1);
+const brPeriod=()=>10800/(1+.06*S.tank)/(S.rsd[13]?1.25:1)/(1+.05*skl(8));
 function passTime(dt){if(S.bld.garden){const g2=S.rsd[15]?2:1;S.gacc[0]+=S.bld.garden*12*g2*dt/3600;S.gacc[1]+=S.bld.garden*2*g2*dt/3600;for(let j=0;j<2;j++)if(S.gacc[j]>=1){const a=Math.floor(S.gacc[j]);S.mat[j]+=a;S.gacc[j]-=a}}for(const it of S.tankF){const f=FISH[it.i];if(it.s<f.b*2)it.s=Math.min(f.b*2,it.s*(1+.04*(it.t===5?2:1)*dt/3600))}
  const cnt={};S.tankF.forEach(it=>cnt[it.i]=(cnt[it.i]||0)+1);
  for(const k in S.br)if(!(cnt[k]>=2))delete S.br[k];
  for(const k in cnt)if(cnt[k]>=2){S.br[k]=(S.br[k]||0)+dt*(S.tankF.some(x=>x.i==k&&x.t===3)?2:1);while(S.br[k]>=brPeriod()){S.br[k]-=brPeriod();if(S.eggs.length<6){S.eggs.push({i:+k,left:1800});addLog(FISH[k].n+' 한 쌍이 알을 낳았어요','#fff1c4')}}}
- hybridTick(dt,cnt);for(let j=S.eggs.length-1;j>=0;j--){const e=S.eggs[j];e.left-=dt;if(e.left<=0&&S.items.length<cap()){const f=FISH[e.i],it={i:e.i,s:fx(f.b*(.45+Math.random()*.15)),x:Math.random()<shinyP(false)*4?1:0};
+ hybridTick(dt,cnt);for(let j=S.eggs.length-1;j>=0;j--){const e=S.eggs[j];e.left-=dt*(1+.05*skl(8));if(e.left<=0&&S.items.length<cap()){const f=FISH[e.i],it={i:e.i,s:fx(f.b*(.45+Math.random()*.15)),x:Math.random()<shinyP(false)*4?1:0};
   const nw=!S.codex[e.i];S.eggs.splice(j,1);addFish(it);if(nw&&f.hy&&!document.hidden)setTimeout(()=>showcase(it,true),300);S.hatched++;addLog('알에서 '+(it.x?'✦ ':'')+f.n+'(이)가 태어났어요','#ffd166');if(!document.hidden)toast(it,false,'부화')}}}
 /* 켜둔 시간 선물 */
 function gift(){const pets=[S.pFox&&'꼬리별 여우',S.pJelly&&'둥실이',S.pWhale&&'아기 하늘고래'].filter(Boolean),who=pets.length?pets[Math.random()*pets.length|0]:'낚시꾼';
@@ -916,7 +922,7 @@ const stallPrice=k=>{const r=STALL.find(x=>x.k===k);return Math.round(r.p*.5*(1+
 const stallCost=l=>l===0?[3000,50,10,0]:[Math.round(2500*3**l),40*2**l,8*2**l,l>=3?1:0];
 function prep(k){const r=STALL.find(x=>x.k===k);if(!r||!canF(r.need)||!afford(r.c))return false;r.need.forEach(takeF);pay(r.c);S.stk[k]=(S.stk[k]||0)+3;return true}
 function stallSim(el){if(!S.stall||!S.menu.length)return{n:0,g:0};let n=Math.floor(el*8/24/(custIv()+6)),sv=0,g=0;
- while(n-->0&&sv<3000){const k=S.menu[Math.random()*S.menu.length|0];if(!(S.stk[k]>0)&&S.autoPrep)prep(k);if(S.stk[k]>0){S.stk[k]--;g+=stallPrice(k);S.rep++;sv++}else S.rep=Math.max(0,S.rep-1)}
+ while(n-->0&&sv<3000){const k=S.menu[Math.random()*S.menu.length|0];if(!(S.stk[k]>0)&&S.autoPrep)prep(k);if(S.stk[k]>0){S.stk[k]--;g+=stallPrice(k);S.rep+=1+.05*skl(9);sv++}else if(Math.random()>=.05*skl(9))S.rep=Math.max(0,S.rep-1)}
  S.coins+=g;bump('sv',sv);S.svN+=sv;return{n:sv,g}}
 let cust=null,custT=4,visT=240+Math.random()*240,prepT=5;
 const ALIEN=["...a...","..hhh..",".hhhhh.",".hehhe.",".hhhhh.","..hhh..",".bbbbb.","bbbbbbb",".b...b.",".l...l."];
@@ -935,9 +941,9 @@ function drawStall(L,R){const op=stallOpen();
  const lc=op?'#ffcf7a':'#6a5a4a';P(4,62,2,2,lc);P(19,62,2,2,lc);
  if(op&&L<.6){ctx.globalAlpha=.18;ctx.fillStyle='#ffcf7a';ctx.beginPath();ctx.arc(12,66,13,0,6.283);ctx.fill();ctx.globalAlpha=1}}
 function drawCust(){if(!cust)return;const c=cust,sp=14*fdt;
- if(c.st==='in'){c.x+=sp;if(c.x>=24){c.x=24;if(c.kind==='visit'){c.st='visit';c.t=90}else{const k=S.menu[Math.random()*S.menu.length|0];c.dish=k;if(S.stk[k]>0){c.st='order';c.t=1.4}else{c.st='sad';c.t=1.6;S.rep=Math.max(0,S.rep-1)}}}}
+ if(c.st==='in'){c.x+=sp;if(c.x>=24){c.x=24;if(c.kind==='visit'){c.st='visit';c.t=90}else{const k=S.menu[Math.random()*S.menu.length|0];c.dish=k;if(S.stk[k]>0){c.st='order';c.t=1.4}else{c.st='sad';c.t=1.6;if(Math.random()>=.05*skl(9))S.rep=Math.max(0,S.rep-1)}}}}
  else if(c.st==='out'){c.x-=sp;if(c.x<-10){cust=null;custT=custIv()*(.7+Math.random()*.6);return}}
- else{c.t-=fdt;if(c.t<=0){if(c.st==='order'){if(S.stk[c.dish]>0){S.stk[c.dish]--;const g=stallPrice(c.dish)*(Math.random()<.1?2:1);S.coins+=g;S.rep+=c.r>=0?3:1;bump('sv');S.svN++;sfx('coin');coinsUp.push([c.x+3,c.y0||62,0]);if(c.r>=0){addAff(PPL[c.r].k,3);toastTxt(PPL[c.r].n+': 역시 맛있어! (+'+fmt(g)+'코인)')}c.st='eat';c.t=2.4}else{c.st='sad';c.t=1.2}}else c.st='out'}}
+ else{c.t-=fdt;if(c.t<=0){if(c.st==='order'){if(S.stk[c.dish]>0){S.stk[c.dish]--;const g=stallPrice(c.dish)*(Math.random()<.1?2:1);S.coins+=g;S.rep+=(c.r>=0?3:1)*(1+.05*skl(9));bump('sv');S.svN++;sfx('coin');coinsUp.push([c.x+3,c.y0||62,0]);if(c.r>=0){addAff(PPL[c.r].k,3);toastTxt(PPL[c.r].n+': 역시 맛있어! (+'+fmt(g)+'코인)')}c.st='eat';c.t=2.4}else{c.st='sad';c.t=1.2}}else c.st='out'}}
  const walk=(c.st==='in'||c.st==='out')&&((T*6)|0)%2,y0=67-(walk?1:0);c.y0=y0;spr(ALIEN,c.pal,c.x,y0,c.st==='out');
  const bx=c.x+1,by=y0-10;
  if(c.st==='order'||c.st==='visit'||c.st==='sad'){P(bx-1,by-1,9,8,'#141428');P(bx,by,7,6,'#ffffff');P(bx+2,by+6,2,1,'#141428');
@@ -964,6 +970,9 @@ function vStall(){const t='포장마차';if(!S.stall)return`<h4>${t}</h4><div cl
  return`<h4>${t} · ${op?'<span style="color:var(--au)">영업 중</span>':'준비 중'} · 평판 LV <span class="num">${rl}</span></h4>
  <div class="card"><div><h3>포장마차<span class="lv">LV ${S.stall}/5</span></h3><p>${op?'손님이 오고 있어요.':until} · 메뉴 칸 ${stallSlots()} · 오늘 손님 ${S.td.sv}명</p></div><button class="btn" data-a="stallUp" ${!mx&&afford(uc)?'':'disabled'}>${mx?'최대':'확장'}</button>${mx?'':`<div class="cost">${costHtml(uc)}</div>`}
  ${S.stall>=2?`<div class="row2 span" style="margin:0"><button class="btn ${S.autoPrep?'on':'alt'}" data-a="auto">자동 준비 ${S.autoPrep?'켜짐':'꺼짐'}</button></div><p class="span" style="margin:0;font-size:14px;color:var(--mut)">자동 준비를 켜면 메뉴 재고가 3인분 아래로 내려갈 때 창고·양동이 물고기로 알아서 3인분씩 만들어요.</p>`:'<p class="span" style="margin:0;font-size:14px;color:var(--mut)">LV 2부터 재고를 알아서 채우는 자동 준비를 쓸 수 있어요.</p>'}</div>
+ ${(()=>{const sc=Math.floor(S.rep),cur=15*rl*rl,nx=15*(rl+1)*(rl+1),pct=rl>=20?100:Math.max(0,Math.min(100,(S.rep-cur)/(nx-cur)*100)),k=skl(9);
+ return`<div class="card"><div><h3>평판<span class="lv">LV ${rl}/20</span></h3><p>평판 점수 ${fmt(sc)}${rl>=20?' · 최대':` · 다음 레벨까지 ${fmt(Math.ceil(nx-S.rep))}`} · 요리 가격 +${(rl*2.5).toFixed(1).replace('.0','')}% · 손님이 ${rl*15}% 더 자주 와요</p></div><div class="bar span"><i style="width:${pct}%"></i></div>
+ <p class="span" style="margin:0;font-size:14px;color:var(--mut)">오르는 법: 요리를 팔 때마다 +1, 마을 사람 손님은 +3${k?` (요리 솜씨로 +${k*5}% 더)`:''}.<br>떨어지는 법: 손님이 고른 요리의 재고가 없으면 실망해서 −1${k?` (요리 솜씨로 ${k*5}% 확률로 안 깎여요)`:''}. 자동 준비를 켜고 재료 물고기를 넉넉히 두면 거의 안 떨어져요.</p></div>`})()}
  ${STALL.map(r=>{const inM=S.menu.includes(r.k),full=S.menu.length>=stallSlots(),ok=canF(r.need)&&afford(r.c);return`<div class="card ${inM?'hl':''}"><div><h3>${r.n} <span class="num">${fmt(stallPrice(r.k))}</span></h3><p>재고 ${S.stk[r.k]||0}인분${inM?' · 메뉴에 있음':''}</p></div><div class="row2" style="margin:0"><button class="btn" data-a="prep" data-k="${r.k}" ${ok?'':'disabled'}>3인분 준비</button><button class="btn ${inM?'on':'alt'}" data-a="menu" data-k="${r.k}" ${!inM&&full?'disabled':''}>${inM?'메뉴에서 빼기':'메뉴에 올리기'}</button></div><div class="req">${reqHtml(r.need)}</div>${r.c.some(Boolean)?`<div class="cost">${costHtml(r.c)}</div>`:''}</div>`}).join('')}`}
 
 /* ---------- 3차: 보스 · 미니게임 · 사진 · 화면 모드 ---------- */
@@ -977,7 +986,7 @@ BOSS.forEach((b,i)=>{b.id=100+i;b.r=3});
 const bThr=z=>200+150*(S.boss[z]||0);
 const bossIcons={};
 function bossIcon(z,sil){const k=z+(sil?'s':'');if(bossIcons[k])return bossIcons[k];const c=document.createElement('canvas');c.width=28;c.height=18;drawFish(c.getContext('2d'),14,9,BOSS[z],1,sil);return bossIcons[k]=c.toDataURL()}
-function bossGauge(z,n){S.bg[z]=(S.bg[z]||0)+n*(S.rsd[5]?1.5:1)*(S.mut==='boss'?2:1);if(!S.bossUp&&S.bg[z]>=bThr(z)&&z===S.region){S.bossUp=z+1;const m=BOSS[z].n+'(이)가 나타났어요! 물속 그림자를 눌러 도전하세요';notify(m);pushToast(`<span style="color:var(--au)">${m}</span>`,1);addLog(m,'#ffd166')}}
+function bossGauge(z,n){S.bg[z]=(S.bg[z]||0)+n*(S.rsd[5]?1.5:1)*(S.mut==='boss'?2:1)*(1+.03*skl(6));if(!S.bossUp&&S.bg[z]>=bThr(z)&&z===S.region){S.bossUp=z+1;const m=BOSS[z].n+'(이)가 나타났어요! 물속 그림자를 눌러 도전하세요';notify(m);pushToast(`<span style="color:var(--au)">${m}</span>`,1);addLog(m,'#ffd166')}}
 let bossX=170,bossD=-1;
 function drawBossShadow(){if(S.bossUp-1!==S.region)return;bossX+=bossD*6*fdt;if(bossX<120||bossX>220)bossD*=-1;const f=BOSS[S.region],y=HZ+28+Math.sin(T*.7)*2,sc=3;
  ctx.globalAlpha=.32;ctx.fillStyle='#000818';for(const[x,yy]of shape(f))ctx.fillRect(bossX+x*sc*bossD*-1,y+yy*sc,sc,sc);ctx.globalAlpha=1;
@@ -986,7 +995,7 @@ function drawBossShadow(){if(S.bossUp-1!==S.region)return;bossX+=bossD*6*fdt;if(
 /* 미니게임 */
 let MG=null;
 function startBoss(){const z=S.bossUp-1;if(z<0||MG)return;document.body.classList.remove('mini','strip');
- const diff=1+z*.18+(S.boss[z]||0)*.12;MG={z,zy:.3,zv:0,zs:Math.min(.34,.22+S.rod*.006),fy:.5,ft:.5,fT:0,p:.3,hold:false,diff};
+ const diff=(1+z*.18+(S.boss[z]||0)*.12)*(1-.01*skl(6));MG={z,zy:.3,zv:0,zs:Math.min(.34,.22+S.rod*.006),fy:.5,ft:.5,fT:0,p:.3,hold:false,diff};
  $('mgt').textContent=BOSS[z].n;$('mgf').src=bossIcon(z);$('mg').classList.add('on');sfx('plop')}
 function mgTick(dt){const m=MG;if(!m)return;
  m.zv+=(m.hold?2.4:-2.1)*dt;m.zy+=m.zv*dt;if(m.zy<0){m.zy=0;m.zv=Math.max(0,m.zv)*-.3}if(m.zy>1-m.zs){m.zy=1-m.zs;m.zv=Math.min(0,m.zv)*-.3}
@@ -1031,7 +1040,7 @@ const ESHOP=[
  {k:'o_cup',ev:'cup',n:'챔피언 수트',d:'낚시 대회 한정 옷',t:300,f:()=>{S.own.champ=1}},{k:'d_cup',ev:'cup',n:'우승 깃발 줄',d:'부두 위에 걸어 두는 삼각 깃발',t:200,f:()=>{S.decor.bunting=1}},
  {k:'o_lantern',ev:'lantern',n:'등불 수트',d:'등불 축제 한정 옷',t:300,f:()=>{S.own.lanterns=1}},{k:'d_lantern',ev:'lantern',n:'물 위 등불',d:'밤마다 물 위를 떠다니는 등불',t:200,f:()=>{S.decor.waterlan=1}},
  {k:'whistle',n:'물고기 떼 호루라기',d:'10분간 입질 2배',t:30,f:()=>ext('frenzy',600)},{k:'charm',n:'행운 부적',d:'30분간 이로치 3배',t:50,f:()=>ext('luck',1800)},
- {k:'glow',n:'발광체 20개',d:'',t:25,f:()=>{S.mat[1]+=20}},{k:'star',n:'별조각',d:'',t:160,lim:10,f:()=>{S.mat[2]++}},{k:'sp',n:'낚시 교본',d:'스킬 포인트 +1',t:400,f:()=>{S.sp++}}];
+ {k:'glow',n:'발광체 20개',d:'',t:25,lim:10,f:()=>{S.mat[1]+=20}},{k:'star',n:'별조각',d:'',t:160,lim:10,f:()=>{S.mat[2]++}},{k:'sp',n:'낚시 교본',d:'스킬 포인트 +1',t:400,lim:4,f:()=>{S.sp++}}];
 const eLim=x=>{if(!x.lim)return 0;if(!S.ebw||S.ebw.w!==wkNow())S.ebw={w:wkNow(),c:{}};return x.lim-(S.ebw.c[x.k]||0)};
 const RIV=[['요리사 뮤',140],['꼬마 루나',190],['상인 크롬',250],['연구원 토비',320],['등대지기 오즈',400]];
 const WT={c:{n:x=>`물고기 ${fmt(x)}마리 낚기`,g:()=>500+S.lvl*20},r:{n:x=>`희귀 이상 ${x}마리 낚기`,g:()=>20},h:{n:x=>`주민에게 선물 ${x}번`,g:()=>10},k:{n:x=>`요리 ${x}번`,g:()=>15},m:{n:x=>`박물관 기증 ${x}마리`,g:()=>80},b:{n:x=>`주인 물고기 ${x}마리 낚기`,g:()=>1},sv:{n:x=>`포장마차 손님 ${x}명`,g:()=>60},e:{n:x=>`탐사 ${x}번 다녀오기`,g:()=>3}};
@@ -1068,7 +1077,7 @@ const stRw=i=>[1000*(i+1),20*(i+1),5*(i+1),1+Math.floor(i/3)];
 function vFest(){const e=evNow(),ef=FISH[e.f],end=wkEnd();let cup='';
  if(e.k==='cup'){const best=S.cup&&S.cup.wk===S.wk?S.cup.best:0,pr=Math.min(1,(now()-(end-6048e5))/6048e5),on2=netRows&&netRows.length,rows=(on2?netRows.map(r=>[r.mine?'나':esc(r.n),r.s]).concat(netRows.some(r=>r.mine)?[]:[['나',best]]):RIV.map(([n,t])=>[n,Math.round(t*(.35+.65*pr))]).concat([['나',best]])).sort((a,b)=>b[1]-a[1]);
   cup=`<div class="card"><div class="span"><h3>대회 순위${on2?' · 온라인':''}</h3><p>점수 = 크기 비율 × 희귀도. 이번 주 가장 높은 한 마리로 겨루고, 주가 끝나면 순위대로 보상을 받아요 (1위 토큰 300·별조각 5).</p>${rows.map((r,i)=>`<p style="margin:2px 0;${r[0]==='나'?'color:var(--au)':'color:var(--ink)'}">${i+1}위 · ${r[0]} <span class="num">${r[1]}</span></p>`).join('')}</div></div>`}
- const shop=ESHOP.filter(x=>!x.ev||x.ev===e.k).map(x=>{const own=x.ev&&S.eb[x.k],left=x.lim?eLim(x):1,out=x.lim&&left<=0,d=x.lim?`이번 주 ${left}/${x.lim}개 남음 · 매주 다시 채워져요`:x.d;return`<div class="card ${own||out?'done':''}"><div><h3>${x.n}${x.ev?' <span class="badge sh">한정</span>':''}</h3>${d?`<p>${d}</p>`:''}</div><button class="btn gold" data-a="ebuy" data-k="${x.k}" ${own||out||S.tok<x.t?'disabled':''}>${own?'보유':out?'다음 주에':'토큰 '+x.t}</button></div>`}).join('');
+ const shop=ESHOP.filter(x=>!x.ev||x.ev===e.k).map(x=>{const own=x.ev&&S.eb[x.k],left=x.lim?eLim(x):1,out=x.lim&&left<=0,d=x.lim?`${x.d?x.d+' · ':''}이번 주 ${left}/${x.lim}개 남음 · 매주 다시 채워져요`:x.d;return`<div class="card ${own||out?'done':''}"><div><h3>${x.n}${x.ev?' <span class="badge sh">한정</span>':''}</h3>${d?`<p>${d}</p>`:''}</div><button class="btn gold" data-a="ebuy" data-k="${x.k}" ${own||out||S.tok<x.t?'disabled':''}>${own?'보유':out?'다음 주에':'토큰 '+x.t}</button></div>`}).join('');
  return`<h4>이번 주 축제 · <span style="color:var(--au)">${e.n}</span> · ${dhm(end-now())} 남음</h4>
  <div class="card"><div class="qc span"><img src="${icon(ef.id,!S.codex[ef.id])}" alt=""><div><h3>${e.n}</h3><p>${e.d}</p><p style="color:var(--ink)">축제 토큰 <span class="num" style="color:var(--au)">${S.tok}</span> · 물고기를 낚을 때마다 쌓이고, 다음 주에도 그대로 남아요</p></div></div></div>${cup}
  <h4>축제 상점 — 한정 상품은 4주마다 돌아와요</h4>${shop}`}
@@ -1470,6 +1479,7 @@ const LKT=[['hair','헤어'],['hc','머리색'],['cloth','옷'],['oc','옷 색']
 const lkDef=sx=>({sex:sx,hair:sx==='M'?'short':'long',hc:sx==='M'?'black':'brown',cloth:sx==='M'?'hood':'sailor',oc:'',pick:1});
 if(!S.lk||typeof S.lk!=='object')S.lk=Object.assign(lkDef('F'),{pick:0,oc:S.outfit&&S.outfit!=='base'?S.outfit:''});
 if(!S.lko||typeof S.lko!=='object')S.lko={};
+if(!Array.isArray(S.sk))S.sk=[];while(S.sk.length<SK.length)S.sk.push(0);
 /* 헤어·옷을 성별별로 나눈 뒤 처음 한 번: 무료가 된 단발 값은 돌려주고, 여자 후드티는 후드티와 치마로 */
 if((S.lkv|0)<2){S.lkv=2;if(S.lko['hair:bob']){delete S.lko['hair:bob'];S.coins+=cc(3000);setTimeout(()=>{try{toastTxt('단발이 무료가 돼서 '+fmt(cc(3000))+'코인을 돌려드렸어요')}catch(e){}},4000)}if(S.lk.sex==='F'&&S.lk.cloth==='hood')S.lk.cloth='hoodsk';if(S.lkm&&S.lkm.F&&S.lkm.F.cloth==='hood')S.lkm.F.cloth='hoodsk'}
 const lkOk=(t,it,sx)=>!it.sx||it.sx===(sx||S.lk.sex);
@@ -2124,7 +2134,7 @@ body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.
  else if(a==='dly'){const x=S.dly.t[i];if(x&&!x.cl&&S.td[x.k]>=x.n){x.cl=1;give(dRw())}}
  else if(a==='dall'){if(!S.dly.all&&S.dly.t.every(x=>x.cl)){S.dly.all=1;S.mat[2]++;if(S.streakDay!==S.dly.day){S.streak++;S.streakDay=S.dly.day}toastTxt('오늘의 목표 완료! 연속 '+S.streak+'일');addLog('오늘의 목표 모두 완료 (연속 '+S.streak+'일)','#ffd166')}}
  else if(a==='ach'){const d=ACH.find(x=>x[0]===k);if(d&&!S.ach[k]&&d[3]()){S.ach[k]=1;give(d[4]);toastTxt('업적 달성: '+d[1]);addLog('업적 달성: '+d[1],'#ffd166')}}
- else if(a==='exs'){const z=+($('exz')||{}).value||0;if(S.boat&&!S.ex&&S.open[z]){S.ex={start:now(),h:i,z,done:0,m:shT()>=3?.9:1};addLog('탐사선이 '+REG[z].name+'(으)로 '+i+'시간 탐사를 떠났어요',null)}}
+ else if(a==='exs'){const z=+($('exz')||{}).value||0;if(S.boat&&!S.ex&&S.open[z]){S.ex={start:now(),h:i,z,done:0,m:(shT()>=3?.9:1)*(1-.02*skl(7))};addLog('탐사선이 '+REG[z].name+'(으)로 '+i+'시간 탐사를 떠났어요',null)}}
  else if(a==='exc'){if(S.ex&&S.ex.done){const r=exReward(S.ex.h,S.ex.z);S.coins+=r.coins;give(r.mat);let sold=0,best=null;r.fish.forEach(it=>{if(S.items.length<cap()){S.items.push(it);S.codex[it.i]=(S.codex[it.i]||0)+1;S.best[it.i]=Math.max(S.best[it.i]||0,it.s);if(it.x)S.shiny[it.i]=1;S.total++}else sold+=val(it);if(!best||FISH[it.i].r>FISH[best.i].r)best=it});S.coins+=sold;S.exN++;bump('e');
   const m=`탐사 보상: 물고기 ${r.fish.length}마리, ${fmt(r.coins+sold)}코인, 발광체 ${r.mat[2]}${r.mat[3]?', 별조각 1':''}`;toastTxt(m);addLog(m,'#5ef2d6');if(best)showcase(best,false);S.ex=null}}
  else if(a==='buy'){const p=merP(k);if(S.mer&&!S.mer.bought.includes(k)&&afford(p)){pay(p);MER[k].f();S.mer.bought.push(k);toastTxt(MER[k].n+' 구매!');addLog('상인에게서 '+MER[k].n+' 구매',null);hud()}}
