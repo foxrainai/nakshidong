@@ -1,7 +1,7 @@
 {
-  "v": 23,
-  "sha256": "ef06872595c5bb250cc7661a5e6f3f323c4bb49c6ff752c35428c2d06c4fc877",
-  "note": "업데이트를 15분마다 확인해요",
+  "v": 24,
+  "sha256": "33f065844fe001a3da43ad05de3c5b5e562a16b792e1d1fb4433105b46ca523a",
+  "note": "친구 탭(칭호·이번 주 순위·방 공동 목표), 시즌 낚시 일지, 지역 계절 물고기 20종, 친구가 앉는 방향 제각각",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
