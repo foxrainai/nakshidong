@@ -1,7 +1,7 @@
 {
-  "v": 22,
-  "sha256": "d0bdfc6a7db210a201078d5299d8b9c23e4d8eeeda8723c053539b564316ced0",
-  "note": "새 스킬 5개(넉넉한 양동이·주인 사냥꾼·항해술·사육사·요리 솜씨), 포장마차 평판 카드, 축제 상점 발광체·낚시 교본 주간 제한",
+  "v": 23,
+  "sha256": "ef06872595c5bb250cc7661a5e6f3f323c4bb49c6ff752c35428c2d06c4fc877",
+  "note": "업데이트를 15분마다 확인해요",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }

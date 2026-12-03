@@ -2214,8 +2214,8 @@ $('ytin').addEventListener('keydown',e=>e.stopPropagation());
 if(window.sfDesk&&window.sfDesk.yt){$('ytlogin').hidden=false;$('ytlogin').addEventListener('click',()=>{window.sfDesk.yt.login().catch(()=>{})});if(window.sfDesk.yt.onLogin)window.sfDesk.yt.onLogin(()=>{toastTxt('유튜브에 로그인했어요. 다음 곡부터 적용돼요')})}
 ytUI();
 /* 자동 업데이트 알림 (PC 앱) */
-let updTm=0;
-function showUpd(u){const b=$('updbar');if(!u||!b)return;if(u.none){toastTxt(`이미 최신 버전이에요 (v${u.v})`);return}if(!u.newApp&&!u.ready)return;b.textContent='';b.hidden=true;
+let updTm=0,updSilent=0;
+function showUpd(u){const b=$('updbar');if(!u||!b)return;if(u.none){if(Date.now()-updSilent<90000)return;toastTxt(`이미 최신 버전이에요 (v${u.v})`);return}if(!u.newApp&&!u.ready)return;b.textContent='';b.hidden=true;
  const btn=(t,f)=>{const x=document.createElement('button');x.type='button';x.className='btn sm gold';x.textContent=t;x.onclick=f;return x};
  if(u.newApp){const sp=document.createElement('span');sp.textContent=u.launcher?'낚시동 앱 새 버전이 나왔어요. 런처로 다시 켜면 업데이트돼요.':'낚시동 앱 새 버전이 나왔어요. 낚시동 런처를 받으면 앞으로 자동으로 업데이트돼요.';b.append(sp,u.launcher?btn('런처로 업데이트',()=>{save();window.sfDesk.update.relaunch().then(ok=>{if(!ok)window.open(u.newApp.url)})}):btn('받으러 가기',()=>window.open(u.newApp.url)),btn('나중에',()=>{b.hidden=true}));b.hidden=false;return}
  if(u.ready){const apply=()=>{if(MG){clearTimeout(updTm);updTm=setTimeout(apply,30000);return}save();location.reload()};
@@ -2223,7 +2223,9 @@ function showUpd(u){const b=$('updbar');if(!u||!b)return;if(u.none){toastTxt(`�
   if(document.body.classList.contains('widget')||document.hidden){clearTimeout(updTm);updTm=setTimeout(apply,8000);return}
   const sp=document.createElement('span');sp.textContent=`새 업데이트가 준비됐어요 (v${u.latest})${u.note?' · '+u.note:''}`;b.append(sp,btn('지금 적용',apply),btn('나중에',()=>{b.hidden=true}));b.hidden=false;return}
 }
-if(window.sfDesk&&window.sfDesk.update){window.sfDesk.update.on(showUpd);window.sfDesk.update.info().then(showUpd).catch(()=>{})}
+if(window.sfDesk&&window.sfDesk.update){window.sfDesk.update.on(showUpd);window.sfDesk.update.info().then(showUpd).catch(()=>{});
+ /* 앱은 3시간마다 확인해서 늦게 알게 돼요. 게임에서 15분마다 조용히 한 번 더 확인해요 */
+ if(window.sfDesk.update.check)setInterval(()=>{updSilent=Date.now();window.sfDesk.update.check().catch(()=>{})},15*60e3)}
 $('cform').addEventListener('submit',e=>{e.preventDefault();sendChat($('cin').value);$('cin').value=''});
 $('emos').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(b)sendEmo(b.dataset.emo)});
 $('cjoin').addEventListener('click',()=>{const v=$('ccode').value.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12);if(v.length>=3&&!RMETA['f-'+v])RMETA['f-'+v]={n:'',p:0};if(v.length<3){toastTxt('방 코드는 영문·숫자 3자 이상이에요');return}joinCh('f-'+v)});
