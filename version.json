@@ -1,7 +1,7 @@
 {
-  "v": 24,
-  "sha256": "33f065844fe001a3da43ad05de3c5b5e562a16b792e1d1fb4433105b46ca523a",
-  "note": "친구 탭(칭호·이번 주 순위·방 공동 목표), 시즌 낚시 일지, 지역 계절 물고기 20종, 친구가 앉는 방향 제각각",
+  "v": 25,
+  "sha256": "96af9214edfbaf3d7cad79151af4fe8eb0b949e0c8af961fbfa006a9c11fce76",
+  "note": "선실 꾸미기: 가구 51종, 격자 배치(천장·벽·뒷줄·러그·앞줄), 옮기기·뒤집기·보관함, 벽지·바닥",
   "minApp": 4,
   "appUrl": "https://github.com/foxrainai/nakshidong#readme"
 }
